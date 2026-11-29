@@ -206,7 +206,7 @@ $ensure(
 				$p( '<strong>Hi, we’re Nimbo.</strong> We’re a new digital agency with one goal: help local businesses look as good online as they do in real life.' ),
 				$p( 'We know starting a business is hard. That is why we make the digital side easy. We design, build and manage it for you, so you can focus on running your business.' ),
 				$h2( 'Nimbo at a glance' ),
-				$list( array( 'Name: Nimbo Agency', 'Tagline: Your Digital Growth Partner', 'Based in: South Africa', 'Serves: small and growing businesses in South Africa and Zimbabwe, and clients further afield', 'Services: websites, e-commerce, custom business systems, monthly growth plans, domains, email and hosting, and cybersecurity', 'Websites from R5 500; monthly care plans from R1 200 a month', 'Founded by Shamain (development) and Sarah (design)', 'Contact: WhatsApp or call +27 64 046 1653' ) ),
+				$list( array( 'Name: Nimbo Agency', 'Tagline: Your Digital Growth Partner', 'Based in: South Africa', 'Serves: small and growing businesses in South Africa and internationally', 'Services: websites, e-commerce, custom business systems, monthly growth plans, domains, email and hosting, and cybersecurity', 'Websites from R5 500; monthly care plans from R1 200 a month', 'Founded by Shamain (development) and Sarah Mwepu Mulangala (design)', 'Contact: WhatsApp or call +27 64 046 1653' ) ),
 			)
 		),
 	)
@@ -218,7 +218,7 @@ $faq = array(
 	'How do payments work?'                        => 'Projects under R10 000 are paid 50% upfront and 50% before launch. Projects of R10 000 or more are paid 40% upfront, 40% when you approve the design and 20% before launch.',
 	'Is hosting included?'                         => 'Hosting and domains are not included in website packages. We can register your domain from R250 a year and host your site from R250 a month, all in your name.',
 	'Can I update the website myself?'             => 'Yes. We build on WordPress, so you can change text, images and prices yourself. If you’d rather we did it, our care plans include monthly hours for edits.',
-	'Do you work with businesses outside South Africa?' => 'Yes. Most of our clients are in South Africa, and we also work with businesses in Zimbabwe and further afield.',
+	'Do you work with businesses outside South Africa?' => 'Yes. We work with businesses in South Africa and internationally.',
 	'What do I need to provide?'                   => 'Your text, logo, images and contact details, plus access to any accounts we need to connect, such as your payment gateway or booking tool.',
 	'Do you offer cybersecurity for small businesses?' => 'Yes. Our Essential Security Check costs R4 500 and gives you a plain-language report of your biggest risks and how to fix them.',
 );
