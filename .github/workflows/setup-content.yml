@@ -20,15 +20,20 @@ jobs:
       - name: Run the setup script on the server
         env:
           KEY: ${{ secrets.SSH_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.SSH_PASSPHRASE }}
           HOST: ${{ secrets.SSH_HOST }}
           USER: ${{ secrets.SSH_USER }}
           PORT: ${{ secrets.SSH_PORT }}
           WP_PATH: ${{ vars.WP_PATH }}
         run: |
           mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          # cPanel insists on a passphrase, so unlock the key once with ssh-agent.
+          eval "$(ssh-agent -s)" > /dev/null
+          printf '#!/bin/sh\necho "$SSH_PASSPHRASE"\n' > ~/.ssh/askpass && chmod 700 ~/.ssh/askpass
+          DISPLAY=:0 SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force ssh-add ~/.ssh/deploy < /dev/null
           PORT="${PORT:-22}"
           ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy -p "$PORT" "$USER@$HOST" bash -s -- "$WP_PATH" <<'REMOTE'
+          ssh -p "$PORT" "$USER@$HOST" bash -s -- "$WP_PATH" <<'REMOTE'
             set -e
             cd "$1"
             if command -v wp >/dev/null 2>&1; then WP=wp; else

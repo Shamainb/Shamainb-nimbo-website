@@ -4,6 +4,7 @@ inputs:
   host: { required: true }
   user: { required: true }
   key: { required: true }
+  passphrase: { required: false, default: '' }
   port: { required: false, default: '22' }
   path: { required: true, description: 'WordPress root on the server, e.g. /home/user/public_html' }
 runs:
@@ -12,11 +13,16 @@ runs:
     - shell: bash
       env:
         KEY: ${{ inputs.key }}
+        SSH_PASSPHRASE: ${{ inputs.passphrase }}
       run: |
         mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+        # cPanel insists on a passphrase, so unlock the key once with ssh-agent.
+        eval "$(ssh-agent -s)" > /dev/null
+        printf '#!/bin/sh\necho "$SSH_PASSPHRASE"\n' > ~/.ssh/askpass && chmod 700 ~/.ssh/askpass
+        DISPLAY=:0 SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force ssh-add ~/.ssh/deploy < /dev/null
         PORT="${{ inputs.port }}"; PORT="${PORT:-22}"
         ssh-keyscan -p "$PORT" "${{ inputs.host }}" >> ~/.ssh/known_hosts
-        RSH="ssh -i ~/.ssh/deploy -p $PORT"
+        RSH="ssh -p $PORT"
         for dir in themes/nimbo plugins/nimbo-core; do
           rsync -az --delete -e "$RSH" "wp-content/$dir/" "${{ inputs.user }}@${{ inputs.host }}:${{ inputs.path }}/wp-content/$dir/"
         done
