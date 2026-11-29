@@ -19,7 +19,6 @@ jobs:
           [[ "$PW" =~ ^[[:space:]]|[[:space:]]$ ]] && echo "password HAS a space or line break at the start or end" || echo "password has no space at start/end"
           echo "host length: ${#H}"
       - name: Try the login
-        if: false
         env:
           U: ${{ secrets.FTP_USERNAME }}
           PW: ${{ secrets.FTP_PASSWORD }}
