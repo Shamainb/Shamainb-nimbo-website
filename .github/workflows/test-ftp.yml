@@ -1,0 +1,29 @@
+name: Test FTP login
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Check the secrets' shape (values stay hidden)
+        env:
+          U: ${{ secrets.FTP_USERNAME }}
+          PW: ${{ secrets.FTP_PASSWORD }}
+          H: ${{ secrets.SSH_HOST }}
+        run: |
+          echo "username length: ${#U}"
+          [[ "$U" =~ [[:space:]] ]] && echo "username HAS spaces or line breaks" || echo "username has no spaces"
+          [[ "$U" == *@nimboagency.com ]] && echo "username ends with @nimboagency.com" || echo "username does NOT end with @nimboagency.com"
+          [[ "$U" == deploy@* ]] && echo "username starts with deploy@" || echo "username does NOT start with deploy@"
+          echo "password length: ${#PW}"
+          [[ "$PW" =~ ^[[:space:]]|[[:space:]]$ ]] && echo "password HAS a space or line break at the start or end" || echo "password has no space at start/end"
+          echo "host length: ${#H}"
+      - name: Try the login
+        env:
+          U: ${{ secrets.FTP_USERNAME }}
+          PW: ${{ secrets.FTP_PASSWORD }}
+          H: ${{ secrets.SSH_HOST }}
+        run: |
+          printf 'user = "%s:%s"\n' "$U" "$PW" > cfg
+          curl -sS -v --ssl-reqd --max-time 30 -K cfg "ftp://$H/" -o /dev/null 2>&1 | grep -E '^[<>] (USER|PASS|2|3|5)' | sed 's/PASS .*/PASS (hidden)/' || true
+          rm -f cfg
