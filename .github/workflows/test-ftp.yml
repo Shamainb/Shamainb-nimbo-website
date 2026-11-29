@@ -24,6 +24,8 @@ jobs:
           PW: ${{ secrets.FTP_PASSWORD }}
           H: ${{ secrets.SSH_HOST }}
         run: |
-          printf 'user = "%s:%s"\n' "$U" "$PW" > cfg
-          curl -sS -v --ssl-reqd --max-time 30 -K cfg "ftp://$H/" -o /dev/null 2>&1 | grep -E '^[<>] (USER|PASS|2|3|5)' | sed 's/PASS .*/PASS (hidden)/' || true
-          rm -f cfg
+          set +e
+          curl -sS -v --ssl-reqd --max-time 30 -u "$U:$PW" "ftp://$H/" -o /dev/null > out.txt 2>&1
+          echo "curl exit code: $?"
+          grep -vE '^> PASS' out.txt | grep -E '^[<>*] |^curl' | grep -v 'Trying\|TLS\|ALPN\|CAfile\|CApath\|SSL\|subject\|issuer\|date\|expire\|certificate' 
+          rm -f out.txt
