@@ -18,7 +18,7 @@ jobs:
           PORT: ${{ secrets.SSH_PORT }}
         run: |
           echo "Host resolves to: $(getent hosts "$HOST" | awk '{print $1}')"
-          for p in "$PORT" 22 2222 22022 2022 7822; do
+          for p in "$PORT" 21 990 2083 443 80; do
             if timeout 8 bash -c "echo > /dev/tcp/$HOST/$p" 2>/dev/null; then
               echo "port $p: open  banner: $(timeout 5 bash -c "exec 3<>/dev/tcp/$HOST/$p; head -c 60 <&3" 2>/dev/null | tr -d '\r\n')"
             else echo "port $p: closed or filtered"; fi
