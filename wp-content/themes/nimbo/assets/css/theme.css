@@ -1,0 +1,314 @@
+/*
+ * Nimbo theme styles that theme.json can't express.
+ * Built from Figma "final-draft", frame "Desktop - 9" (1440px wide).
+ */
+
+:root {
+	--nimbo-navy: var(--wp--preset--color--navy);
+	--nimbo-cyan: var(--wp--preset--color--cyan);
+	--nimbo-mist: var(--wp--preset--color--mist);
+	--nimbo-rule: 3px solid var(--wp--preset--color--ink);
+	--nimbo-cloud-h: clamp(48px, 9vw, 140px);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Sections butt against each other; each one owns its spacing. */
+.nimbo-main { margin-block-start: 0; }
+.nimbo-main > * { margin-block-start: 0; }
+:where(.wp-site-blocks) > * { margin-block-start: 0; }
+
+:focus-visible { outline: 3px solid var(--nimbo-cyan); outline-offset: 2px; }
+
+.screen-reader-text {
+	border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%);
+	height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px; word-wrap: normal !important;
+}
+
+/* ---------- Header: floating pill ---------- */
+.nimbo-header {
+	padding-top: 27px;
+	padding-bottom: 8px;
+	position: relative;
+	z-index: 20;
+}
+.nimbo-nav-pill {
+	background: var(--nimbo-mist);
+	border-radius: 30px;
+	filter: drop-shadow(8px 4px 2px rgba(0, 0, 0, 0.25));
+	padding: 4px 22px 4px 40px;
+	min-height: 47px;
+	gap: 1rem;
+}
+.nimbo-nav-pill .nimbo-logo img { width: 120px; height: auto; }
+.nimbo-menu .wp-block-navigation__container { gap: 31px; }
+.nimbo-menu .wp-block-navigation-item__content { text-decoration: none; }
+.nimbo-menu .wp-block-navigation-item__content:hover { color: var(--wp--preset--color--cyan-dark); }
+.nimbo-menu .wp-block-navigation__responsive-container.is-menu-open { background: var(--nimbo-mist); }
+.nimbo-header-cta { margin: 0; }
+
+/* ---------- Button: navy pill with cyan arrow ---------- */
+.wp-block-button.is-style-nimbo-arrow .wp-block-button__link {
+	position: relative;
+	padding-right: 2.5rem;
+	line-height: 1.3;
+}
+.wp-block-button.is-style-nimbo-arrow .wp-block-button__link::after {
+	content: "";
+	position: absolute;
+	right: -10px;
+	top: 50%;
+	width: 25px;
+	height: 15px;
+	transform: translateY(-50%);
+	background: url("../images/arrow.svg") no-repeat center / contain;
+	transition: transform 0.2s ease;
+}
+.wp-block-button.is-style-nimbo-arrow .wp-block-button__link:hover::after { transform: translate(4px, -50%); }
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-button.is-style-nimbo-arrow .wp-block-button__link::after { transition: none; }
+}
+
+/* ---------- Hero ---------- */
+.nimbo-hero { padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 5vw, 3rem); }
+.nimbo-hero-cols { gap: clamp(1.5rem, 4vw, 4rem); }
+.nimbo-hero h1 { margin: 0; line-height: 1.25; text-wrap: balance; }
+.nimbo-hero h1 mark { background: none; }
+.nimbo-tagline { margin-top: 0.25rem; }
+.nimbo-hero-sub { max-width: 30ch; margin-inline: auto; line-height: 1.4; }
+.nimbo-hero-phones { margin: 0; }
+.nimbo-hero-phones img { width: 100%; max-width: 586px; height: auto; aspect-ratio: 843 / 851; margin-inline: auto; display: block; }
+
+/* ---------- Project tiles ---------- */
+.nimbo-projects { padding-block: 1rem clamp(3rem, 6vw, 5rem); }
+.nimbo-tiles.wp-block-post-template { gap: clamp(1rem, 1.6vw, 1.6rem); }
+.nimbo-tiles > li {
+	background: var(--wp--preset--color--white);
+	box-shadow: var(--wp--preset--shadow--lift);
+	padding: 10px 10px 12px;
+	transform: rotate(-0.6deg);
+}
+.nimbo-tiles > li:nth-child(even) { transform: rotate(0.5deg) translateY(4px); }
+.nimbo-tiles > li:nth-child(3n) { transform: rotate(-0.2deg) translateY(-3px); }
+.nimbo-tile-img { margin: 0; }
+.nimbo-tile-img img { object-fit: cover; }
+.nimbo-tile-title { font-size: 0.85rem; margin: 0.5rem 0 0; text-transform: uppercase; }
+.nimbo-tile-title a { text-decoration: none; color: var(--nimbo-navy); }
+@media (max-width: 1000px) {
+	.nimbo-tiles.wp-block-post-template { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 560px) {
+	.nimbo-tiles.wp-block-post-template { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ---------- Navy band with cloud edge ---------- */
+.wp-block-group.is-style-nimbo-cloud {
+	position: relative;
+	background: var(--nimbo-navy);
+	color: var(--wp--preset--color--white);
+	margin-top: calc(var(--nimbo-cloud-h) - 2px) !important;
+	padding-block: clamp(1rem, 2vw, 2rem) clamp(3rem, 6vw, 5rem);
+}
+.wp-block-group.is-style-nimbo-cloud::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: calc(100% - 1px);
+	height: var(--nimbo-cloud-h);
+	background: url("../images/cloud-edge.svg") no-repeat center bottom / 100% 100%;
+	pointer-events: none;
+}
+.nimbo-about-title { margin: 0; line-height: 1; }
+.nimbo-about > .nimbo-about-text { line-height: 1.126; margin-top: 1rem; margin-left: 0 !important; max-width: 26ch; }
+.nimbo-about > .nimbo-about-title { margin-left: 0 !important; }
+.nimbo-about-text strong { font-weight: 800; }
+
+/* ---------- Services list ---------- */
+.nimbo-services { padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 8vw, 8rem); }
+.nimbo-services-title { line-height: 1; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); }
+.nimbo-services-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border-top: 0;
+}
+.nimbo-service-row { border-bottom: var(--nimbo-rule); }
+.nimbo-service-link {
+	display: grid;
+	grid-template-columns: 30px minmax(0, 1.25fr) minmax(0, 1.5fr) auto 28px;
+	align-items: center;
+	gap: 0.75rem 1.5rem;
+	padding: 1.25rem max(16px, 7.5vw) 1.25rem max(16px, 8vw);
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+	transition: background-color 0.2s ease;
+}
+.nimbo-service-link:hover,
+.nimbo-service-link:focus-visible { background: var(--wp--preset--color--white); color: var(--wp--preset--color--ink); }
+.nimbo-service-icon { width: 30px; height: 30px; display: block; }
+.nimbo-service-name {
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 700;
+	font-size: var(--wp--preset--font-size--large);
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+	line-height: 1.126;
+}
+.nimbo-service-desc { font-size: 0.8125rem; color: var(--nimbo-navy); line-height: 1.35; max-width: 34ch; }
+.nimbo-service-price {
+	font-family: var(--wp--preset--font-family--brand);
+	font-weight: 700;
+	font-size: 0.9375rem;
+	color: var(--nimbo-navy);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.nimbo-service-go {
+	width: 25px; height: 15px;
+	background: var(--nimbo-navy);
+	-webkit-mask: url("../images/arrow.svg") no-repeat center / contain;
+	mask: url("../images/arrow.svg") no-repeat center / contain;
+	transition: transform 0.2s ease;
+}
+.nimbo-service-link:hover .nimbo-service-go { transform: translateX(4px); }
+@media (max-width: 781px) {
+	.nimbo-service-link {
+		grid-template-columns: 30px minmax(0, 1fr) auto;
+		grid-template-areas: "icon name go" ". desc desc" ". price price";
+		row-gap: 0.25rem;
+	}
+	.nimbo-service-icon { grid-area: icon; }
+	.nimbo-service-name { grid-area: name; }
+	.nimbo-service-desc { grid-area: desc; }
+	.nimbo-service-price { grid-area: price; }
+	.nimbo-service-go { grid-area: go; }
+}
+
+/* Single service page */
+.nimbo-page { padding-block: clamp(2rem, 6vw, 5rem); }
+.nimbo-page-title { font-size: var(--wp--preset--font-size--xx-large); text-transform: uppercase; margin-bottom: 0.5rem; }
+.nimbo-eyebrow { font-family: var(--wp--preset--font-family--brand); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; margin: 0; }
+.nimbo-eyebrow a { text-decoration: none; }
+.nimbo-price-tag {
+	display: inline-block;
+	background: var(--nimbo-navy);
+	color: var(--nimbo-cyan);
+	font-family: var(--wp--preset--font-family--brand);
+	font-weight: 700;
+	border-radius: 10px;
+	padding: 0.35rem 0.9rem;
+	font-variant-numeric: tabular-nums;
+}
+.nimbo-service-lede { font-size: 1.2rem; }
+
+/* FAQ */
+.wp-block-details summary {
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 700;
+	font-size: var(--wp--preset--font-size--large);
+	cursor: pointer;
+}
+
+/* ---------- Contact: navy dome + form ---------- */
+.nimbo-contact { padding-top: clamp(2rem, 6vw, 6rem); padding-bottom: 0; }
+.nimbo-contact-cols { gap: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0; }
+.wp-block-group.is-style-nimbo-dome {
+	background: var(--nimbo-navy);
+	border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+	aspect-ratio: 790 / 349;
+	min-height: 220px;
+	width: 100%;
+	padding: 18% 12% 6%;
+	box-sizing: border-box;
+}
+.nimbo-dome-title {
+	font-size: clamp(1.6rem, 3.5vw, 3.125rem);
+	line-height: 1.126;
+	letter-spacing: 0.01em;
+	max-width: 11ch;
+	margin: 0 auto;
+}
+.nimbo-contact-form-col { padding-bottom: 1.5rem; }
+
+.nimbo-form { display: grid; gap: 1rem; }
+.nimbo-form .nimbo-field input,
+.nimbo-form .nimbo-field select,
+.nimbo-form .nimbo-field textarea {
+	width: 100%;
+	box-sizing: border-box;
+	background: var(--wp--preset--color--white);
+	border: 1px solid var(--wp--preset--color--ink);
+	border-radius: 30px;
+	padding: 0.7rem 1.6rem;
+	font: 600 1.05rem/1.3 var(--wp--preset--font-family--body);
+	color: var(--wp--preset--color--ink);
+}
+.nimbo-form .nimbo-field select { appearance: none; background-image: url("../images/arrow.svg"); background-repeat: no-repeat; background-position: right 1.2rem center; background-size: 18px 11px; padding-right: 3rem; }
+.nimbo-form .nimbo-field textarea { min-height: 110px; resize: vertical; }
+.nimbo-form ::placeholder { color: #333; opacity: 1; }
+.nimbo-form .nimbo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 560px) { .nimbo-form .nimbo-row { grid-template-columns: 1fr; } }
+.nimbo-form .nimbo-submit {
+	justify-self: start;
+	position: relative;
+	cursor: pointer;
+	border: 0;
+	background: var(--nimbo-navy);
+	color: var(--nimbo-cyan);
+	font: 700 0.875rem/1.3 var(--wp--preset--font-family--body);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	border-radius: 10px;
+	box-shadow: var(--wp--preset--shadow--button);
+	padding: 0.55rem 2.8rem 0.55rem 1.1rem;
+}
+.nimbo-form .nimbo-submit::after {
+	content: ""; position: absolute; right: -10px; top: 50%; width: 25px; height: 15px; transform: translateY(-50%);
+	background: url("../images/arrow.svg") no-repeat center / contain;
+}
+.nimbo-form .nimbo-submit:hover { background: var(--nimbo-cyan); color: var(--nimbo-navy); }
+.nimbo-form-note { font-size: 0.8rem; color: #444; margin: 0; }
+.nimbo-form-msg { border-radius: 14px; padding: 0.8rem 1.1rem; margin: 0 0 1rem; font-weight: 600; }
+.nimbo-form-msg.is-ok { background: #e3fbfb; color: var(--nimbo-navy); border: 1px solid var(--nimbo-cyan); }
+.nimbo-form-msg.is-error { background: #fff1f0; color: #8a1c13; border: 1px solid #e0a39d; }
+
+/* ---------- Social icons ---------- */
+.nimbo-socials { display: flex; gap: 13px; list-style: none; padding: 0; margin: 0; }
+.nimbo-socials a { display: block; width: 40px; height: 40px; border-radius: 50%; }
+.nimbo-socials img { width: 40px; height: 40px; display: block; }
+.nimbo-contact-socials { justify-content: flex-end; margin-top: 1.25rem; }
+
+/* ---------- Footer ---------- */
+.nimbo-footer {
+	background: var(--nimbo-navy);
+	color: var(--wp--preset--color--white);
+	padding-block: 2.5rem 1.5rem;
+}
+.nimbo-footer a { color: var(--wp--preset--color--white); }
+.nimbo-footer a:hover { color: var(--nimbo-cyan); }
+.nimbo-footer-logo img { filter: brightness(0) invert(1); }
+.nimbo-footer .nimbo-socials img { filter: invert(1); }
+.nimbo-contact-details { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-size: 0.95rem; margin: 0; }
+.nimbo-footer-legal { border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 1rem; margin-top: 1.5rem; opacity: 0.85; }
+.nimbo-footer-legal p { margin: 0; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 781px) {
+	.nimbo-header { padding-top: 12px; }
+	.nimbo-nav-pill { padding: 4px 14px 4px 18px; }
+	.nimbo-nav-pill .nimbo-logo img { width: 96px; }
+	.nimbo-nav-pill .nimbo-header-cta { display: none !important; }
+	.nimbo-hero-art { order: -1; }
+	.nimbo-hero-phones img { max-width: 360px; }
+	.wp-block-group.is-style-nimbo-dome { padding: 22% 10% 8%; }
+	.nimbo-contact-form-col { order: -1; }
+	.nimbo-contact-socials { justify-content: flex-start; }
+}
+
+/* Headings inside page content stay readable, the big sizes are for sections. */
+.wp-block-post-content h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin-top: 2.5rem; }
+.wp-block-post-content h3 { font-size: 1.25rem; }
+.nimbo-form .nimbo-field { margin: 0; }
+.nimbo-service-lede p { margin: 0.5rem 0 0; }

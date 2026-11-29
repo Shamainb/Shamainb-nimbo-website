@@ -1,0 +1,40 @@
+name: Deploy
+
+# Every push to main goes to staging. Production needs a manual approval:
+# in GitHub, Settings → Environments → "production" → Required reviewers.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploy
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload theme and plugin to staging
+        uses: ./.github/actions/sync
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          user: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          path: ${{ vars.WP_PATH }}
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload theme and plugin to the live site
+        uses: ./.github/actions/sync
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          user: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          path: ${{ vars.WP_PATH }}

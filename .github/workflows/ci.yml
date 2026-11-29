@@ -1,0 +1,25 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+      - name: PHP syntax check
+        run: find wp-content -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Validate theme.json
+        run: python3 -c "import json; json.load(open('wp-content/themes/nimbo/theme.json'))"
+      - name: WordPress coding standards (security rules)
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --quiet wp-coding-standards/wpcs:"^3.1"
+          ~/.composer/vendor/bin/phpcs --standard=WordPress-Extra --sniffs=WordPress.Security.EscapeOutput,WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput,WordPress.DB.PreparedSQL --extensions=php wp-content

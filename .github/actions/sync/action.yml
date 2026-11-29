@@ -1,0 +1,22 @@
+name: Sync code to a WordPress install
+description: Copies only the Nimbo theme and plugin over SSH. Content, uploads and the database are never touched.
+inputs:
+  host: { required: true }
+  user: { required: true }
+  key: { required: true }
+  port: { required: false, default: '22' }
+  path: { required: true, description: 'WordPress root on the server, e.g. /home/user/public_html' }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        KEY: ${{ inputs.key }}
+      run: |
+        mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+        PORT="${{ inputs.port }}"; PORT="${PORT:-22}"
+        ssh-keyscan -p "$PORT" "${{ inputs.host }}" >> ~/.ssh/known_hosts
+        RSH="ssh -i ~/.ssh/deploy -p $PORT"
+        for dir in themes/nimbo plugins/nimbo-core; do
+          rsync -az --delete -e "$RSH" "wp-content/$dir/" "${{ inputs.user }}@${{ inputs.host }}:${{ inputs.path }}/wp-content/$dir/"
+        done
