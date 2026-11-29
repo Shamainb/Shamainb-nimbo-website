@@ -18,11 +18,9 @@ jobs:
       - name: Upload theme and plugin to staging
         uses: ./.github/actions/sync
         with:
-          host: ${{ secrets.SSH_HOST }}
-          user: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          passphrase: ${{ secrets.SSH_PASSPHRASE }}
-          port: ${{ secrets.SSH_PORT }}
+          server: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
           path: ${{ vars.WP_PATH }}
 
   production:
@@ -34,9 +32,7 @@ jobs:
       - name: Upload theme and plugin to the live site
         uses: ./.github/actions/sync
         with:
-          host: ${{ secrets.SSH_HOST }}
-          user: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          passphrase: ${{ secrets.SSH_PASSPHRASE }}
-          port: ${{ secrets.SSH_PORT }}
+          server: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
           path: ${{ vars.WP_PATH }}

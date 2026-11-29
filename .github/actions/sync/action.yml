@@ -1,31 +1,36 @@
 name: Sync code to a WordPress install
-description: Copies only the Nimbo theme and plugin over SSH. Content, uploads and the database are never touched.
+description: Uploads only the Nimbo theme and plugin over FTPS (Afrihost blocks SSH from GitHub). Content, uploads and the database are never touched.
 inputs:
-  host: { required: true }
-  user: { required: true }
-  key: { required: true }
-  passphrase: { required: false, default: '' }
-  port: { required: false, default: '22' }
-  path: { required: true, description: 'WordPress root on the server, e.g. /home/user/public_html' }
+  server: { required: true }
+  username: { required: true }
+  password: { required: true }
+  path: { required: true, description: 'WordPress folder on the server, e.g. /home/user/public_html' }
 runs:
   using: composite
   steps:
-    - shell: bash
-      env:
-        KEY: ${{ inputs.key }}
-        SSH_PASSPHRASE: ${{ inputs.passphrase }}
+    - id: dir
+      shell: bash
       run: |
-        if [ -z "${{ inputs.path }}" ]; then echo "::error::WP_PATH is not set for this environment (Settings → Environments → Environment variables)."; exit 1; fi
-        mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
-        # cPanel insists on a passphrase, so unlock the key once with ssh-agent.
-        eval "$(ssh-agent -s)" > /dev/null
-        printf '#!/bin/sh\necho "$SSH_PASSPHRASE"\n' > ~/.ssh/askpass && chmod 700 ~/.ssh/askpass
-        DISPLAY=:0 SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force ssh-add ~/.ssh/deploy < /dev/null
-        PORT="${{ inputs.port }}"; PORT="${PORT:-22}"
-        ssh-keyscan -T 20 -p "$PORT" "${{ inputs.host }}" >> ~/.ssh/known_hosts || true
-        echo "Connecting to the server…"
-        ssh -o BatchMode=yes -o ConnectTimeout=20 -p "$PORT" "${{ inputs.user }}@${{ inputs.host }}" "test -d '${{ inputs.path }}/wp-content' || { echo 'No WordPress found in ${{ inputs.path }}'; exit 1; }"
-        RSH="ssh -p $PORT"
-        for dir in themes/nimbo plugins/nimbo-core; do
-          rsync -az --delete -e "$RSH" "wp-content/$dir/" "${{ inputs.user }}@${{ inputs.host }}:${{ inputs.path }}/wp-content/$dir/"
-        done
+        P="${{ inputs.path }}"
+        if [ -z "$P" ]; then echo "::error::WP_PATH is not set for this environment (Settings → Environments → Environment variables)."; exit 1; fi
+        # The FTP account's home is /home/<cpanel user>, so strip that prefix.
+        REL="${P#/home/*/}"
+        echo "rel=${REL%/}" >> "$GITHUB_OUTPUT"
+    - name: Upload theme
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      with:
+        server: ${{ inputs.server }}
+        username: ${{ inputs.username }}
+        password: ${{ inputs.password }}
+        protocol: ftps
+        local-dir: wp-content/themes/nimbo/
+        server-dir: ${{ steps.dir.outputs.rel }}/wp-content/themes/nimbo/
+    - name: Upload plugin
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      with:
+        server: ${{ inputs.server }}
+        username: ${{ inputs.username }}
+        password: ${{ inputs.password }}
+        protocol: ftps
+        local-dir: wp-content/plugins/nimbo-core/
+        server-dir: ${{ steps.dir.outputs.rel }}/wp-content/plugins/nimbo-core/

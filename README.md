@@ -11,7 +11,7 @@ Only code lives here. Pages, services, leads and images live in the WordPress da
 | `wp-content/themes/nimbo` | The look. `theme.json` holds the Figma colours (navy `#00203f`, cyan `#00e8e8`, mist `#f1f1f1`), fonts (IBM Plex Sans JP, Comfortaa, Open Sans, self-hosted) and spacing. `patterns/` has one file per Figma section. |
 | `wp-content/plugins/nimbo-core` | The backend: Services (with "From" prices), Projects, the enquiry form, the Leads inbox, Settings → Nimbo, structured data for Google and AI, and robots.txt rules. |
 | `wp-content/plugins/nimbo-core/cli/seed.php` | One-time setup for a fresh install: activates the theme and plugin, uploads the logo, creates the 6 services, Home, About and FAQ pages. Safe to re-run. |
-| `.github/workflows` | `ci.yml` checks the code on every push. `deploy.yml` sends the theme and plugin to staging, then to live after approval. |
+| `.github/workflows` | `ci.yml` checks the code on every push. `deploy.yml` sends the theme and plugin to staging, then to live after approval. `create-staging.yml` installs WordPress on staging once. |
 
 ## How changes flow
 
@@ -30,14 +30,17 @@ Only code lives here. Pages, services, leads and images live in the WordPress da
 
 ## Setting up hosting (once)
 
-1. Buy a WordPress hosting plan with SSH access (Afrihost or Xneelo), renew the domain and point it at the hosting.
-2. Install WordPress twice: the live site at the domain and staging at e.g. `staging.nimboagency.com`. On staging, tick *Settings → Reading → Discourage search engines*.
-3. In cPanel → *SSH Access*, generate a key named `github-deploy` with a strong passphrase, authorise it, and copy the private key.
-4. In GitHub, *Settings → Secrets and variables → Actions*, add repository secrets `SSH_HOST` (kregg.aserv.co.za), `SSH_USER` (your cPanel username), `SSH_PORT` (22 unless Afrihost says otherwise) `SSH_KEY` (the private key) and `SSH_PASSPHRASE` (the key's passphrase).
-5. In *Settings → Environments*, create `staging` and `production`. Give each a variable `WP_PATH`: the folder WordPress is installed in (for example `/home/USER/staging.nimboagency.com` and `/home/USER/public_html`). Add yourself as a required reviewer on `production`.
-6. Push to `main` and approve. Then in *Actions → Set up starting content*, run it once for staging and once for production.
-7. Install an SMTP plugin (for example WP Mail SMTP with your business mailbox) so lead emails don't land in spam.
-8. Submit `https://nimboagency.com/wp-sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+Afrihost blocks SSH from GitHub's servers, so deploys use secure FTP (FTPS on port 21).
+
+1. Hosting: Afrihost Silver Linux (cPanel user `nimboar4i8i3`). Live WordPress is in `public_html`; staging is the `staging.nimboagency.com` subdomain. The plan has one database, so staging shares it using its own `stg_` tables.
+2. In cPanel → *FTP Accounts*, create `deploy@nimboagency.com` with directory `/home/nimboar4i8i3` (the home folder, so it can reach both sites).
+3. In GitHub, *Settings → Secrets and variables → Actions*, add repository secrets `SSH_HOST` (`kregg.aserv.co.za`), `FTP_USERNAME` (`deploy@nimboagency.com`) and `FTP_PASSWORD`.
+4. In *Settings → Environments*: `staging` with `WP_PATH` = `/home/nimboar4i8i3/staging.nimboagency.com`, and `production` with `WP_PATH` = `/home/nimboar4i8i3/public_html` and you as required reviewer.
+5. Run *Actions → Create staging site* once, then open https://staging.nimboagency.com and finish the WordPress install screen.
+6. Push to `main` (or re-run *Deploy*). Staging updates; approve to update live.
+7. On each site, in *Settings → Nimbo*, click **Set up starting content** once.
+8. Install an SMTP plugin (for example WP Mail SMTP with your business mailbox) so lead emails don't land in spam.
+9. Submit `https://nimboagency.com/wp-sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 
 ## Running it locally
 

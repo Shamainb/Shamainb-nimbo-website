@@ -1,64 +1,69 @@
 name: Create staging site
 
-# Run once from the Actions tab. The Afrihost Silver plan allows one database,
-# so staging shares the live site's database but uses its own tables (prefix stg_).
-# Nothing in the live site's tables is read or changed.
+# Run once from the Actions tab. Uploads a fresh WordPress to the staging folder.
+# The Silver plan allows one database, so staging's wp-config.php reads the live
+# site's database login and uses its own tables (prefix stg_). Live tables are untouched.
+# Afterwards, open https://staging.nimboagency.com straight away and finish the
+# WordPress install screen (site title, admin username, password).
 on:
   workflow_dispatch:
     inputs:
-      live_path:
-        description: Folder of the live WordPress site (its wp-config.php holds the database login)
-        default: /home/nimboar4i8i3/public_html
-      staging_url:
-        description: Staging address
-        default: https://staging.nimboagency.com
-      admin_user:
-        description: Admin username for staging (not "admin")
-        required: true
-      admin_email:
-        description: Admin email for staging
-        required: true
+      live_config:
+        description: The live site's wp-config.php on the server
+        default: /home/nimboar4i8i3/public_html/wp-config.php
 
 jobs:
   create:
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - name: Install WordPress on staging
-        env:
-          KEY: ${{ secrets.SSH_KEY }}
-          SSH_PASSPHRASE: ${{ secrets.SSH_PASSPHRASE }}
-          HOST: ${{ secrets.SSH_HOST }}
-          USER: ${{ secrets.SSH_USER }}
-          PORT: ${{ secrets.SSH_PORT }}
-          WP_PATH: ${{ vars.WP_PATH }}
+      - name: Download WordPress
         run: |
-          mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
-          eval "$(ssh-agent -s)" > /dev/null
-          printf '#!/bin/sh\necho "$SSH_PASSPHRASE"\n' > ~/.ssh/askpass && chmod 700 ~/.ssh/askpass
-          DISPLAY=:0 SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force ssh-add ~/.ssh/deploy < /dev/null
-          PORT="${PORT:-22}"
-          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
-          ssh -p "$PORT" "$USER@$HOST" bash -s -- "$WP_PATH" "${{ inputs.live_path }}" "${{ inputs.staging_url }}" "${{ inputs.admin_user }}" "${{ inputs.admin_email }}" <<'REMOTE'
-            set -e
-            STAGING="$1"; LIVE="$2"; URL="$3"; ADMIN="$4"; EMAIL="$5"
-            if command -v wp >/dev/null 2>&1; then WP=wp; else
-              [ -f ~/wp-cli.phar ] || curl -sSLo ~/wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
-              WP="php $HOME/wp-cli.phar"
-            fi
-            [ -f "$LIVE/wp-config.php" ] || { echo "No wp-config.php in $LIVE. Install WordPress on the live site first."; exit 1; }
-            if [ -f "$STAGING/wp-config.php" ]; then echo "Staging already has WordPress. Nothing to do."; exit 0; fi
-            DB_NAME=$($WP config get DB_NAME --path="$LIVE")
-            DB_USER=$($WP config get DB_USER --path="$LIVE")
-            DB_PASSWORD=$($WP config get DB_PASSWORD --path="$LIVE")
-            DB_HOST=$($WP config get DB_HOST --path="$LIVE")
-            mkdir -p "$STAGING" && cd "$STAGING"
-            $WP core download --skip-content --quiet
-            mkdir -p wp-content/themes wp-content/plugins wp-content/uploads
-            $WP config create --dbname="$DB_NAME" --dbuser="$DB_USER" --dbpass="$DB_PASSWORD" --dbhost="$DB_HOST" --dbprefix=stg_ --skip-check --quiet
-            PASS=$(head -c 24 /dev/urandom | base64 | tr -d '/+=' | head -c 20)
-            $WP core install --url="$URL" --title="Nimbo Agency (staging)" --admin_user="$ADMIN" --admin_password="$PASS" --admin_email="$EMAIL" --skip-email
-            $WP option update blog_public 0
-            umask 077; echo "Staging admin: $ADMIN / $PASS  (log in at $URL/wp-admin, change it, then delete this file)" > ~/staging-admin-password.txt
-            echo "Staging created. The admin password is in ~/staging-admin-password.txt (open it in cPanel File Manager, then delete it)."
-          REMOTE
+          curl -sSL https://wordpress.org/latest.tar.gz | tar xz
+          rm -rf wordpress/wp-content/plugins/akismet wordpress/wp-content/plugins/hello.php
+          cat > wordpress/wp-config.php <<'PHP'
+          <?php
+          // Staging shares the live database login but uses its own tables (stg_).
+          $nimbo_live = file_get_contents( '__LIVE_CONFIG__' );
+          foreach ( array( 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_HOST' ) as $nimbo_key ) {
+          	if ( preg_match( "/define\\(\\s*['\"]" . $nimbo_key . "['\"]\\s*,\\s*['\"](.*?)['\"]\\s*\\)/", $nimbo_live, $nimbo_m ) ) {
+          		define( $nimbo_key, stripcslashes( $nimbo_m[1] ) );
+          	}
+          }
+          unset( $nimbo_live, $nimbo_m, $nimbo_key );
+          define( 'DB_CHARSET', 'utf8mb4' );
+          define( 'DB_COLLATE', '' );
+          __SALTS__
+          $table_prefix = 'stg_';
+          define( 'WP_ENVIRONMENT_TYPE', 'staging' );
+          define( 'WP_DEBUG', false );
+          define( 'DISALLOW_FILE_EDIT', true );
+          if ( ! defined( 'ABSPATH' ) ) {
+          	define( 'ABSPATH', __DIR__ . '/' );
+          }
+          require_once ABSPATH . 'wp-settings.php';
+          PHP
+          sed -i 's/^          //' wordpress/wp-config.php
+          SALTS=$(curl -sS https://api.wordpress.org/secret-key/1.1/salt/)
+          python3 - "$SALTS" "${{ inputs.live_config }}" <<'PY'
+          import sys
+          p='wordpress/wp-config.php'; s=open(p).read()
+          s=s.replace('__SALTS__', sys.argv[1]).replace('__LIVE_CONFIG__', sys.argv[2])
+          open(p,'w').write(s)
+          PY
+          php -l wordpress/wp-config.php
+      - name: Work out the staging folder
+        id: dir
+        run: |
+          P="${{ vars.WP_PATH }}"; REL="${P#/home/*/}"; echo "rel=${REL%/}" >> "$GITHUB_OUTPUT"
+      - name: Upload WordPress to staging (takes a few minutes)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: wordpress/
+          server-dir: ${{ steps.dir.outputs.rel }}/
+      - name: Next step
+        run: echo "Done. Open https://staging.nimboagency.com now and complete the WordPress install screen."

@@ -116,6 +116,31 @@ function nimbo_render_settings_page() {
 			</table>
 			<?php submit_button(); ?>
 		</form>
+
+		<hr>
+		<h2><?php esc_html_e( 'Starting content', 'nimbo-core' ); ?></h2>
+		<?php if ( isset( $_GET['nimbo_seeded'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+			<div class="notice notice-success inline"><p><?php esc_html_e( 'Done. The Nimbo theme is active and the services, Home, About and FAQ pages are in place.', 'nimbo-core' ); ?></p></div>
+		<?php endif; ?>
+		<p><?php esc_html_e( 'Activates the Nimbo theme, uploads the logo, and creates the six services and the Home, About and FAQ pages. It only adds what is missing, so pages you have edited are left alone.', 'nimbo-core' ); ?></p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="nimbo_seed">
+			<?php wp_nonce_field( 'nimbo_seed' ); ?>
+			<?php submit_button( __( 'Set up starting content', 'nimbo-core' ), 'secondary' ); ?>
+		</form>
 	</div>
 	<?php
 }
+
+add_action(
+	'admin_post_nimbo_seed',
+	function () {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do that.', 'nimbo-core' ) );
+		}
+		check_admin_referer( 'nimbo_seed' );
+		include NIMBO_CORE_DIR . 'cli/seed.php';
+		wp_safe_redirect( admin_url( 'options-general.php?page=nimbo-settings&nimbo_seeded=1' ) );
+		exit;
+	}
+);
