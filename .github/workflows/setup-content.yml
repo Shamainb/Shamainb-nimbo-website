@@ -1,0 +1,39 @@
+name: Set up starting content
+
+# Run once per site from the Actions tab (Run workflow → pick staging or production).
+# Activates the Nimbo theme and plugin and creates the services, Home, About and FAQ pages.
+# Safe to re-run: it never overwrites pages you've edited.
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Which site
+        type: choice
+        options: [staging, production]
+        default: staging
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.site }}
+    steps:
+      - name: Run the setup script on the server
+        env:
+          KEY: ${{ secrets.SSH_KEY }}
+          HOST: ${{ secrets.SSH_HOST }}
+          USER: ${{ secrets.SSH_USER }}
+          PORT: ${{ secrets.SSH_PORT }}
+          WP_PATH: ${{ vars.WP_PATH }}
+        run: |
+          mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          PORT="${PORT:-22}"
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -p "$PORT" "$USER@$HOST" bash -s -- "$WP_PATH" <<'REMOTE'
+            set -e
+            cd "$1"
+            if command -v wp >/dev/null 2>&1; then WP=wp; else
+              [ -f ~/wp-cli.phar ] || curl -sSLo ~/wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+              WP="php $HOME/wp-cli.phar"
+            fi
+            $WP eval-file wp-content/plugins/nimbo-core/cli/seed.php
+          REMOTE

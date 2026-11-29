@@ -32,10 +32,12 @@ Only code lives here. Pages, services, leads and images live in the WordPress da
 
 1. Buy a WordPress hosting plan with SSH access (Afrihost or Xneelo), renew the domain and point it at the hosting.
 2. Install WordPress twice: the live site at the domain and staging at e.g. `staging.nimboagency.com`. On staging, tick *Settings → Reading → Discourage search engines*.
-3. In GitHub, *Settings → Environments*: create `staging` and `production`. Add secrets `SSH_HOST`, `SSH_USER`, `SSH_KEY`, `SSH_PORT` and variable `WP_PATH` to each. Add yourself as a required reviewer on `production`.
-4. Push to `main` and approve, then on each site run `wp eval-file wp-content/plugins/nimbo-core/cli/seed.php` once to create the starting content.
-5. Install an SMTP plugin (for example WP Mail SMTP with your business mailbox) so lead emails don't land in spam.
-6. Submit `https://nimboagency.com/wp-sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+3. In cPanel → *SSH Access*, generate a key named `github-deploy`, authorise it, and copy the private key.
+4. In GitHub, *Settings → Secrets and variables → Actions*, add repository secrets `SSH_HOST` (kregg.aserv.co.za), `SSH_USER` (your cPanel username), `SSH_PORT` (22 unless Afrihost says otherwise) and `SSH_KEY` (the private key).
+5. In *Settings → Environments*, create `staging` and `production`. Give each a variable `WP_PATH`: the folder WordPress is installed in (for example `/home/USER/staging.nimboagency.com` and `/home/USER/public_html`). Add yourself as a required reviewer on `production`.
+6. Push to `main` and approve. Then in *Actions → Set up starting content*, run it once for staging and once for production.
+7. Install an SMTP plugin (for example WP Mail SMTP with your business mailbox) so lead emails don't land in spam.
+8. Submit `https://nimboagency.com/wp-sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 
 ## Running it locally
 
