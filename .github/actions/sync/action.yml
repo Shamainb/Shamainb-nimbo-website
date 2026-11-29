@@ -1,36 +1,21 @@
 name: Sync code to a WordPress install
-description: Uploads only the Nimbo theme and plugin over FTPS (Afrihost blocks SSH from GitHub). Content, uploads and the database are never touched.
+description: Uploads only the Nimbo theme and plugin through the cPanel API (Afrihost blocks SSH and FTP from GitHub). Content, uploads and the database are never touched.
 inputs:
-  server: { required: true }
-  username: { required: true }
-  password: { required: true }
+  host: { required: true }
+  token: { required: true }
   path: { required: true, description: 'WordPress folder on the server, e.g. /home/user/public_html' }
 runs:
   using: composite
   steps:
-    - id: dir
-      shell: bash
+    - shell: bash
+      env:
+        CPANEL_HOST: ${{ inputs.host }}
+        CPANEL_USER: nimboar4i8i3
+        CPANEL_TOKEN: ${{ inputs.token }}
+        WP: ${{ inputs.path }}
       run: |
-        P="${{ inputs.path }}"
-        if [ -z "$P" ]; then echo "::error::WP_PATH is not set for this environment (Settings → Environments → Environment variables)."; exit 1; fi
-        # The FTP account's home is /home/<cpanel user>, so strip that prefix.
-        REL="${P#/home/*/}"
-        echo "rel=${REL%/}" >> "$GITHUB_OUTPUT"
-    - name: Upload theme
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-      with:
-        server: ${{ inputs.server }}
-        username: ${{ inputs.username }}
-        password: ${{ inputs.password }}
-        protocol: ftps
-        local-dir: wp-content/themes/nimbo/
-        server-dir: ${{ steps.dir.outputs.rel }}/wp-content/themes/nimbo/
-    - name: Upload plugin
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-      with:
-        server: ${{ inputs.server }}
-        username: ${{ inputs.username }}
-        password: ${{ inputs.password }}
-        protocol: ftps
-        local-dir: wp-content/plugins/nimbo-core/
-        server-dir: ${{ steps.dir.outputs.rel }}/wp-content/plugins/nimbo-core/
+        if [ -z "$WP" ]; then echo "::error::WP_PATH is not set for this environment (Settings → Environments → Environment variables)."; exit 1; fi
+        WP="${WP%/}"
+        S=.github/scripts/cpanel-upload.sh
+        $S wp-content/themes/nimbo "$WP/wp-content/themes/nimbo" replace
+        $S wp-content/plugins/nimbo-core "$WP/wp-content/plugins/nimbo-core" replace

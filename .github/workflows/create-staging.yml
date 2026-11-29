@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging
     steps:
+      - uses: actions/checkout@v4
       - name: Download WordPress
         run: |
           curl -sSL https://wordpress.org/latest.tar.gz | tar xz
@@ -52,18 +53,15 @@ jobs:
           open(p,'w').write(s)
           PY
           php -l wordpress/wp-config.php
-      - name: Work out the staging folder
-        id: dir
+      - name: Upload WordPress to staging
+        env:
+          CPANEL_HOST: ${{ secrets.SSH_HOST }}
+          CPANEL_USER: nimboar4i8i3
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          WP: ${{ vars.WP_PATH }}
         run: |
-          P="${{ vars.WP_PATH }}"; REL="${P#/home/*/}"; echo "rel=${REL%/}" >> "$GITHUB_OUTPUT"
-      - name: Upload WordPress to staging (takes a few minutes)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: wordpress/
-          server-dir: ${{ steps.dir.outputs.rel }}/
+          if [ -z "$WP" ]; then echo "::error::WP_PATH is not set for staging."; exit 1; fi
+          # Unpacks into the staging folder; nothing there is deleted.
+          .github/scripts/cpanel-upload.sh wordpress "${WP%/}"
       - name: Next step
         run: echo "Done. Open https://staging.nimboagency.com now and complete the WordPress install screen."

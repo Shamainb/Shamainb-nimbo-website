@@ -1,0 +1,17 @@
+name: Test cPanel connection
+# Read-only: lists the staging folder through the cPanel API to prove the token works.
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - env:
+          H: ${{ secrets.SSH_HOST }}
+          T: ${{ secrets.CPANEL_TOKEN }}
+          WP: ${{ vars.WP_PATH }}
+        run: |
+          echo "token length: ${#T}"
+          curl -sS --max-time 30 -o out.json -w "HTTP %{http_code}\n" -H "Authorization: cpanel nimboar4i8i3:$T" \
+            -G "https://$H:2083/execute/Fileman/list_files" --data-urlencode "dir=$WP" || true
+          python3 -c 'import json;d=json.load(open("out.json"));print("status:",d.get("status"),d.get("errors"));print("files:",[f["file"] for f in (d.get("data") or [])][:30])' || head -c 400 out.json

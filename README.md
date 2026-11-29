@@ -11,7 +11,7 @@ Only code lives here. Pages, services, leads and images live in the WordPress da
 | `wp-content/themes/nimbo` | The look. `theme.json` holds the Figma colours (navy `#00203f`, cyan `#00e8e8`, mist `#f1f1f1`), fonts (IBM Plex Sans JP, Comfortaa, Open Sans, self-hosted) and spacing. `patterns/` has one file per Figma section. |
 | `wp-content/plugins/nimbo-core` | The backend: Services (with "From" prices), Projects, the enquiry form, the Leads inbox, Settings → Nimbo, structured data for Google and AI, and robots.txt rules. |
 | `wp-content/plugins/nimbo-core/cli/seed.php` | One-time setup for a fresh install: activates the theme and plugin, uploads the logo, creates the 6 services, Home, About and FAQ pages. Safe to re-run. |
-| `.github/workflows` | `ci.yml` checks the code on every push. `deploy.yml` sends the theme and plugin to staging, then to live after approval. `create-staging.yml` installs WordPress on staging once. |
+| `.github/workflows` | `ci.yml` checks the code on every push. `deploy.yml` sends the theme and plugin (via the cPanel API) to staging, then to live after approval. `create-staging.yml` installs WordPress on staging once. |
 
 ## How changes flow
 
@@ -30,11 +30,11 @@ Only code lives here. Pages, services, leads and images live in the WordPress da
 
 ## Setting up hosting (once)
 
-Afrihost blocks SSH from GitHub's servers, so deploys use secure FTP (FTPS on port 21).
+Afrihost blocks SSH and FTP logins from GitHub's servers, so deploys upload through cPanel's own HTTPS API (port 2083) with an API token.
 
 1. Hosting: Afrihost Silver Linux (cPanel user `nimboar4i8i3`). Live WordPress is in `public_html`; staging is the `staging.nimboagency.com` subdomain. The plan has one database, so staging shares it using its own `stg_` tables.
-2. In cPanel → *FTP Accounts*, create `deploy@nimboagency.com` with directory `/home/nimboar4i8i3` (the home folder, so it can reach both sites).
-3. In GitHub, *Settings → Secrets and variables → Actions*, add repository secrets `SSH_HOST` (`kregg.aserv.co.za`), `FTP_USERNAME` (`deploy@nimboagency.com`) and `FTP_PASSWORD`.
+2. In cPanel → *Manage API Tokens*, create a token named `github` with no expiry.
+3. In GitHub, *Settings → Secrets and variables → Actions*, add repository secrets `SSH_HOST` (`kregg.aserv.co.za`) and `CPANEL_TOKEN` (the token). *Actions → Test cPanel connection* checks it.
 4. In *Settings → Environments*: `staging` with `WP_PATH` = `/home/nimboar4i8i3/staging.nimboagency.com`, and `production` with `WP_PATH` = `/home/nimboar4i8i3/public_html` and you as required reviewer.
 5. Run *Actions → Create staging site* once, then open https://staging.nimboagency.com and finish the WordPress install screen.
 6. Push to `main` (or re-run *Deploy*). Staging updates; approve to update live.
