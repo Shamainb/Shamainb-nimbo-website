@@ -1,0 +1,31 @@
+name: Check server connection
+
+# Diagnostic: which SSH port answers, and can the key log in?
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Probe ports and log in
+        env:
+          KEY: ${{ secrets.SSH_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.SSH_PASSPHRASE }}
+          HOST: ${{ secrets.SSH_HOST }}
+          USER: ${{ secrets.SSH_USER }}
+          PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          echo "Host resolves to: $(getent hosts "$HOST" | awk '{print $1}')"
+          for p in "$PORT" 22 2222 22022 2022 7822; do
+            if timeout 8 bash -c "echo > /dev/tcp/$HOST/$p" 2>/dev/null; then
+              echo "port $p: open  banner: $(timeout 5 bash -c "exec 3<>/dev/tcp/$HOST/$p; head -c 60 <&3" 2>/dev/null | tr -d '\r\n')"
+            else echo "port $p: closed or filtered"; fi
+          done
+          mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          echo "Key file first line: $(head -1 ~/.ssh/deploy)"
+          eval "$(ssh-agent -s)" > /dev/null
+          printf '#!/bin/sh\necho "$SSH_PASSPHRASE"\n' > ~/.ssh/askpass && chmod 700 ~/.ssh/askpass
+          DISPLAY=:0 SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force ssh-add ~/.ssh/deploy < /dev/null
+          ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=15 -p "${PORT:-22}" "$USER@$HOST" 'echo LOGIN OK; whoami; command -v wp rsync php; php -v | head -1' || echo "SSH login failed (exit $?)"
