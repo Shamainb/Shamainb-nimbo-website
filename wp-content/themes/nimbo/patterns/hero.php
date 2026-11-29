@@ -30,7 +30,7 @@
 
 <!-- wp:column {"verticalAlignment":"center","className":"nimbo-hero-art"} -->
 <div class="wp-block-column is-vertically-aligned-center nimbo-hero-art"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"nimbo-hero-phones"} -->
-<figure class="wp-block-image size-full nimbo-hero-phones"><img src="<?php echo nimbo_img( 'hero-phones.webp' ); ?>" alt="Three phone screens showing mobile websites designed by Nimbo: a plumbing company, a café ordering app and a learning platform"/></figure>
+<figure class="wp-block-image size-full nimbo-hero-phones"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/hero-phones.webp' ) ); ?>" alt="Three phone screens showing mobile websites designed by Nimbo: a plumbing company, a café ordering app and a learning platform"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>

@@ -15,13 +15,16 @@ runs:
         KEY: ${{ inputs.key }}
         SSH_PASSPHRASE: ${{ inputs.passphrase }}
       run: |
+        if [ -z "${{ inputs.path }}" ]; then echo "::error::WP_PATH is not set for this environment (Settings → Environments → Environment variables)."; exit 1; fi
         mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
         # cPanel insists on a passphrase, so unlock the key once with ssh-agent.
         eval "$(ssh-agent -s)" > /dev/null
         printf '#!/bin/sh\necho "$SSH_PASSPHRASE"\n' > ~/.ssh/askpass && chmod 700 ~/.ssh/askpass
         DISPLAY=:0 SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force ssh-add ~/.ssh/deploy < /dev/null
         PORT="${{ inputs.port }}"; PORT="${PORT:-22}"
-        ssh-keyscan -p "$PORT" "${{ inputs.host }}" >> ~/.ssh/known_hosts
+        ssh-keyscan -T 20 -p "$PORT" "${{ inputs.host }}" >> ~/.ssh/known_hosts || true
+        echo "Connecting to the server…"
+        ssh -o BatchMode=yes -o ConnectTimeout=20 -p "$PORT" "${{ inputs.user }}@${{ inputs.host }}" "test -d '${{ inputs.path }}/wp-content' || { echo 'No WordPress found in ${{ inputs.path }}'; exit 1; }"
         RSH="ssh -p $PORT"
         for dir in themes/nimbo plugins/nimbo-core; do
           rsync -az --delete -e "$RSH" "wp-content/$dir/" "${{ inputs.user }}@${{ inputs.host }}:${{ inputs.path }}/wp-content/$dir/"
