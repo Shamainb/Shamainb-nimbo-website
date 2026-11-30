@@ -33,7 +33,7 @@
 <!-- /wp:group -->
 
 <!-- wp:html -->
-<div class="n-brandbox"><img class="n-bb-mark" src="<?php echo esc_url( nimbo_img( 'brand-mark-white.png' ) ); ?>" alt="" width="600" height="649"><ul class="n-bb-list"><li><a href="/services/websites/"><span>01</span>Websites</a></li><li><a href="/services/e-commerce/"><span>02</span>Online stores</a></li><li><a href="/services/custom-business-systems/"><span>03</span>Business systems</a></li><li><a href="/services/cybersecurity/"><span>04</span>Cybersecurity</a></li></ul></div>
+<div class="n-brandbox"><img class="n-bb-mark" src="<?php echo esc_url( nimbo_img( 'brand-mark-white.png' ) ); ?>" alt="" width="132" height="143"><ul class="n-bb-list"><li><a href="/services/websites/"><span>01</span>Websites</a></li><li><a href="/services/e-commerce/"><span>02</span>Online stores</a></li><li><a href="/services/custom-business-systems/"><span>03</span>Business systems</a></li><li><a href="/services/cybersecurity/"><span>04</span>Cybersecurity</a></li></ul></div>
 <!-- /wp:html --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
