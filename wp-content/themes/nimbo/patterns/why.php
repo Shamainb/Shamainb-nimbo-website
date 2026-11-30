@@ -19,7 +19,15 @@
 
 <!-- wp:paragraph {"className":"n-intro"} -->
 <p class="n-intro">We are a new, founder-led agency, so you work directly with the people building your site.</p>
-<!-- /wp:paragraph --></div>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"n-mini"} -->
+<p class="n-mini">Who we work with</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="n-trades"><li>Real estate</li><li>Event organisers</li><li>Professional services</li><li>Shops &amp; online stores</li><li>Startups</li></ul>
+<!-- /wp:html --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"n-reasons"} -->
@@ -70,6 +78,10 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<div class="n-promises-wrap"><ul class="n-promises n-rv" aria-label="Our promises"><li><b>Fixed quote</b><span>Agreed in writing before any work starts</span></li><li><b>Reply in 1 working day</b><span>Usually the same day on WhatsApp</span></li><li><b>Yours to keep</b><span>Domains registered in your name</span></li><li><b>Support after launch</b><span>Updates, backups and security checks</span></li></ul></div>
+<!-- /wp:html --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

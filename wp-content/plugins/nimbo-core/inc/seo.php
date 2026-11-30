@@ -187,6 +187,37 @@ add_action(
 		if ( $desc ) {
 			printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_trim_words( wp_strip_all_tags( $desc ), 30, '…' ) ) );
 		}
+
+		// Link previews (WhatsApp, LinkedIn, Facebook, X).
+		$og_title = is_front_page() ? 'Nimbo Agency – Your digital growth partner' : wp_get_document_title();
+		$og_desc  = $desc ? wp_trim_words( wp_strip_all_tags( $desc ), 30, '…' ) : 'Websites, online stores, business systems and cybersecurity for small and growing businesses.';
+		$og_url   = is_singular() ? get_permalink() : home_url( add_query_arg( array() ) );
+		$og_img   = get_theme_file_uri( 'assets/images/og-share.jpg' );
+		$tags     = array(
+			'og:type'        => is_front_page() ? 'website' : 'article',
+			'og:site_name'   => 'Nimbo Agency',
+			'og:locale'      => 'en_ZA',
+			'og:title'       => $og_title,
+			'og:description' => $og_desc,
+			'og:url'         => $og_url,
+			'og:image'       => $og_img,
+			'og:image:width' => '1200',
+			'og:image:height' => '630',
+			'og:image:alt'   => 'Nimbo Agency – Your digital growth partner',
+		);
+		foreach ( $tags as $k => $v ) {
+			printf( '<meta property="%s" content="%s">' . "\n", esc_attr( $k ), esc_attr( $v ) );
+		}
+		printf( '<meta name="twitter:card" content="summary_large_image">' . "\n" );
+		printf( '<meta name="twitter:image" content="%s">' . "\n", esc_url( $og_img ) );
+
+		// Browser tab and home-screen icons, unless a Site Icon is set in the dashboard.
+		if ( ! has_site_icon() ) {
+			printf( '<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url( get_theme_file_uri( 'assets/images/icon-32.png' ) ) );
+			printf( '<link rel="icon" href="%s" sizes="192x192">' . "\n", esc_url( get_theme_file_uri( 'assets/images/icon-512.png' ) ) );
+			printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/images/icon-180.png' ) ) );
+			echo '<meta name="theme-color" content="#00203f">' . "\n";
+		}
 	},
 	5
 );

@@ -10,7 +10,7 @@
 <section class="wp-block-group n-hero" id="top"><!-- wp:group {"className":"n-wrap n-hero-grid"} -->
 <div class="wp-block-group n-wrap n-hero-grid"><!-- wp:group {"className":"n-hero-copy"} -->
 <div class="wp-block-group n-hero-copy"><!-- wp:heading {"level":1,"className":"n-wordmark"} -->
-<h1 class="wp-block-heading n-wordmark">NIMBO<br>AGENCY</h1>
+<h1 class="wp-block-heading n-wordmark">NIMBO<br>AGENCY<span class="screen-reader-text"> – websites, online stores and business systems for small businesses</span></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"n-tagline"} -->
@@ -27,7 +27,7 @@
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"n-btn-ghost"} -->
-<div class="wp-block-button n-btn-ghost"><a class="wp-block-button__link wp-element-button" href="#work">See our work</a></div>
+<div class="wp-block-button n-btn-ghost"><a class="wp-block-button__link wp-element-button" href="#how">How it works</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->

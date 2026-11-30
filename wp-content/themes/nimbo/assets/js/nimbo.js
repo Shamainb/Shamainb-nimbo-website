@@ -8,10 +8,14 @@
 	// Wordmark: letters rise in one by one; the second line is teal.
 	var wm = document.querySelector( '.n-wordmark' );
 	if ( wm && ! reduce && ! wm.querySelector( '.n-ch' ) ) {
-		var lines = wm.innerHTML.split( /<br\s*\/?>/i );
 		if ( ! wm.getAttribute( 'aria-label' ) ) {
-			wm.setAttribute( 'aria-label', wm.textContent.replace( /\s+/g, ' ' ).trim() );
+			var lbl = document.createElement( 'div' );
+			lbl.innerHTML = wm.innerHTML.replace( /<br\s*\/?>/gi, ' ' );
+			wm.setAttribute( 'aria-label', lbl.textContent.replace( /\s+/g, ' ' ).trim() );
 		}
+		// The hidden description stays in the aria-label; only the visible words are split.
+		Array.prototype.forEach.call( wm.querySelectorAll( '.screen-reader-text' ), function ( s ) { s.remove(); } );
+		var lines = wm.innerHTML.split( /<br\s*\/?>/i );
 		var n = 0;
 		wm.innerHTML = lines.map( function ( line, k ) {
 			var txt = document.createElement( 'div' );
@@ -22,6 +26,15 @@
 		} ).join( '<br>' );
 	} else if ( wm ) {
 		wm.innerHTML = wm.innerHTML.replace( /<br\s*\/?>(.*)$/i, '<br><span class="n-ag">$1</span>' );
+	}
+
+	// Floating WhatsApp button: step aside while the contact section is on screen.
+	var fab = document.querySelector( '.n-wa-float' );
+	var contact = document.getElementById( 'contact' );
+	if ( fab && contact && 'IntersectionObserver' in window ) {
+		new IntersectionObserver( function ( entries ) {
+			fab.classList.toggle( 'is-hidden', entries[0].isIntersecting );
+		}, { threshold: 0.15 } ).observe( contact );
 	}
 
 	if ( reduce ) {

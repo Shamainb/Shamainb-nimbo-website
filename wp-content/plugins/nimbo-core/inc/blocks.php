@@ -363,3 +363,22 @@ function nimbo_render_contact_details() {
 	}
 	return $items ? '<div ' . nimbo_wrapper( 'n-fcol' ) . '><b>' . esc_html__( 'Contact', 'nimbo-core' ) . '</b>' . implode( '', $items ) . '</div>' : '';
 }
+
+/*
+ * Floating WhatsApp button on every front-end page (hidden while the contact
+ * section is on screen; see nimbo.js). Off when no WhatsApp number is set.
+ */
+add_action(
+	'wp_footer',
+	function () {
+		$wa = nimbo_setting( 'whatsapp' );
+		if ( ! $wa || is_admin() ) {
+			return;
+		}
+		printf(
+			'<a class="n-wa-float" href="%s" target="_blank" rel="noopener" aria-label="%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 9.2c.3 1.7 1.6 3.2 3.4 3.9l.9-.9 1.6.7-.3 1.4c-2.9.1-5.7-2.6-5.8-5.6l1.4-.3.7 1.6z" fill="currentColor" stroke="none"/></svg></a>' . "\n",
+			esc_url( 'https://wa.me/' . $wa ),
+			esc_attr__( 'Chat with Nimbo Agency on WhatsApp', 'nimbo-core' )
+		);
+	}
+);

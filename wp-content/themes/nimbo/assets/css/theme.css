@@ -531,3 +531,31 @@ body .n-footer .n-fbot { display: flex; justify-content: space-between; gap: 16p
 body .nimbo-page h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; margin-top: 2.4rem; }
 body .nimbo-page .nimbo-service-lede { margin-bottom: 1.5rem; color: var(--navy); }
 body .nimbo-page .nimbo-page-title { margin-top: .4rem; }
+
+/* ---------- Who we work with + promises ---------- */
+.n-mini { font: 700 13px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--navy); margin-top: 10px; }
+.n-trades { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.n-trades li { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(0, 32, 63, .12); font-size: 14px; font-weight: 600; color: var(--navy); }
+.n-promises-wrap { grid-column: 1 / -1; min-width: 0; }
+.n-promises {
+	list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+	border-radius: 24px; background: var(--navy); overflow: hidden;
+}
+.n-promises li { padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid rgba(255, 255, 255, .12); }
+.n-promises li:first-child { border-left: 0; }
+.n-promises b { font: 700 19px/1.25 var(--display); color: #fff; }
+.n-promises b::before { content: ""; display: block; width: 26px; height: 3px; border-radius: 3px; background: var(--cyan); margin-bottom: 14px; }
+.n-promises span { font-size: 15px; color: rgba(255, 255, 255, .78); }
+@media (max-width: 1100px) { .n-promises { grid-template-columns: repeat(2, minmax(0, 1fr)); } .n-promises li:nth-child(3) { border-left: 0; } .n-promises li:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .12); } }
+@media (max-width: 600px) { .n-promises { grid-template-columns: minmax(0, 1fr); } .n-promises li { border-left: 0; } .n-promises li + li { border-top: 1px solid rgba(255, 255, 255, .12); } }
+
+/* ---------- Floating WhatsApp button ---------- */
+.n-wa-float {
+	position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 58px; height: 58px; border-radius: 50%;
+	display: flex; align-items: center; justify-content: center; background: var(--navy); color: var(--cyan);
+	box-shadow: 0 10px 28px rgba(0, 32, 63, .35), 0 0 0 4px rgba(0, 232, 232, .25); transition: transform .25s, opacity .3s;
+}
+.n-wa-float:hover { transform: translateY(-3px) scale(1.04); }
+.n-wa-float svg { width: 28px; height: 28px; }
+.n-wa-float.is-hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+@media (max-width: 600px) { .n-wa-float { right: 14px; bottom: 14px; width: 54px; height: 54px; } }
