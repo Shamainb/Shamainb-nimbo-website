@@ -20,6 +20,7 @@ jobs:
         with:
           host: ${{ secrets.SSH_HOST }}
           token: ${{ secrets.CPANEL_TOKEN }}
+          password: ${{ secrets.CPANEL_PASSWORD }}
           path: ${{ vars.WP_PATH }}
 
   production:
@@ -33,4 +34,5 @@ jobs:
         with:
           host: ${{ secrets.SSH_HOST }}
           token: ${{ secrets.CPANEL_TOKEN }}
+          password: ${{ secrets.CPANEL_PASSWORD }}
           path: ${{ vars.WP_PATH }}

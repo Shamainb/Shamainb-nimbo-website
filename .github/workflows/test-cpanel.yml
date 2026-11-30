@@ -1,5 +1,5 @@
 name: Test cPanel connection
-# Read-only: lists the staging folder through the cPanel API to prove the token works.
+# Read-only: lists the staging folder through the cPanel API to prove the login works.
 on: workflow_dispatch
 jobs:
   test:
@@ -9,11 +9,11 @@ jobs:
       - env:
           H: ${{ secrets.SSH_HOST }}
           T: ${{ secrets.CPANEL_TOKEN }}
+          PW: ${{ secrets.CPANEL_PASSWORD }}
           WP: ${{ vars.WP_PATH }}
         run: |
-          echo "token length: ${#T}"
-          for port in 2083 443; do echo "-- certificate on $port"; echo | timeout 20 openssl s_client -connect "$H:$port" -servername "$H" 2>/dev/null | openssl x509 -noout -subject -issuer -ext subjectAltName -fingerprint -sha256 2>&1 | sed "s/$H/(host)/g"; done
-          echo | timeout 20 openssl s_client -connect "$H:2083" -servername "$H" 2>/dev/null | openssl x509 -noout -pubkey | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64 | sed 's/^/pubkey pin: sha256\/\//' 
-          curl -sS --max-time 30 -o out.json -w "HTTP %{http_code}\n" -H "Authorization: cpanel nimboar4i8i3:$T" \
+          echo "token length: ${#T}, password length: ${#PW}"
+          if [ -n "$T" ]; then A="Authorization: cpanel nimboar4i8i3:$T"; else A="Authorization: Basic $(printf '%s:%s' nimboar4i8i3 "$PW" | base64 -w0)"; fi
+          curl -sS --max-time 30 -o out.json -w "HTTP %{http_code}\n" -H "$A" \
             -G "https://$H:2083/execute/Fileman/list_files" --data-urlencode "dir=$WP" || true
-          python3 -c 'import json;d=json.load(open("out.json"));print("status:",d.get("status"),d.get("errors"));print("files:",[f["file"] for f in (d.get("data") or [])][:30])' || head -c 400 out.json
+          python3 -c 'import json;d=json.load(open("out.json"));print("status:",d.get("status"),d.get("errors"));print("files:",[f["file"] for f in (d.get("data") or [])][:30])' || head -c 300 out.json

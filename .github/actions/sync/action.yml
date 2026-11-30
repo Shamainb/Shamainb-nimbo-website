@@ -2,7 +2,8 @@ name: Sync code to a WordPress install
 description: Uploads only the Nimbo theme and plugin through the cPanel API (Afrihost blocks SSH and FTP from GitHub). Content, uploads and the database are never touched.
 inputs:
   host: { required: true }
-  token: { required: true }
+  token: { required: false }
+  password: { required: false }
   path: { required: true, description: 'WordPress folder on the server, e.g. /home/user/public_html' }
 runs:
   using: composite
@@ -12,6 +13,7 @@ runs:
         CPANEL_HOST: ${{ inputs.host }}
         CPANEL_USER: nimboar4i8i3
         CPANEL_TOKEN: ${{ inputs.token }}
+        CPANEL_PASSWORD: ${{ inputs.password }}
         WP: ${{ inputs.path }}
       run: |
         if [ -z "$WP" ]; then echo "::error::WP_PATH is not set for this environment (Settings → Environments → Environment variables)."; exit 1; fi

@@ -58,6 +58,7 @@ jobs:
           CPANEL_HOST: ${{ secrets.SSH_HOST }}
           CPANEL_USER: nimboar4i8i3
           CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          CPANEL_PASSWORD: ${{ secrets.CPANEL_PASSWORD }}
           WP: ${{ vars.WP_PATH }}
         run: |
           if [ -z "$WP" ]; then echo "::error::WP_PATH is not set for staging."; exit 1; fi

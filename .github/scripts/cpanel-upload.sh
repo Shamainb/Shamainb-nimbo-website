@@ -6,13 +6,19 @@
 #
 # The local folder's contents end up inside <server folder>. With "replace",
 # the server folder is deleted first so removed files don't linger.
-# Needs env: CPANEL_HOST, CPANEL_USER, CPANEL_TOKEN.
+# Needs env: CPANEL_HOST, CPANEL_USER, and CPANEL_TOKEN or CPANEL_PASSWORD.
 set -euo pipefail
 SRC="${1%/}"; DEST="${2%/}"; MODE="${3:-}"
 : "${CPANEL_HOST:?}" "${CPANEL_USER:?}"
-if [ -z "${CPANEL_TOKEN:-}" ]; then echo "::error::The CPANEL_TOKEN secret is missing (Settings → Secrets and variables → Actions)."; exit 1; fi
 API="https://${CPANEL_HOST}:2083"
-AUTH="Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}"
+# An API token if there is one, otherwise the cPanel login password.
+if [ -n "${CPANEL_TOKEN:-}" ]; then
+  AUTH="Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}"
+elif [ -n "${CPANEL_PASSWORD:-}" ]; then
+  AUTH="Authorization: Basic $(printf '%s:%s' "$CPANEL_USER" "$CPANEL_PASSWORD" | base64 -w0)"
+else
+  echo "::error::Add the CPANEL_PASSWORD (or CPANEL_TOKEN) secret in Settings → Secrets and variables → Actions."; exit 1
+fi
 PARENT="$(dirname "$DEST")"; NAME="$(basename "$DEST")"
 ZIP="nimbo-upload-$$.zip"
 
