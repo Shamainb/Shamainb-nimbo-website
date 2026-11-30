@@ -30,9 +30,9 @@ jobs:
           grep -vE '^> PASS' out.txt | grep -E '^[<>*] |^curl' | grep -v 'Trying\|TLS\|ALPN\|CAfile\|CApath\|SSL\|subject\|issuer\|date\|expire\|certificate' 
           rm -f out.txt
           echo "-- top folder listing:"
-          curl -sS --ssl-reqd --max-time 30 -u "$U:$PW" --list-only "ftp://$H/" || true
-          echo "-- staging folder listing:"
-          curl -sS --ssl-reqd --max-time 30 -u "$U:$PW" --list-only "ftp://$H/staging.nimboagency.com/" || true
+          curl -sS --ssl-reqd --max-time 30 -u "$U:$PW" "ftp://$H/" || true
+          echo "-- public_html listing:"
+          curl -sS --ssl-reqd --max-time 30 -u "$U:$PW" "ftp://$H/public_html/" || true
   shape-without-environment:
     runs-on: ubuntu-latest
     steps:
