@@ -184,6 +184,15 @@ foreach ( array( 'nimbo/hero', 'nimbo/projects', 'nimbo/about-home', 'nimbo/serv
 	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
 	if ( $pattern ) {
 		$home_blocks[] = $pattern['content'];
+		continue;
+	}
+	// When run from the dashboard the theme was only just switched on, so its
+	// patterns aren't registered in this request yet: read the files directly.
+	$file = get_theme_root() . '/nimbo/patterns/' . substr( $slug, 6 ) . '.php';
+	if ( is_readable( $file ) ) {
+		ob_start();
+		include $file;
+		$home_blocks[] = trim( (string) ob_get_clean() );
 	}
 }
 $home = $ensure( 'page', 'home', array( 'post_title' => 'Home', 'post_content' => implode( "\n\n", $home_blocks ) ) );
