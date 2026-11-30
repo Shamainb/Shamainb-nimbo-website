@@ -18,7 +18,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"n-lead"} -->
-<p class="n-lead">We design, build and look after websites, online stores and smart business systems for small and growing businesses.</p>
+<p class="n-lead">We build websites, online stores and business systems for small businesses, then stay on to keep them running.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"className":"n-ctas"} -->

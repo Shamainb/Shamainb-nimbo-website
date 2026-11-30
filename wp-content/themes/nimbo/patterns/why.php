@@ -14,11 +14,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">A small team that treats your business like our own.</h2>
+<h2 class="wp-block-heading">You deal with the people doing the work.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"n-intro"} -->
-<p class="n-intro">We are a new, founder-led agency, so you work directly with the people building your site.</p>
+<p class="n-intro">Nimbo is a new, founder-led agency. The people you talk to are the people who design and build your site.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"n-mini"} -->
@@ -38,11 +38,11 @@
 
 <!-- wp:group {"className":"n-reason-text"} -->
 <div class="wp-block-group n-reason-text"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Close and reachable</h3>
+<h3 class="wp-block-heading">A real person on WhatsApp</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Message us on WhatsApp and a real person replies, usually the same day.</p>
+<p>Message us and one of the founders replies, usually the same day.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -54,11 +54,11 @@
 
 <!-- wp:group {"className":"n-reason-text"} -->
 <div class="wp-block-group n-reason-text"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Quick to launch</h3>
+<h3 class="wp-block-heading">Live in weeks</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Clear steps and fast turnaround, so you are online in weeks, not months.</p>
+<p>Most sites go live in two to four weeks, once we have your content.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -70,11 +70,11 @@
 
 <!-- wp:group {"className":"n-reason-text"} -->
 <div class="wp-block-group n-reason-text"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Here after launch</h3>
+<h3 class="wp-block-heading">We stay after launch</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Updates, backups and security checks to keep your site healthy as you grow.</p>
+<p>Updates, backups and security checks, so your site keeps working long after go-live.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

@@ -14,11 +14,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">A clear process, from first chat to launch.</h2>
+<h2 class="wp-block-heading">From first WhatsApp to launch day.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"n-sub"} -->
-<p class="n-sub">You always know what happens next, how long it takes and what you will get at each stage.</p>
+<p class="n-sub">Every stage has a time frame and something you can hold us to.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -114,7 +114,7 @@
 
 <!-- wp:group {"className":"n-tl-cta n-rv"} -->
 <div class="wp-block-group n-tl-cta n-rv"><!-- wp:paragraph -->
-<p>Ready when you are.</p>
+<p>It starts with a short chat.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

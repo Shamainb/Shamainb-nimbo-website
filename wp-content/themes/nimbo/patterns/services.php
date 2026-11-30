@@ -19,7 +19,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Everything your business needs to grow online.</h2>
+<h2 class="wp-block-heading">Start with one. Add the rest when you’re ready.</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 

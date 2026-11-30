@@ -15,11 +15,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Let's create <span>something great</span> together.</h2>
+<h2 class="wp-block-heading">Tell us what <span>your business</span> needs.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Whether it's a new website, an online store or a system for your team, we'd love to hear about it.</p>
+<p>A new website, an online store, a booking system or a security check. Send a message and we'll reply within one working day.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

@@ -110,7 +110,7 @@ kses_remove_filters();
 
 // Content version 2 (2026-11-30): redesign, no prices anywhere on the site.
 // Older content is replaced once; after that edits made in the dashboard are kept.
-$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 10;
+$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 11;
 
 /**
  * Create a post, or overwrite it once when upgrading the content version.
@@ -137,7 +137,7 @@ $services = array(
 	array(
 		'slug' => 'e-commerce', 'title' => 'Online stores', 'icon' => 'ecommerce', 'display' => 'card',
 		'for' => 'For shops & brands', 'points' => "Product catalogue\nSecure payments\nStock you can manage",
-		'excerpt' => 'Sell online with secure payments and an easy checkout.',
+		'excerpt' => 'Sell online with local card payments, delivery options and stock you control.',
 		'body' => array(
 			$p( 'We build online stores on WooCommerce or Shopify for South African and international brands that want to sell online properly, not just post products on social media.' ),
 			$h2( 'What you get' ),
@@ -149,7 +149,7 @@ $services = array(
 	array(
 		'slug' => 'websites', 'title' => 'Websites', 'icon' => 'globe', 'display' => 'featured',
 		'for' => 'For every business', 'points' => "Designed for your brand\nMobile-friendly and fast\nSet up for Google search\nContact and WhatsApp built in",
-		'excerpt' => 'A site that looks professional, loads fast and turns visitors into enquiries.',
+		'excerpt' => 'A fast, mobile-friendly site that gets you found on Google and brings in enquiries.',
 		'body' => array(
 			$p( 'A website is often the first thing a customer checks before they contact you. We design and build websites that look professional, load fast on any phone and make it easy for people to get in touch.' ),
 			$h2( 'What you get' ),
@@ -163,7 +163,7 @@ $services = array(
 	array(
 		'slug' => 'custom-business-systems', 'title' => 'Business systems', 'icon' => 'custom', 'display' => 'card',
 		'for' => 'For growing teams', 'points' => "Bookings & scheduling\nCustomer records (CRM)\nEvent management",
-		'excerpt' => 'Booking, CRM and event tools built around how your team works.',
+		'excerpt' => 'Swap spreadsheets and WhatsApp groups for one simple system for bookings, clients or events.',
 		'body' => array(
 			$p( 'If your business runs on spreadsheets, notebooks and WhatsApp groups, a simple system can save hours every week. We build booking systems, customer records (CRM) and event management tools around the way your team already works.' ),
 			$h2( 'What we build' ),
@@ -174,8 +174,8 @@ $services = array(
 	),
 	array(
 		'slug' => 'cybersecurity', 'title' => 'Cybersecurity', 'icon' => 'security', 'display' => 'card',
-		'for' => 'For peace of mind', 'points' => "Security check\nFixes & hardening\nOngoing monitoring",
-		'excerpt' => 'Checks, fixes and ongoing protection for small businesses.',
+		'for' => 'For your data & accounts', 'points' => "Security check\nFixes & hardening\nOngoing monitoring",
+		'excerpt' => 'A clear check of your email, accounts and devices, with the fixes done for you.',
 		'body' => array(
 			$p( 'Small businesses are targeted because they are easier to break into. We find your biggest security gaps and give you a clear, practical plan to close them.' ),
 			$h2( 'What we do' ),
@@ -312,6 +312,6 @@ $put(
 	)
 );
 
-update_option( 'nimbo_content_version', 10 );
+update_option( 'nimbo_content_version', 11 );
 flush_rewrite_rules();
 $log( 'Done. Next: Settings → Nimbo for your email and social links, and Settings → Reading to allow search engines once live.' );

@@ -14,7 +14,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Questions we get a lot.</h2>
+<h2 class="wp-block-heading">Straight answers.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"n-intro"} -->
