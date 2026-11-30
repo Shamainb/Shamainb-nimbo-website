@@ -43,7 +43,7 @@ register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
 add_action(
 	'init',
 	function () {
-		if ( (int) get_option( 'nimbo_content_version', 0 ) >= 2 || wp_installing() ) {
+		if ( (int) get_option( 'nimbo_content_version', 0 ) >= 3 || wp_installing() ) {
 			return;
 		}
 		if ( ! get_page_by_path( 'home' ) || 'nimbo' !== get_stylesheet() ) {

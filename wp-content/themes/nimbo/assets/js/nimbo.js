@@ -47,6 +47,20 @@
 		}, 6000 );
 	}
 
+	// Timeline: the line fills in when the section comes into view.
+	var tl = document.querySelector( '.n-tl' );
+	if ( tl && 'IntersectionObserver' in window ) {
+		tl.style.setProperty( '--fill', 0 );
+		var tio = new IntersectionObserver( function ( entries ) {
+			if ( entries[0].isIntersecting ) {
+				tl.style.setProperty( '--fill', 1 );
+				setTimeout( function () { tl.classList.add( 'is-done' ); }, 1500 );
+				tio.disconnect();
+			}
+		}, { threshold: 0.35 } );
+		tio.observe( tl );
+	}
+
 	// Hero: cyan light follows the pointer, phones tilt gently.
 	var hero = document.querySelector( '.n-hero' );
 	var tilt = document.querySelector( '.n-tilt' );

@@ -234,17 +234,27 @@ body .n-also .n-also-title { font: 700 12px var(--brand); letter-spacing: .12em;
 .n-b2 i { color: var(--cyan); }
 @keyframes n-slide { to { transform: translateX(-100%); } }
 
-/* Steps */
+/* How we work: timeline */
 .n-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
-body .n-sec .n-center { margin-bottom: 48px; }
+body .n-sec .n-center { margin-bottom: 56px; }
 .n-center h2 { max-width: 14em; }
-.n-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.n-step { background: #fff; border-radius: 28px; border-top: 4px solid var(--cyan); padding: 30px 30px 34px; display: flex; flex-direction: column; gap: 14px; transition: transform .3s, box-shadow .3s, opacity .8s; }
-.n-step:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0, 33, 64, .08); }
-.n-step-top { display: flex; justify-content: space-between; align-items: center; }
-.n-num { font: 700 62px/1 var(--display); color: transparent; -webkit-text-stroke: 1.5px rgba(0, 32, 63, .2); }
-.n-step h3 { font-size: 26px; }
-.n-ic-navy { width: 54px; height: 54px; border-radius: 18px; background: var(--navy); display: grid; place-items: center; }
+.n-center .n-sub { max-width: 34em; color: var(--soft); font-size: 18px; }
+.n-tl { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding-top: 58px; }
+.n-tl::before, .n-tl::after { content: ""; position: absolute; top: 21px; left: 12.5%; right: 12.5%; height: 3px; border-radius: 3px; background: var(--line); }
+.n-tl::after { background: linear-gradient(90deg, var(--cyan), var(--teal)); transform-origin: left; transform: scaleX(var(--fill, 1)); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+.n-st { position: relative; background: #fff; border-radius: 24px; padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 0 var(--line); transition: transform .3s, box-shadow .3s, opacity .8s; }
+.n-st:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 33, 64, .1); }
+.n-dot { position: absolute; top: -58px; left: 50%; margin-left: -22px; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--cyan); display: grid; place-items: center; font: 700 16px var(--display); box-shadow: 0 0 0 6px var(--mist); z-index: 1; transition: background .4s, color .4s; }
+.n-st:hover .n-dot, .n-tl.is-done .n-dot { background: var(--cyan); color: var(--navy); }
+body .n-st .n-when { align-self: flex-start; font: 700 11px/1 var(--brand); letter-spacing: .1em; text-transform: uppercase; color: var(--teal); background: rgba(0, 232, 232, .12); padding: 7px 11px; border-radius: 999px; }
+.n-st h3 { font-size: 22px; }
+.n-st p { font-size: 15px; color: #4a5562; }
+body .n-st .n-get { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--navy); }
+.n-get .n-ic { flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--navy); display: grid; place-items: center; }
+.n-get small { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.n-tl-cta { display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; color: var(--soft); }
+body .n-sec .n-tl-cta { margin-top: 44px; }
+.n-tl-cta .wp-block-buttons { margin: 0; }
 
 /* Projects */
 .n-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -381,7 +391,11 @@ body .n-footer .n-fbot { display: flex; justify-content: space-between; gap: 16p
 	.n-phone { width: 170px; }
 	.n-ph3 { margin-left: -85px; }
 	.n-ring { width: 340px; height: 340px; margin: -170px 0 0 -170px; }
-	.n-steps, .n-projects { grid-template-columns: minmax(0, 1fr); }
+	.n-projects { grid-template-columns: minmax(0, 1fr); }
+	.n-tl { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 64px; gap: 18px; }
+	.n-tl::before, .n-tl::after { top: 22px; bottom: 22px; left: 21px; right: auto; width: 3px; height: auto; }
+	.n-tl::after { transform-origin: top; transform: scaleY(var(--fill, 1)); }
+	.n-dot { top: 22px; left: -64px; margin-left: 0; }
 	.n-split { gap: 36px; }
 }
 @media (max-width: 600px) {
