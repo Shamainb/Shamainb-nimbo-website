@@ -10,7 +10,11 @@
 <section class="wp-block-group n-sec n-white n-work" id="work"><!-- wp:group {"className":"n-wrap"} -->
 <div class="wp-block-group n-wrap"><!-- wp:group {"className":"n-ask n-rv"} -->
 <div class="wp-block-group n-ask n-rv"><!-- wp:group {"className":"n-ask-text"} -->
-<div class="wp-block-group n-ask-text"><!-- wp:heading -->
+<div class="wp-block-group n-ask-text"><!-- wp:paragraph {"className":"n-label"} -->
+<p class="n-label">Our work</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
 <h2 class="wp-block-heading">Built to look good and work hard.</h2>
 <!-- /wp:heading -->
 

@@ -96,4 +96,20 @@
 		h.addEventListener( 'mouseenter', replay );
 		h.addEventListener( 'click', replay );
 	} );
+
+	// Hero: cyan light follows the pointer, phones tilt gently.
+	var hero = document.querySelector( '.n-hero' );
+	var tilt = document.querySelector( '.n-tilt' );
+	if ( hero && window.matchMedia( '(pointer: fine)' ).matches ) {
+		hero.addEventListener( 'pointermove', function ( e ) {
+			var r = hero.getBoundingClientRect();
+			var x = e.clientX - r.left;
+			var y = e.clientY - r.top;
+			hero.style.setProperty( '--sx', ( x - 120 ) + 'px' );
+			hero.style.setProperty( '--sy', ( y - 100 ) + 'px' );
+			if ( tilt ) {
+				tilt.style.transform = 'rotateY(' + ( ( x / r.width - 0.5 ) * 10 ) + 'deg) rotateX(' + ( -( y / r.height - 0.5 ) * 8 ) + 'deg)';
+			}
+		} );
+	}
 }() );

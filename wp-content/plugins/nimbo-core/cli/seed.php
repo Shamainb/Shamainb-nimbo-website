@@ -110,7 +110,7 @@ kses_remove_filters();
 
 // Content version 2 (2026-11-30): redesign, no prices anywhere on the site.
 // Older content is replaced once; after that edits made in the dashboard are kept.
-$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 8;
+$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 7;
 
 /**
  * Create a post, or overwrite it once when upgrading the content version.
@@ -312,6 +312,6 @@ $put(
 	)
 );
 
-update_option( 'nimbo_content_version', 8 );
+update_option( 'nimbo_content_version', 7 );
 flush_rewrite_rules();
 $log( 'Done. Next: Settings → Nimbo for your email and social links, and Settings → Reading to allow search engines once live.' );
