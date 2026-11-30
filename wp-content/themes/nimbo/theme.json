@@ -20,11 +20,6 @@
 					"color": "#00e8e8"
 				},
 				{
-					"slug": "cyan-dark",
-					"name": "Cyan (text on light)",
-					"color": "#007a7a"
-				},
-				{
 					"slug": "mist",
 					"name": "Mist (page background)",
 					"color": "#f1f1f1"
@@ -259,7 +254,7 @@
 				},
 				":hover": {
 					"color": {
-						"text": "var:preset|color|cyan-dark"
+						"text": "var:preset|color|navy"
 					}
 				}
 			},

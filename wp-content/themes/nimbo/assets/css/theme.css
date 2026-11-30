@@ -8,7 +8,6 @@
 	--navy: #00203f;
 	--navy2: #0c3056;
 	--cyan: #00e8e8;
-	--teal: #009ea8;
 	--mist: #f1f1f1;
 	--ink: #29333f;
 	--soft: #5f6b78;
@@ -85,7 +84,7 @@ body .n-home > .wp-block-post-content > * { margin-block: 0; }
 .n-links .wp-block-navigation-item__content {
 	font: 700 15px var(--brand); color: var(--navy); text-decoration: none; text-transform: none;
 }
-.n-links .wp-block-navigation-item__content:hover { color: var(--teal); }
+.n-links .wp-block-navigation-item__content:hover { color: var(--navy); text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .n-links .wp-block-navigation__responsive-container-open {
 	background: var(--navy); color: #fff; border-radius: 999px; padding: 10px;
 }
@@ -273,7 +272,7 @@ body .n-work .n-note { font-size: 13px; color: var(--soft); margin-top: 18px; }
 .n-split-text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .n-split h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; }
 .n-intro { font-size: 18px; }
-.n-intro a { color: var(--teal); font-weight: 700; }
+.n-intro a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .n-reasons { display: grid; gap: 14px; }
 .n-reason { display: flex; gap: 20px; align-items: center; background: #fff; border-radius: 24px; padding: 24px 26px; transition: transform .3s, opacity .8s; }
 .n-reason:hover { transform: translateX(6px); }
@@ -374,11 +373,11 @@ body .n-footer .n-fbot { display: flex; justify-content: space-between; gap: 16p
 .nimbo-page { padding-block: clamp(2rem, 6vw, 5rem); }
 .nimbo-page-title { font-size: clamp(36px, 5vw, 56px); margin-bottom: .5rem; }
 .nimbo-eyebrow { font: 700 13px var(--brand); letter-spacing: .12em; text-transform: uppercase; }
-.nimbo-eyebrow a { text-decoration: none; color: var(--teal); }
+.nimbo-eyebrow a { text-decoration: none; color: var(--navy); }
 .nimbo-service-lede { font-size: 1.2rem; }
 .nimbo-page .wp-block-details { border-bottom: 1px solid var(--line); padding: 18px 0; }
 .nimbo-page .wp-block-details summary { cursor: pointer; font: 700 19px/1.3 var(--display); color: var(--navy); }
-.nimbo-page li::marker { color: var(--teal); }
+.nimbo-page li::marker { color: var(--cyan); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
