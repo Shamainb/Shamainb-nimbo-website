@@ -53,18 +53,34 @@ jobs:
           open(p,'w').write(s)
           PY
           php -l wordpress/wp-config.php
-      - name: Upload WordPress to staging
+      - name: Upload WordPress to staging as one zip and unpack it there
         env:
-          CPANEL_HOST: ${{ secrets.SSH_HOST }}
-          CPANEL_USER: nimboar4i8i3
-          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
-          CPANEL_PASSWORD: ${{ secrets.CPANEL_PASSWORD }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          H: ${{ secrets.SSH_HOST }}
+          U: ${{ secrets.FTP_USERNAME }}
+          PW: ${{ secrets.FTP_PASSWORD }}
           WP: ${{ vars.WP_PATH }}
+          SITE: https://staging.nimboagency.com
         run: |
-          if [ -z "$WP" ]; then echo "::error::WP_PATH is not set for staging."; exit 1; fi
-          # Unpacks into the staging folder; nothing there is deleted.
-          .github/scripts/cpanel-upload.sh wordpress "${WP%/}"
+          set -euo pipefail
+          REL="${WP#/home/*/}"; REL="${REL%/}"
+          KEY=$(openssl rand -hex 16)
+          ( cd wordpress && zip -qr ../wp.zip . )
+          # A one-off unpacker that only runs with the random key, then deletes itself and the zip.
+          cat > unzip.php <<PHP
+          <?php
+          if ( ! isset( \$_GET['k'] ) || ! hash_equals( '$KEY', \$_GET['k'] ) ) { http_response_code( 404 ); exit; }
+          \$z = new ZipArchive();
+          if ( true !== \$z->open( __DIR__ . '/nimbo-wp-$KEY.zip' ) ) { echo 'open failed'; exit; }
+          \$ok = \$z->extractTo( __DIR__ ); \$z->close();
+          @unlink( __DIR__ . '/nimbo-wp-$KEY.zip' ); @unlink( __FILE__ );
+          echo \$ok ? 'unpacked' : 'extract failed';
+          PHP
+          sed -i 's/^          //' unzip.php
+          echo "zip size: $(du -h wp.zip | cut -f1)"
+          curl -sS --ssl-reqd --ftp-create-dirs -u "$U:$PW" -T wp.zip "ftp://$H/$REL/nimbo-wp-$KEY.zip"
+          curl -sS --ssl-reqd -u "$U:$PW" -T unzip.php "ftp://$H/$REL/nimbo-unzip-$KEY.php"
+          R=$(curl -sS --max-time 120 "$SITE/nimbo-unzip-$KEY.php?k=$KEY" || curl -sS --max-time 120 "${SITE/https/http}/nimbo-unzip-$KEY.php?k=$KEY")
+          echo "server says: $R"
+          [ "$R" = unpacked ] || { echo "::error::Unpacking on the server failed: $R"; exit 1; }
       - name: Next step
         run: echo "Done. Open https://staging.nimboagency.com now and complete the WordPress install screen."
