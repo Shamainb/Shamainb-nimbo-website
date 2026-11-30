@@ -28,8 +28,11 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'nimbo-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), NIMBO_THEME_VERSION );
-		wp_enqueue_script( 'nimbo-theme', get_theme_file_uri( 'assets/js/nimbo.js' ), array(), NIMBO_THEME_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		// Version by file time, so browsers fetch the new file after every deploy.
+		$css = 'assets/css/theme.css';
+		$js  = 'assets/js/nimbo.js';
+		wp_enqueue_style( 'nimbo-theme', get_theme_file_uri( $css ), array(), (string) filemtime( get_theme_file_path( $css ) ) );
+		wp_enqueue_script( 'nimbo-theme', get_theme_file_uri( $js ), array(), (string) filemtime( get_theme_file_path( $js ) ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 );
 
