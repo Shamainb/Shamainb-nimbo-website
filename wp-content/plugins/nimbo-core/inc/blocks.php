@@ -251,6 +251,7 @@ function nimbo_form_topics() {
 		__( 'Cybersecurity', 'nimbo-core' ),
 		__( 'SEO', 'nimbo-core' ),
 		__( 'Domain & email', 'nimbo-core' ),
+		__( 'See our work', 'nimbo-core' ),
 		__( 'Not sure yet', 'nimbo-core' ),
 	);
 }
@@ -276,6 +277,8 @@ function nimbo_render_contact_form() {
 		$map    = array( 'websites' => 0, 'e-commerce' => 1, 'custom-business-systems' => 2, 'cybersecurity' => 3, 'domains-email-hosting' => 5 );
 		$slug   = get_post_field( 'post_name', get_queried_object_id() );
 		$preset = isset( $map[ $slug ] ) ? nimbo_form_topics()[ $map[ $slug ] ] : '';
+	} elseif ( isset( $_GET['topic'] ) && 'work' === $_GET['topic'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$preset = __( 'See our work', 'nimbo-core' );
 	}
 
 	ob_start();
