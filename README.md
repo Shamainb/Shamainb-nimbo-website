@@ -34,7 +34,7 @@ Afrihost blocks SSH and FTP logins from GitHub's servers, so deploys upload thro
 
 1. Hosting: Afrihost Silver Linux (cPanel user `nimboar4i8i3`). Live WordPress is in `public_html`; staging is the `staging.nimboagency.com` subdomain. The plan has one database, so staging shares it using its own `stg_` tables.
 2. In cPanel → *Manage API Tokens*, create a token named `github` with no expiry.
-3. In GitHub, *Settings → Secrets and variables → Actions*, add repository secrets `SSH_HOST` (`kregg.aserv.co.za`) and `CPANEL_TOKEN` (the token) or, if API tokens are hidden on the plan, `CPANEL_PASSWORD` (the cPanel login password). *Actions → Test cPanel connection* checks it.
+3. In GitHub, *Settings → Secrets and variables → Actions*, add repository secrets `SSH_HOST` (`ibis.aserv.co.za`, the server shown in the cPanel address bar) and `CPANEL_TOKEN` (the token) or, if API tokens are hidden on the plan, `CPANEL_PASSWORD` (the cPanel login password). *Actions → Test cPanel connection* checks it.
 4. In *Settings → Environments*: `staging` with `WP_PATH` = `/home/nimboar4i8i3/staging.nimboagency.com`, and `production` with `WP_PATH` = `/home/nimboar4i8i3/public_html` and you as required reviewer.
 5. Run *Actions → Create staging site* once, then open https://staging.nimboagency.com and finish the WordPress install screen.
 6. Push to `main` (or re-run *Deploy*). Staging updates; approve to update live.

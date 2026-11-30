@@ -6,7 +6,7 @@
 #
 # The local folder's contents end up inside <server folder>. With "replace",
 # the server folder is deleted first so removed files don't linger.
-# Needs env: CPANEL_HOST, CPANEL_USER, and CPANEL_TOKEN or CPANEL_PASSWORD.
+# Needs env: CPANEL_HOST, CPANEL_USER, and CPANEL_TOKEN, CPANEL_PASSWORD or FTP_USERNAME + FTP_PASSWORD.
 set -euo pipefail
 SRC="${1%/}"; DEST="${2%/}"; MODE="${3:-}"
 : "${CPANEL_HOST:?}" "${CPANEL_USER:?}"
@@ -16,8 +16,16 @@ if [ -n "${CPANEL_TOKEN:-}" ]; then
   AUTH="Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}"
 elif [ -n "${CPANEL_PASSWORD:-}" ]; then
   AUTH="Authorization: Basic $(printf '%s:%s' "$CPANEL_USER" "$CPANEL_PASSWORD" | base64 -w0)"
+elif [ -n "${FTP_USERNAME:-}" ] && [ -n "${FTP_PASSWORD:-}" ]; then
+  # FTPS fallback. The FTP account's home is /home/<cpanel user>.
+  command -v lftp >/dev/null || { sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y lftp >/dev/null; }
+  REL="${DEST#/home/*/}"
+  DEL=""; [ "$MODE" = replace ] && DEL="--delete"
+  echo "Uploading $SRC to $REL over FTPS"
+  lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:max-retries 2; mkdir -pf $REL; mirror -R $DEL --parallel=4 --verbose=1 $SRC/ $REL/; quit" "$CPANEL_HOST"
+  echo "Done: $DEST"; exit 0
 else
-  echo "::error::Add the CPANEL_PASSWORD (or CPANEL_TOKEN) secret in Settings → Secrets and variables → Actions."; exit 1
+  echo "::error::Add the CPANEL_PASSWORD secret (or FTP_USERNAME and FTP_PASSWORD) in Settings → Secrets and variables → Actions."; exit 1
 fi
 PARENT="$(dirname "$DEST")"; NAME="$(basename "$DEST")"
 ZIP="nimbo-upload-$$.zip"

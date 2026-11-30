@@ -59,6 +59,8 @@ jobs:
           CPANEL_USER: nimboar4i8i3
           CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
           CPANEL_PASSWORD: ${{ secrets.CPANEL_PASSWORD }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           WP: ${{ vars.WP_PATH }}
         run: |
           if [ -z "$WP" ]; then echo "::error::WP_PATH is not set for staging."; exit 1; fi

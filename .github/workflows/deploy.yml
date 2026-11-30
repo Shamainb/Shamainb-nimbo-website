@@ -21,6 +21,8 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           token: ${{ secrets.CPANEL_TOKEN }}
           password: ${{ secrets.CPANEL_PASSWORD }}
+          ftp_username: ${{ secrets.FTP_USERNAME }}
+          ftp_password: ${{ secrets.FTP_PASSWORD }}
           path: ${{ vars.WP_PATH }}
 
   production:
@@ -35,4 +37,6 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           token: ${{ secrets.CPANEL_TOKEN }}
           password: ${{ secrets.CPANEL_PASSWORD }}
+          ftp_username: ${{ secrets.FTP_USERNAME }}
+          ftp_password: ${{ secrets.FTP_PASSWORD }}
           path: ${{ vars.WP_PATH }}
