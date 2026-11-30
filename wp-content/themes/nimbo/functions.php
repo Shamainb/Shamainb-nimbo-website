@@ -42,7 +42,7 @@ add_action(
 	function () {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-			esc_url( get_theme_file_uri( 'assets/fonts/IBMPlexSansJP-700.woff2' ) )
+			esc_url( get_theme_file_uri( 'assets/fonts/Comfortaa-700.woff2' ) )
 		);
 	},
 	1

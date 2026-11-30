@@ -42,19 +42,8 @@
 			"fontFamilies": [
 				{
 					"slug": "display",
-					"name": "IBM Plex Sans JP (headings)",
-					"fontFamily": "\"IBM Plex Sans JP\", \"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
-					"fontFace": [
-						{
-							"fontFamily": "IBM Plex Sans JP",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/IBMPlexSansJP-700.woff2"
-							]
-						}
-					]
+					"name": "Display (Comfortaa, closest free match to bingo)",
+					"fontFamily": "Comfortaa, \"Trebuchet MS\", sans-serif"
 				},
 				{
 					"slug": "brand",

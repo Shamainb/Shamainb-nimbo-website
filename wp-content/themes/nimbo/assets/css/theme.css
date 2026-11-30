@@ -13,7 +13,7 @@
 	--soft: #5f6b78;
 	--line: #dde1e7;
 	--muted: #bfd1e0;
-	--display: "IBM Plex Sans JP", "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+	--display: Comfortaa, "Trebuchet MS", sans-serif; /* brand sheet uses bingo; Comfortaa is the closest free match */
 	--brand: Comfortaa, "Trebuchet MS", sans-serif;
 	--body: "Open Sans", "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -39,7 +39,7 @@ body .n-home > .wp-block-post-content > * { margin-block: 0; }
 	box-sizing: border-box;
 }
 .n-home *, .n-nav *, .n-footer * { box-sizing: border-box; min-width: 0; }
-.n-home h1, .n-home h2, .n-home h3, .n-footer h2 { font-family: var(--display); color: var(--navy); letter-spacing: -0.02em; }
+.n-home h1, .n-home h2, .n-home h3, .n-footer h2, .nimbo-page h1, .nimbo-page h2, .nimbo-page h3 { font-family: var(--display); font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
 .n-home a { text-decoration: none; }
 
 /* ---------- Small parts ---------- */
@@ -103,23 +103,23 @@ body .n-home > .wp-block-post-content > * { margin-block: 0; }
 .n-hero { position: relative; overflow: hidden; margin-top: -84px; padding-top: 110px; }
 .n-hero::before {
 	content: ""; position: absolute; inset: 0; pointer-events: none;
-	background-image: radial-gradient(rgba(0, 32, 63, .12) 1.4px, transparent 1.5px);
-	background-size: 28px 28px; animation: n-drift 60s linear infinite;
+	background-image: url("../images/brand-pattern.png");
+	background-size: 200px 200px; opacity: .035; animation: n-drift 60s linear infinite;
 }
 .n-hero::after {
 	content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%; pointer-events: none;
 	left: -160px; top: -180px; background: radial-gradient(circle, rgba(0, 232, 232, .45), rgba(0, 232, 232, 0) 70%);
 	transform: translate(var(--sx, 0), var(--sy, 0)); transition: transform .6s ease-out;
 }
-@keyframes n-drift { to { background-position: 280px 140px; } }
+@keyframes n-drift { to { background-position: 320px 160px; } }
 .n-hero-grid {
 	position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
 	gap: 40px; align-items: center; padding-block: 40px 70px;
 }
 .n-hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
-body .n-hero .n-wordmark { font-size: clamp(64px, 8.4vw, 118px); line-height: .92; font-weight: 700; margin: 0; }
+body .n-hero .n-wordmark { font-size: clamp(50px, 7vw, 100px); line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin: 0; white-space: nowrap; }
 .n-wordmark .n-ch { display: inline-block; animation: n-up .7s cubic-bezier(.2, .8, .2, 1) both; }
-.n-wordmark .n-ag { color: var(--cyan); text-shadow: 0 3px 0 rgba(0, 32, 63, .12); }
+.n-wordmark .n-ag { color: var(--navy); }
 @keyframes n-up { from { opacity: 0; transform: translateY(40px); } }
 body .n-hero .n-tagline {
 	font: 700 clamp(28px, 3vw, 40px)/1.15 var(--display); color: var(--navy); letter-spacing: -0.02em; margin-top: 18px;
@@ -224,7 +224,7 @@ body .n-also .n-also-title { font: 700 12px var(--brand); letter-spacing: .12em;
 .n-band { position: absolute; left: -5%; width: 110%; display: flex; overflow: hidden; padding: 16px 0; }
 .n-band > div {
 	display: flex; gap: 34px; padding-right: 34px; flex-shrink: 0; white-space: nowrap;
-	font: 700 28px var(--display); animation: n-slide 30s linear infinite;
+	font: 700 28px var(--display); letter-spacing: .02em; animation: n-slide 30s linear infinite;
 }
 .n-band i { font-style: normal; }
 .n-b1 { top: 28px; background: var(--cyan); color: var(--navy); transform: rotate(-2deg); z-index: 2; }
@@ -296,17 +296,14 @@ body .n-faqs details > p { margin-top: 12px; max-width: 40em; }
 .n-contact-sec { padding-bottom: 0; }
 .n-contact { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px; align-items: stretch; }
 .n-panel {
-	position: relative; overflow: hidden; background: var(--navy); border-radius: 28px; padding: 46px 42px;
+	position: relative; overflow: hidden; background: linear-gradient(150deg, var(--navy) 0%, var(--navy) 45%, #00a3b0 85%, var(--cyan) 115%); border-radius: 28px; padding: 46px 42px;
 	display: flex; flex-direction: column; justify-content: space-between; gap: 34px; color: var(--muted);
 }
 .n-panel::before {
-	content: ""; position: absolute; width: 420px; height: 420px; right: -170px; top: -170px; border-radius: 50%;
-	background: radial-gradient(circle, rgba(0, 232, 232, .38), rgba(0, 232, 232, 0) 70%);
+	content: ""; position: absolute; width: 300px; height: 330px; right: -70px; top: -40px;
+	background: url("../images/brand-mark-white.png") center / contain no-repeat; opacity: .08;
 }
-.n-panel::after {
-	content: ""; position: absolute; width: 300px; height: 300px; right: -90px; top: -110px; border-radius: 50%;
-	border: 1.5px solid rgba(0, 232, 232, .2); box-shadow: 0 0 0 81px rgba(0, 232, 232, .05);
-}
+
 .n-panel-top { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .n-panel h2 { color: #fff; font-size: clamp(32px, 3.2vw, 42px); line-height: 1.1; }
 .n-panel h2 span { color: var(--cyan); }
@@ -314,9 +311,9 @@ body .n-faqs details > p { margin-top: 12px; max-width: 40em; }
 .n-rows { position: relative; z-index: 1; display: grid; gap: 12px; }
 .n-row {
 	display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 18px; color: var(--muted);
-	background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); transition: background .3s, border-color .3s;
+	background: rgba(0, 32, 63, .55); border: 1px solid rgba(255, 255, 255, .14); transition: background .3s, border-color .3s;
 }
-.n-row:hover { background: rgba(0, 232, 232, .1); border-color: rgba(0, 232, 232, .5); color: var(--muted); }
+.n-row:hover { background: rgba(0, 32, 63, .8); border-color: var(--cyan); color: var(--muted); }
 .n-row .n-ic { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--cyan); display: grid; place-items: center; }
 .n-row small { display: block; font-size: 13px; }
 .n-row strong { color: #fff; }
@@ -353,7 +350,8 @@ body .n-faqs details > p { margin-top: 12px; max-width: 40em; }
 .n-fend { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
 
 /* ---------- Footer ---------- */
-.n-footer { margin-top: clamp(70px, 9vw, 110px); padding-block: 60px 36px; }
+.n-footer { position: relative; margin-top: clamp(70px, 9vw, 110px); padding-block: 84px 36px; }
+.n-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 34px; background: var(--cyan) url("../images/brand-pattern.png") 0 -3px / 80px 80px repeat-x; }
 .n-fgrid { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
 .n-fbrand { display: flex; flex-direction: column; gap: 14px; }
 .n-flogo { margin: 0; }
