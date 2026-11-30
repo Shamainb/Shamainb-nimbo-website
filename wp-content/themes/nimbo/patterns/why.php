@@ -9,16 +9,12 @@
 <!-- wp:group {"tagName":"section","anchor":"why","className":"n-sec n-why"} -->
 <section class="wp-block-group n-sec n-why" id="why"><!-- wp:group {"className":"n-wrap n-split"} -->
 <div class="wp-block-group n-wrap n-split"><!-- wp:group {"className":"n-split-text n-rv"} -->
-<div class="wp-block-group n-split-text n-rv"><!-- wp:paragraph {"className":"n-label"} -->
-<p class="n-label">Why Nimbo</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">A small team that treats your business like our own.</h2>
+<div class="wp-block-group n-split-text n-rv"><!-- wp:heading -->
+<h2 class="wp-block-heading">You deal with the people doing the work.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"n-intro"} -->
-<p class="n-intro">We are a new, founder-led agency, so you work directly with the people building your site.</p>
+<p class="n-intro">Nimbo is founder-led. The two people who plan your project are the ones who design and build it.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"n-mini"} -->

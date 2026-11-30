@@ -9,12 +9,8 @@
 <!-- wp:group {"tagName":"section","anchor":"faq","className":"n-sec n-white n-faq"} -->
 <section class="wp-block-group n-sec n-white n-faq" id="faq"><!-- wp:group {"className":"n-wrap n-split"} -->
 <div class="wp-block-group n-wrap n-split"><!-- wp:group {"className":"n-split-text n-rv"} -->
-<div class="wp-block-group n-split-text n-rv"><!-- wp:paragraph {"className":"n-label"} -->
-<p class="n-label">FAQ</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Questions we get a lot.</h2>
+<div class="wp-block-group n-split-text n-rv"><!-- wp:heading -->
+<h2 class="wp-block-heading">Straight answers.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"n-intro"} -->

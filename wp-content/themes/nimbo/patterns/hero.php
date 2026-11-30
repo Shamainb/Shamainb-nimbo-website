@@ -3,7 +3,7 @@
  * Title: Hero: Nimbo Agency
  * Slug: nimbo/hero
  * Categories: nimbo, banner
- * Description: Big NIMBO AGENCY wordmark with the tagline, two buttons and floating phone screens.
+ * Description: Big NIMBO AGENCY wordmark with the tagline, two buttons and a navy brand panel listing the services.
  */
 ?>
 <!-- wp:group {"tagName":"section","anchor":"top","className":"n-hero"} -->
@@ -33,7 +33,7 @@
 <!-- /wp:group -->
 
 <!-- wp:html -->
-<div class="n-stage" aria-hidden="true"><div class="n-glow"></div><div class="n-ring"></div><div class="n-tilt"><div class="n-phone n-ph1"><img src="<?php echo esc_url( nimbo_img( 'cafe.webp' ) ); ?>" alt="" width="220" height="450"></div><div class="n-phone n-ph2"><img src="<?php echo esc_url( nimbo_img( 'learning.webp' ) ); ?>" alt="" width="220" height="450"></div><div class="n-phone n-ph3"><img src="<?php echo esc_url( nimbo_img( 'plumbing.webp' ) ); ?>" alt="" width="220" height="450"></div></div><div class="n-chip"><i></i>New enquiry · just now</div></div>
+<div class="n-brandbox"><img class="n-bb-mark" src="<?php echo esc_url( nimbo_img( 'brand-mark-white.png' ) ); ?>" alt="" width="600" height="649"><ul class="n-bb-list"><li><a href="/services/websites/"><span>01</span>Websites</a></li><li><a href="/services/e-commerce/"><span>02</span>Online stores</a></li><li><a href="/services/custom-business-systems/"><span>03</span>Business systems</a></li><li><a href="/services/cybersecurity/"><span>04</span>Cybersecurity</a></li></ul></div>
 <!-- /wp:html --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

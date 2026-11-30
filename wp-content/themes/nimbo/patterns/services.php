@@ -14,12 +14,8 @@
 <section class="wp-block-group n-sec n-dark n-services" id="services"><!-- wp:group {"className":"n-wrap"} -->
 <div class="wp-block-group n-wrap"><!-- wp:group {"className":"n-head n-rv"} -->
 <div class="wp-block-group n-head n-rv"><!-- wp:group {"className":"n-head-text"} -->
-<div class="wp-block-group n-head-text"><!-- wp:paragraph {"className":"n-label"} -->
-<p class="n-label">What we do</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Everything your business needs to grow online.</h2>
+<div class="wp-block-group n-head-text"><!-- wp:heading -->
+<h2 class="wp-block-heading">What we build, and keep running.</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 

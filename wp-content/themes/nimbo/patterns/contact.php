@@ -10,16 +10,12 @@
 <section class="wp-block-group n-sec n-contact-sec" id="contact"><!-- wp:group {"className":"n-wrap n-contact"} -->
 <div class="wp-block-group n-wrap n-contact"><!-- wp:group {"className":"n-panel n-rv"} -->
 <div class="wp-block-group n-panel n-rv"><!-- wp:group {"className":"n-panel-top"} -->
-<div class="wp-block-group n-panel-top"><!-- wp:paragraph {"className":"n-label"} -->
-<p class="n-label">Let's talk</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Let's create <span>something great</span> together.</h2>
+<div class="wp-block-group n-panel-top"><!-- wp:heading -->
+<h2 class="wp-block-heading">Tell us what <span>your business</span> needs.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Whether it's a new website, an online store or a system for your team, we'd love to hear about it.</p>
+<p>A new website, an online store, a booking system or a security check. Send a message and we'll reply within one working day.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

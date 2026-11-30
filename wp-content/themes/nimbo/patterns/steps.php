@@ -9,12 +9,8 @@
 <!-- wp:group {"tagName":"section","anchor":"how","className":"n-sec n-how"} -->
 <section class="wp-block-group n-sec n-how" id="how"><!-- wp:group {"className":"n-wrap"} -->
 <div class="wp-block-group n-wrap"><!-- wp:group {"className":"n-center n-rv"} -->
-<div class="wp-block-group n-center n-rv"><!-- wp:paragraph {"className":"n-label"} -->
-<p class="n-label">How we work</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">A clear process, from first chat to launch.</h2>
+<div class="wp-block-group n-center n-rv"><!-- wp:heading -->
+<h2 class="wp-block-heading">From first WhatsApp to launch day.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"n-sub"} -->
@@ -114,7 +110,7 @@
 
 <!-- wp:group {"className":"n-tl-cta n-rv"} -->
 <div class="wp-block-group n-tl-cta n-rv"><!-- wp:paragraph -->
-<p>Ready when you are.</p>
+<p>It starts with a short chat.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
