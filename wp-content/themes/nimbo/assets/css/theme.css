@@ -137,7 +137,7 @@ body .n-hero .n-ctas { margin-top: 30px; gap: 14px; }
 .n-brandbox::before {
 	content: ""; position: absolute; inset: 0; background: url("../images/brand-pattern.png") center / 160px repeat; opacity: .05; pointer-events: none;
 }
-.n-bb-mark { position: relative; width: 132px; max-width: 40%; height: auto; }
+.n-bb-mark { position: relative; width: 132px; height: auto; }
 .n-bb-list { position: relative; list-style: none; margin: 0; padding: 0; }
 .n-bb-list li + li { border-top: 1px solid rgba(255, 255, 255, .14); }
 .n-bb-list a {
