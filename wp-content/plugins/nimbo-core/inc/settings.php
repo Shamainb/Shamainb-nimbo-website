@@ -37,6 +37,7 @@ function nimbo_setting_fields() {
  */
 function nimbo_setting( $key ) {
 	$defaults = array(
+		'business_email' => 'hello@nimboagency.com',
 		'phone'       => '+27 64 046 1653',
 		'whatsapp'    => '27640461653',
 		'area_served' => 'South Africa and international',

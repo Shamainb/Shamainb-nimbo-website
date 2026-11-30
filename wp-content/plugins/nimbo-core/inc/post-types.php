@@ -22,6 +22,7 @@ function nimbo_service_icons() {
 		'custom'    => __( 'Dashboard (custom systems)', 'nimbo-core' ),
 		'growth'    => __( 'Chart (growth plans)', 'nimbo-core' ),
 		'security'  => __( 'Shield (cybersecurity)', 'nimbo-core' ),
+		'mail'      => __( 'Envelope (email)', 'nimbo-core' ),
 	);
 }
 
@@ -75,20 +76,23 @@ function nimbo_register_post_types() {
 	);
 
 	$meta = array(
-		'_nimbo_price_from' => __( 'Starting price shown as “From …”, e.g. R5 500', 'nimbo-core' ),
-		'_nimbo_price_unit' => __( 'Optional unit, e.g. /month or /year', 'nimbo-core' ),
-		'_nimbo_icon'       => __( 'Icon key', 'nimbo-core' ),
+		'_nimbo_icon'     => __( 'Icon key', 'nimbo-core' ),
+		'_nimbo_card_for' => __( 'Small label above the title, e.g. For shops & brands', 'nimbo-core' ),
+		'_nimbo_points'   => __( 'What is included, one per line', 'nimbo-core' ),
+		'_nimbo_display'  => __( 'card, featured or extra', 'nimbo-core' ),
+		'_nimbo_tag'      => __( 'Project label, e.g. Website', 'nimbo-core' ),
+		'_nimbo_bg'       => __( 'Project tile colour', 'nimbo-core' ),
 	);
 	foreach ( $meta as $key => $desc ) {
 		register_post_meta(
-			'nimbo_service',
+			in_array( $key, array( '_nimbo_tag', '_nimbo_bg' ), true ) ? 'nimbo_project' : 'nimbo_service',
 			$key,
 			array(
 				'type'              => 'string',
 				'single'            => true,
 				'description'       => $desc,
 				'show_in_rest'      => true,
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => 'sanitize_textarea_field',
 				'auth_callback'     => function () {
 					return current_user_can( 'edit_posts' );
 				},
@@ -98,13 +102,27 @@ function nimbo_register_post_types() {
 }
 add_action( 'init', 'nimbo_register_post_types' );
 
+/**
+ * How a service shows on the homepage.
+ *
+ * @return array
+ */
+function nimbo_service_displays() {
+	return array(
+		'card'     => __( 'Card', 'nimbo-core' ),
+		'featured' => __( 'Big highlighted card ("Start here")', 'nimbo-core' ),
+		'extra'    => __( 'Not a card (listed under "Also available")', 'nimbo-core' ),
+	);
+}
+
 /*
- * "Price and icon" box on the service edit screen.
+ * "Homepage card" box on the service edit screen. No prices: the website
+ * does not show prices (Shamain, 2026-11-30). Quotes are given in person.
  */
 add_action(
 	'add_meta_boxes_nimbo_service',
 	function () {
-		add_meta_box( 'nimbo-service-details', __( 'Price and icon', 'nimbo-core' ), 'nimbo_service_meta_box', 'nimbo_service', 'side', 'high' );
+		add_meta_box( 'nimbo-service-details', __( 'Homepage card', 'nimbo-core' ), 'nimbo_service_meta_box', 'nimbo_service', 'side', 'high' );
 	}
 );
 
@@ -115,17 +133,26 @@ add_action(
  */
 function nimbo_service_meta_box( $post ) {
 	wp_nonce_field( 'nimbo_service_meta', 'nimbo_service_meta_nonce' );
-	$from = get_post_meta( $post->ID, '_nimbo_price_from', true );
-	$unit = get_post_meta( $post->ID, '_nimbo_price_unit', true );
-	$icon = get_post_meta( $post->ID, '_nimbo_icon', true );
+	$icon    = get_post_meta( $post->ID, '_nimbo_icon', true );
+	$for     = get_post_meta( $post->ID, '_nimbo_card_for', true );
+	$points  = get_post_meta( $post->ID, '_nimbo_points', true );
+	$display = get_post_meta( $post->ID, '_nimbo_display', true );
 	?>
 	<p>
-		<label for="nimbo-price-from"><strong><?php esc_html_e( 'From price', 'nimbo-core' ); ?></strong></label><br>
-		<input type="text" id="nimbo-price-from" name="nimbo_price_from" value="<?php echo esc_attr( $from ); ?>" placeholder="R5 500" style="width:100%">
+		<label for="nimbo-display"><strong><?php esc_html_e( 'Show as', 'nimbo-core' ); ?></strong></label><br>
+		<select id="nimbo-display" name="nimbo_display" style="width:100%">
+			<?php foreach ( nimbo_service_displays() as $key => $label ) : ?>
+				<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $display ? $display : 'card', $key ); ?>><?php echo esc_html( $label ); ?></option>
+			<?php endforeach; ?>
+		</select>
 	</p>
 	<p>
-		<label for="nimbo-price-unit"><?php esc_html_e( 'Per (optional)', 'nimbo-core' ); ?></label><br>
-		<input type="text" id="nimbo-price-unit" name="nimbo_price_unit" value="<?php echo esc_attr( $unit ); ?>" placeholder="/month" style="width:100%">
+		<label for="nimbo-card-for"><?php esc_html_e( 'Small label', 'nimbo-core' ); ?></label><br>
+		<input type="text" id="nimbo-card-for" name="nimbo_card_for" value="<?php echo esc_attr( $for ); ?>" placeholder="For shops &amp; brands" style="width:100%">
+	</p>
+	<p>
+		<label for="nimbo-points"><?php esc_html_e( 'What’s included (one per line)', 'nimbo-core' ); ?></label><br>
+		<textarea id="nimbo-points" name="nimbo_points" rows="4" style="width:100%"><?php echo esc_textarea( $points ); ?></textarea>
 	</p>
 	<p>
 		<label for="nimbo-icon"><?php esc_html_e( 'Icon', 'nimbo-core' ); ?></label><br>
@@ -135,7 +162,7 @@ function nimbo_service_meta_box( $post ) {
 			<?php endforeach; ?>
 		</select>
 	</p>
-	<p class="description"><?php esc_html_e( 'The short description on the homepage list comes from the Excerpt. Drag services into order with the Order field.', 'nimbo-core' ); ?></p>
+	<p class="description"><?php esc_html_e( 'The sentence on the card comes from the Excerpt. Set the order with the Order field.', 'nimbo-core' ); ?></p>
 	<?php
 }
 
@@ -151,10 +178,59 @@ add_action(
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		update_post_meta( $post_id, '_nimbo_price_from', sanitize_text_field( wp_unslash( $_POST['nimbo_price_from'] ?? '' ) ) );
-		update_post_meta( $post_id, '_nimbo_price_unit', sanitize_text_field( wp_unslash( $_POST['nimbo_price_unit'] ?? '' ) ) );
-		$icon = sanitize_key( wp_unslash( $_POST['nimbo_icon'] ?? '' ) );
+		$icon    = sanitize_key( wp_unslash( $_POST['nimbo_icon'] ?? '' ) );
+		$display = sanitize_key( wp_unslash( $_POST['nimbo_display'] ?? '' ) );
 		update_post_meta( $post_id, '_nimbo_icon', array_key_exists( $icon, nimbo_service_icons() ) ? $icon : 'globe' );
+		update_post_meta( $post_id, '_nimbo_display', array_key_exists( $display, nimbo_service_displays() ) ? $display : 'card' );
+		update_post_meta( $post_id, '_nimbo_card_for', sanitize_text_field( wp_unslash( $_POST['nimbo_card_for'] ?? '' ) ) );
+		update_post_meta( $post_id, '_nimbo_points', sanitize_textarea_field( wp_unslash( $_POST['nimbo_points'] ?? '' ) ) );
+	}
+);
+
+/*
+ * "Project tile" box on the project edit screen.
+ */
+add_action(
+	'add_meta_boxes_nimbo_project',
+	function () {
+		add_meta_box( 'nimbo-project-details', __( 'Project tile', 'nimbo-core' ), 'nimbo_project_meta_box', 'nimbo_project', 'side', 'high' );
+	}
+);
+
+/**
+ * Render the project details box.
+ *
+ * @param WP_Post $post Post.
+ */
+function nimbo_project_meta_box( $post ) {
+	wp_nonce_field( 'nimbo_project_meta', 'nimbo_project_meta_nonce' );
+	$tag = get_post_meta( $post->ID, '_nimbo_tag', true );
+	$bg  = get_post_meta( $post->ID, '_nimbo_bg', true );
+	?>
+	<p>
+		<label for="nimbo-tag"><strong><?php esc_html_e( 'Label', 'nimbo-core' ); ?></strong></label><br>
+		<input type="text" id="nimbo-tag" name="nimbo_tag" value="<?php echo esc_attr( $tag ); ?>" placeholder="Website" style="width:100%">
+	</p>
+	<p>
+		<label for="nimbo-bg"><?php esc_html_e( 'Tile colour', 'nimbo-core' ); ?></label><br>
+		<input type="color" id="nimbo-bg" name="nimbo_bg" value="<?php echo esc_attr( $bg ? $bg : '#00203f' ); ?>">
+	</p>
+	<p class="description"><?php esc_html_e( 'The Featured image is the phone screenshot shown on the tile (portrait, about 440 × 900).', 'nimbo-core' ); ?></p>
+	<?php
+}
+
+add_action(
+	'save_post_nimbo_project',
+	function ( $post_id ) {
+		if ( ! isset( $_POST['nimbo_project_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nimbo_project_meta_nonce'] ), 'nimbo_project_meta' ) ) {
+			return;
+		}
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		update_post_meta( $post_id, '_nimbo_tag', sanitize_text_field( wp_unslash( $_POST['nimbo_tag'] ?? '' ) ) );
+		$bg = sanitize_hex_color( wp_unslash( $_POST['nimbo_bg'] ?? '' ) );
+		update_post_meta( $post_id, '_nimbo_bg', $bg ? $bg : '#00203f' );
 	}
 );
 
@@ -168,30 +244,3 @@ add_action(
 		}
 	}
 );
-
-/**
- * Human price label, e.g. "From R5 500/month".
- *
- * @param int $post_id Service ID.
- * @return string
- */
-function nimbo_service_price_label( $post_id ) {
-	$from = trim( (string) get_post_meta( $post_id, '_nimbo_price_from', true ) );
-	if ( '' === $from ) {
-		return '';
-	}
-	$unit = trim( (string) get_post_meta( $post_id, '_nimbo_price_unit', true ) );
-	/* translators: %s: price, e.g. R5 500 */
-	return sprintf( __( 'From %s', 'nimbo-core' ), $from . $unit );
-}
-
-/**
- * Numeric price for structured data, e.g. "R5 500" → 5500.
- *
- * @param int $post_id Service ID.
- * @return float|null
- */
-function nimbo_service_price_number( $post_id ) {
-	$digits = preg_replace( '/[^\d.]/', '', (string) get_post_meta( $post_id, '_nimbo_price_from', true ) );
-	return '' === $digits ? null : (float) $digits;
-}

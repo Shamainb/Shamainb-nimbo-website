@@ -5,8 +5,6 @@
  * Run from the WordPress root:  wp eval-file wp-content/plugins/nimbo-core/cli/seed.php
  * Safe to re-run: it only creates what is missing and never overwrites edits.
  *
- * Prices come from the Nimbo Agency and Cybersecurity price guides.
- *
  * @package Nimbo
  */
 
@@ -21,11 +19,15 @@ $log = function ( $msg ) {
 };
 
 // Theme, plugin, permalinks, tagline.
-switch_theme( 'nimbo' );
+if ( 'nimbo' !== get_stylesheet() ) {
+	switch_theme( 'nimbo' );
+}
 if ( ! function_exists( 'activate_plugin' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
-activate_plugin( 'nimbo-core/nimbo-core.php' );
+if ( ! is_plugin_active( 'nimbo-core/nimbo-core.php' ) ) {
+	activate_plugin( 'nimbo-core/nimbo-core.php' );
+}
 nimbo_register_post_types();
 update_option( 'permalink_structure', '/%postname%/' );
 update_option( 'blogdescription', 'Your Digital Growth Partner' );
@@ -102,64 +104,107 @@ if ( $sample ) {
 	wp_delete_post( $sample->ID, true );
 }
 
-// ---------- Services ----------
+// Section markup includes inline SVG icons; don't let the HTML filter strip
+// them when this runs without a logged-in admin (automatic upgrade).
+kses_remove_filters();
+
+// Content version 2 (2026-11-30): redesign, no prices anywhere on the site.
+// Older content is replaced once; after that edits made in the dashboard are kept.
+$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 2;
+
+/**
+ * Create a post, or overwrite it once when upgrading the content version.
+ */
+$put = function ( $type, $slug, $args ) use ( $ensure, $nimbo_upgrade, $log ) {
+	$existing = get_page_by_path( $slug, OBJECT, $type );
+	if ( ! $existing ) {
+		return $ensure( $type, $slug, $args );
+	}
+	if ( $nimbo_upgrade ) {
+		$meta = $args['meta'] ?? array();
+		unset( $args['meta'] );
+		wp_update_post( array_merge( array( 'ID' => $existing->ID, 'post_status' => 'publish' ), $args ) );
+		foreach ( $meta as $k => $v ) {
+			update_post_meta( $existing->ID, $k, $v );
+		}
+		$log( "Updated {$type}: {$slug}" );
+	}
+	return $existing->ID;
+};
+
+// ---------- Services (no prices) ----------
 $services = array(
 	array(
-		'slug' => 'websites', 'title' => 'Websites', 'icon' => 'globe', 'from' => 'R5 500', 'unit' => '',
-		'excerpt' => 'Custom responsive websites tailored to your brand.',
+		'slug' => 'e-commerce', 'title' => 'Online stores', 'icon' => 'ecommerce', 'display' => 'card',
+		'for' => 'For shops & brands', 'points' => "Product catalogue\nSecure payments\nStock you can manage",
+		'excerpt' => 'Sell online with secure payments and an easy checkout.',
 		'body' => array(
-			$p( 'Four website packages, from a credible first website to a complete lead system. Every site is mobile-friendly and set up so Google can find it.' ),
-			$h2( 'Packages' ),
-			$list( array( '<strong>Starter Site, R5 500:</strong> one page with up to 5 sections, contact form and WhatsApp button. Delivered in 7 to 10 working days.', '<strong>Launch, R8 500:</strong> up to 5 pages, on-page SEO, Google Analytics and Search Console. 15 working days.', '<strong>Growth, R22 500:</strong> up to 10 pages, booking or lead form, blog, structured data and speed optimisation. 25 to 30 working days.', '<strong>Premium, R38 000:</strong> up to 15 pages, custom UI/UX, a lead funnel and CRM connection. 40 to 50 working days.' ) ),
+			$p( 'We build online stores on WooCommerce or Shopify for South African and international brands that want to sell online properly, not just post products on social media.' ),
+			$h2( 'What you get' ),
+			$list( array( 'A store designed around your brand, that works on every phone', 'Your product catalogue set up with photos, prices and options', 'Secure card payments through PayFast, Yoco, Paystack or Stripe', 'Shipping and collection options that match how you deliver', 'Stock you can manage yourself from a simple dashboard', 'Order emails for you and your customers' ) ),
 			$h2( 'Who it’s for' ),
-			$p( 'Sole traders, service businesses and established companies in South Africa that want a website that looks credible and brings in enquiries.' ),
+			$p( 'Shops, makers and brands selling physical or digital products, from a first collection of 10 products to a catalogue of hundreds.' ),
 		),
 	),
 	array(
-		'slug' => 'e-commerce', 'title' => 'E-commerce', 'icon' => 'ecommerce', 'from' => 'R15 000', 'unit' => '',
-		'excerpt' => 'Online stores with secure payments and inventory management.',
+		'slug' => 'websites', 'title' => 'Websites', 'icon' => 'globe', 'display' => 'featured',
+		'for' => 'For every business', 'points' => "Designed for your brand\nMobile-friendly and fast\nSet up for Google search\nContact and WhatsApp built in",
+		'excerpt' => 'A site that looks professional, loads fast and turns visitors into enquiries.',
 		'body' => array(
-			$p( 'Shopify or WooCommerce stores for brands that want to sell online professionally.' ),
-			$h2( 'Packages' ),
-			$list( array( '<strong>Starter Store, R15 000:</strong> up to 20 products, 1 payment gateway such as PayFast or Yoco, up to 2 shipping methods. 20 working days.', '<strong>Growth Store, R25 000:</strong> custom home and product pages, up to 60 products, product filters, abandoned-cart email. 30 to 35 working days.' ) ),
+			$p( 'A website is often the first thing a customer checks before they contact you. We design and build websites that look professional, load fast on any phone and make it easy for people to get in touch.' ),
+			$h2( 'What you get' ),
+			$list( array( 'A custom design that matches your brand', 'Mobile-friendly pages that load fast', 'Set up for Google: page titles, descriptions, sitemap and Search Console', 'Contact form, WhatsApp button and click-to-call', 'A website you can update yourself, or we do it for you', 'Help with wording, structure and photos' ) ),
+			$h2( 'Who it’s for' ),
+			$p( 'Sole traders, service businesses, professional practices, event organisers and growing companies that want a website that brings in enquiries.' ),
+			$h2( 'How it works' ),
+			$p( 'We start with a short chat about your business, then design and build your site while you give feedback along the way. Most small business websites go live in two to four weeks.' ),
 		),
 	),
 	array(
-		'slug' => 'custom-business-systems', 'title' => 'Custom business systems', 'icon' => 'custom', 'from' => 'R3 000', 'unit' => '',
-		'excerpt' => 'Tailored tools and automations for your operations.',
+		'slug' => 'custom-business-systems', 'title' => 'Business systems', 'icon' => 'custom', 'display' => 'card',
+		'for' => 'For growing teams', 'points' => "Bookings & scheduling\nCustomer records (CRM)\nEvent management",
+		'excerpt' => 'Booking, CRM and event tools built around how your team works.',
 		'body' => array(
-			$p( 'Booking systems, CRMs and management tools for event organisers, clinics, agencies and property businesses running on spreadsheets and WhatsApp.' ),
+			$p( 'If your business runs on spreadsheets, notebooks and WhatsApp groups, a simple system can save hours every week. We build booking systems, customer records (CRM) and event management tools around the way your team already works.' ),
+			$h2( 'What we build' ),
+			$list( array( 'Online booking and scheduling', 'Customer records and follow-ups (CRM)', 'Event registration, ticketing and guest lists', 'Dashboards and reports for your team', 'Connections to the tools you already use' ) ),
 			$h2( 'How it starts' ),
-			$p( 'Every build starts with a paid discovery and scoping session for R3 000: a 90-minute workshop, a map of your current process and a written scope with a fixed quote. The R3 000 is credited in full if you go ahead with the build within 60 days.' ),
+			$p( 'Every system starts with a discovery session where we map how you work today. You then get a written scope and a fixed quote before anything is built.' ),
 		),
 	),
 	array(
-		'slug' => 'monthly-growth-plans', 'title' => 'Monthly growth plans', 'icon' => 'growth', 'from' => 'R1 200', 'unit' => '/month',
-		'excerpt' => 'Updates, backups, SEO and analytics to grow your site every month.',
+		'slug' => 'cybersecurity', 'title' => 'Cybersecurity', 'icon' => 'security', 'display' => 'card',
+		'for' => 'For peace of mind', 'points' => "Security check\nFixes & hardening\nOngoing monitoring",
+		'excerpt' => 'Checks, fixes and ongoing protection for small businesses.',
 		'body' => array(
-			$p( 'Keep your website safe, up to date and working harder for you. Billed monthly in advance, with a 3-month minimum term.' ),
-			$h2( 'Plans' ),
-			$list( array( '<strong>Website Care, R1 200/month:</strong> updates, weekly off-site backups, uptime monitoring and 1 hour of edits.', '<strong>Growth Care, R2 500/month:</strong> everything in Website Care plus 3 hours of edits, a monthly SEO report and keyword tracking.', '<strong>Growth Partner, R4 500/month:</strong> 6 hours of work, a monthly conversion review and a strategy call.' ) ),
+			$p( 'Small businesses are targeted because they are easier to break into. We find your biggest security gaps and give you a clear, practical plan to close them.' ),
+			$h2( 'What we do' ),
+			$list( array( 'Security check of your email, website and accounts', 'A plain-language report of your risks, ranked by priority', 'Fixes and hardening, done with you or for you', 'Ongoing monitoring and advice' ) ),
+			$h2( 'Who it’s for' ),
+			$p( 'Businesses with up to 50 staff, especially those using Microsoft 365 or Google Workspace.' ),
 		),
 	),
 	array(
-		'slug' => 'domains-email-hosting', 'title' => 'Domains, email & hosting', 'icon' => 'globe', 'from' => 'R250', 'unit' => '',
+		'slug' => 'domains-email-hosting', 'title' => 'Domains, email & hosting', 'icon' => 'mail', 'display' => 'extra',
+		'for' => '', 'points' => '',
 		'excerpt' => 'Your domain, business email and hosting, registered in your name.',
 		'body' => array(
-			$list( array( '<strong>Domain registration:</strong> .co.za domains R250 a year, registered in your business name.', '<strong>Business email setup, R950:</strong> Google Workspace or Microsoft 365 on your domain, up to 5 mailboxes, SPF, DKIM and DMARC.', '<strong>Managed hosting, from R250/month:</strong> hosting for 1 website with SSL and daily backups.' ) ),
+			$p( 'Look professional with your own domain and an email address that matches it, all registered in your business name.' ),
+			$list( array( '<strong>Domains:</strong> .co.za, .com and more, registered in your name', '<strong>Business email:</strong> Google Workspace or Microsoft 365 on your domain, set up so your emails don’t land in spam', '<strong>Hosting:</strong> fast, secure hosting with SSL and daily backups' ) ),
 		),
 	),
 	array(
-		'slug' => 'cybersecurity', 'title' => 'Cybersecurity', 'icon' => 'security', 'from' => 'R4 500', 'unit' => '',
-		'excerpt' => 'Security checks, fixes and ongoing protection for small businesses.',
+		'slug' => 'monthly-growth-plans', 'title' => 'Monthly care plans', 'icon' => 'growth', 'display' => 'extra',
+		'for' => '', 'points' => '',
+		'excerpt' => 'Updates, backups, security checks and small changes to keep your site healthy.',
 		'body' => array(
-			$p( 'Find your security gaps and get a clear, practical plan to fix them.' ),
-			$list( array( '<strong>Essential Security Check, R4 500:</strong> for businesses with up to 10 staff. Email security, breach-data check and a risk-ranked report.', '<strong>Business Security Review, R12 000:</strong> for 10 to 50 staff on Microsoft 365 or Google Workspace, with a 90-day fix roadmap.', '<strong>Security Care Plan, R3 500/month:</strong> monthly re-checks of your key risks and up to 2 hours of advice.' ) ),
+			$p( 'Keep your website safe, up to date and working harder for you, without having to think about it.' ),
+			$list( array( 'Updates and weekly off-site backups', 'Uptime and security monitoring', 'Monthly hours for small changes', 'SEO reports and keyword tracking on larger plans' ) ),
 		),
 	),
 );
 foreach ( $services as $order => $s ) {
-	$ensure(
+	$id = $put(
 		'nimbo_service',
 		$s['slug'],
 		array(
@@ -168,26 +213,48 @@ foreach ( $services as $order => $s ) {
 			'post_content' => implode( "\n\n", $s['body'] ),
 			'menu_order'   => $order,
 			'meta'         => array(
-				'_nimbo_price_from' => $s['from'],
-				'_nimbo_price_unit' => $s['unit'],
-				'_nimbo_icon'       => $s['icon'],
+				'_nimbo_icon'     => $s['icon'],
+				'_nimbo_display'  => $s['display'],
+				'_nimbo_card_for' => $s['for'],
+				'_nimbo_points'   => $s['points'],
 			),
 		)
 	);
+	delete_post_meta( $id, '_nimbo_price_from' );
+	delete_post_meta( $id, '_nimbo_price_unit' );
+}
+
+// ---------- Projects ----------
+if ( ! get_posts( array( 'post_type' => 'nimbo_project', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	$projects = array(
+		array( 'cafe-ordering-app', 'Café ordering app', 'App concept', '#447833', 'cafe.webp' ),
+		array( 'learning-platform', 'Learning platform', 'App concept', '#f99e33', 'learning.webp' ),
+		array( 'plumbing-company-website', 'Plumbing company website', 'Website', '#00203f', 'plumbing.webp' ),
+	);
+	foreach ( $projects as $order => $pr ) {
+		$pid = $ensure( 'nimbo_project', $pr[0], array( 'post_title' => $pr[1], 'menu_order' => $order, 'meta' => array( '_nimbo_tag' => $pr[2], '_nimbo_bg' => $pr[3] ) ) );
+		$src = get_theme_root() . '/nimbo/assets/images/' . $pr[4];
+		if ( is_readable( $src ) ) {
+			$tmp = wp_tempnam( $pr[4] );
+			copy( $src, $tmp );
+			$att = media_handle_sideload( array( 'name' => $pr[0] . '.webp', 'tmp_name' => $tmp ), $pid, $pr[1] );
+			if ( ! is_wp_error( $att ) ) {
+				set_post_thumbnail( $pid, $att );
+			}
+		}
+	}
 }
 
 // ---------- Pages ----------
 // The homepage is a normal page built from the theme's section patterns,
 // so every section can be edited (or reordered) in the page editor.
 $home_blocks = array();
-foreach ( array( 'nimbo/hero', 'nimbo/projects', 'nimbo/about-home', 'nimbo/services-home', 'nimbo/contact' ) as $slug ) {
-	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
-	if ( $pattern ) {
-		$home_blocks[] = $pattern['content'];
-		continue;
-	}
-	// When run from the dashboard the theme was only just switched on, so its
-	// patterns aren't registered in this request yet: read the files directly.
+foreach ( array( 'nimbo/hero', 'nimbo/services', 'nimbo/marquee', 'nimbo/steps', 'nimbo/work', 'nimbo/why', 'nimbo/faq', 'nimbo/contact' ) as $slug ) {
+	// Read the files directly: right after switching theme the patterns
+	// aren't registered yet in this request.
 	$file = get_theme_root() . '/nimbo/patterns/' . substr( $slug, 6 ) . '.php';
 	if ( is_readable( $file ) ) {
 		ob_start();
@@ -195,7 +262,7 @@ foreach ( array( 'nimbo/hero', 'nimbo/projects', 'nimbo/about-home', 'nimbo/serv
 		$home_blocks[] = trim( (string) ob_get_clean() );
 	}
 }
-$home = $ensure( 'page', 'home', array( 'post_title' => 'Home', 'post_content' => implode( "\n\n", $home_blocks ) ) );
+$home = $put( 'page', 'home', array( 'post_title' => 'Home', 'post_content' => implode( "\n\n", $home_blocks ) ) );
 if ( '' === trim( get_post_field( 'post_content', $home ) ) ) {
 	wp_update_post( array( 'ID' => $home, 'post_content' => implode( "\n\n", $home_blocks ) ) );
 	$log( 'Homepage sections added.' );
@@ -203,47 +270,48 @@ if ( '' === trim( get_post_field( 'post_content', $home ) ) ) {
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home );
 
-$ensure(
+$put(
 	'page',
 	'about',
 	array(
 		'post_title'   => 'About',
-		'post_excerpt' => 'Nimbo Agency is a South African digital agency that builds websites, online stores, custom business systems and cybersecurity for small and growing businesses.',
+		'post_excerpt' => 'Nimbo Agency is a founder-led digital agency that builds websites, online stores, business systems and cybersecurity for small and growing businesses in South Africa and internationally.',
 		'post_content' => implode(
 			"\n\n",
 			array(
-				$p( '<strong>Hi, we’re Nimbo.</strong> We’re a new digital agency with one goal: help local businesses look as good online as they do in real life.' ),
-				$p( 'We know starting a business is hard. That is why we make the digital side easy. We design, build and manage it for you, so you can focus on running your business.' ),
+				$p( '<strong>Hi, we’re Nimbo.</strong> We’re a new digital agency with one goal: help businesses look as good online as they do in real life.' ),
+				$p( 'We know starting and growing a business is hard. That is why we make the digital side easy. We design, build and look after it for you, so you can focus on your customers.' ),
 				$h2( 'Nimbo at a glance' ),
-				$list( array( 'Name: Nimbo Agency', 'Tagline: Your Digital Growth Partner', 'Based in: South Africa', 'Serves: small and growing businesses in South Africa and internationally', 'Services: websites, e-commerce, custom business systems, monthly growth plans, domains, email and hosting, and cybersecurity', 'Websites from R5 500; monthly care plans from R1 200 a month', 'Founded by Shamain (development) and Sarah Mwepu Mulangala (design)', 'Contact: WhatsApp or call +27 64 046 1653' ) ),
+				$list( array( 'Name: Nimbo Agency', 'Tagline: Your digital growth partner', 'Serves: small and growing businesses in South Africa and internationally', 'Services: websites, online stores, business systems (booking, CRM, events), cybersecurity, domains, business email, hosting and monthly care plans', 'Founded by Shamain (development) and Sarah Mwepu Mulangala (design)', 'Contact: hello@nimboagency.com, or WhatsApp and call +27 64 046 1653' ) ),
 			)
 		),
 	)
 );
 
 $faq = array(
-	'How much does a website cost?'                => 'Our websites start at R5 500 for a one-page Starter Site. A 5-page Launch website is R8 500, a 10-page Growth website is R22 500 and a 15-page Premium website is R38 000.',
-	'How long does it take to build a website?'    => 'A Starter Site takes 7 to 10 working days and a Launch website about 15 working days. Larger sites take 25 to 50 working days. The clock starts once your deposit has cleared and we have your content.',
-	'How do payments work?'                        => 'Projects under R10 000 are paid 50% upfront and 50% before launch. Projects of R10 000 or more are paid 40% upfront, 40% when you approve the design and 20% before launch.',
-	'Is hosting included?'                         => 'Hosting and domains are not included in website packages. We can register your domain from R250 a year and host your site from R250 a month, all in your name.',
-	'Can I update the website myself?'             => 'Yes. We build on WordPress, so you can change text, images and prices yourself. If you’d rather we did it, our care plans include monthly hours for edits.',
-	'Do you work with businesses outside South Africa?' => 'Yes. We work with businesses in South Africa and internationally.',
-	'What do I need to provide?'                   => 'Your text, logo, images and contact details, plus access to any accounts we need to connect, such as your payment gateway or booking tool.',
-	'Do you offer cybersecurity for small businesses?' => 'Yes. Our Essential Security Check costs R4 500 and gives you a plain-language report of your biggest risks and how to fix them.',
+	'How much does a website cost?'                      => 'Every business needs something different, so we quote after a short chat about what you need. Send us a message and we will give you a clear quote.',
+	'How long does it take to build a website?'          => 'Most small business websites go live in two to four weeks, depending on the size of the site and how quickly we get your content.',
+	'Do I need to have my content ready?'                => 'No. Send what you have and we help with the rest: wording, structure and photos.',
+	'Can I update the website myself?'                   => 'Yes. We build on WordPress, so you can change text and images yourself. If you’d rather we did it, our monthly care plans include time for changes.',
+	'Can you look after my site after launch?'           => 'Yes. Our monthly care plans cover updates, backups, security checks and small changes.',
+	'Can you help with my domain and business email?'    => 'Yes. We register your domain, set up business email on it and host your site, all in your name.',
+	'Do you work with businesses outside South Africa?'  => 'Yes. We work with businesses in South Africa and internationally, all online.',
+	'Do you offer cybersecurity for small businesses?'   => 'Yes. We check your email, website and accounts, explain the risks in plain language and help you fix them.',
 );
 $faq_blocks = array();
 foreach ( $faq as $q => $a ) {
 	$faq_blocks[] = "<!-- wp:details -->\n<details class=\"wp-block-details\"><summary>{$q}</summary><!-- wp:paragraph -->\n<p>{$a}</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->";
 }
-$ensure(
+$put(
 	'page',
 	'faq',
 	array(
 		'post_title'   => 'FAQ',
-		'post_excerpt' => 'Answers to common questions about Nimbo Agency’s website prices, timelines, payments, hosting and support.',
+		'post_excerpt' => 'Answers to common questions about working with Nimbo Agency: timelines, content, updates, domains, email and support.',
 		'post_content' => implode( "\n\n", $faq_blocks ),
 	)
 );
 
+update_option( 'nimbo_content_version', 2 );
 flush_rewrite_rules();
 $log( 'Done. Next: Settings → Nimbo for your email and social links, and Settings → Reading to allow search engines once live.' );

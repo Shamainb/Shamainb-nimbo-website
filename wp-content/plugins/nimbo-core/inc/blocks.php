@@ -1,8 +1,10 @@
 <?php
 /**
- * Dynamic blocks: services list, contact form, social links, contact
- * details and the price tag on a service page. They render on the server
+ * Dynamic blocks: service cards, project tiles, contact rows, the enquiry
+ * form, social links and footer contact details. They render on the server
  * so they always show current content; the editor shows a live preview.
+ *
+ * The website shows no prices (decided 2026-11-30).
  *
  * @package NimboCore
  */
@@ -24,13 +26,16 @@ add_action(
 
 		$blocks = array(
 			'services-list'   => array(
-				'title'    => __( 'Nimbo services list', 'nimbo-core' ),
+				'title'    => __( 'Nimbo service cards', 'nimbo-core' ),
 				'supports' => array( 'align' => array( 'wide', 'full' ) ),
 			),
+			'projects-grid'   => array( 'title' => __( 'Nimbo project tiles', 'nimbo-core' ) ),
+			'contact-rows'    => array( 'title' => __( 'Nimbo WhatsApp, call and email buttons', 'nimbo-core' ) ),
 			'contact-form'    => array( 'title' => __( 'Nimbo enquiry form', 'nimbo-core' ) ),
-			'social-links'    => array( 'title' => __( 'Nimbo social icons', 'nimbo-core' ) ),
+			'social-links'    => array( 'title' => __( 'Nimbo social links', 'nimbo-core' ) ),
 			'contact-details' => array( 'title' => __( 'Nimbo contact details', 'nimbo-core' ) ),
-			'service-price'   => array( 'title' => __( 'Service “From” price', 'nimbo-core' ) ),
+			// Kept so older saved templates don't break; prints nothing.
+			'service-price'   => array( 'title' => __( 'Service price (not shown)', 'nimbo-core' ) ),
 		);
 		foreach ( $blocks as $slug => $args ) {
 			register_block_type(
@@ -60,19 +65,38 @@ add_action(
  * @return string
  */
 function nimbo_wrapper( $class ) {
-	$attrs = get_block_wrapper_attributes( array( 'class' => $class ) );
+	$attrs = WP_Block_Supports::$block_to_render ? get_block_wrapper_attributes( array( 'class' => $class ) ) : '';
 	return $attrs ? $attrs : 'class="' . esc_attr( $class ) . '"';
 }
 
 /**
- * Icon URL from the active theme, if it ships that icon.
+ * Inline line icon (24px grid, stroke style).
  *
- * @param string $key Icon key.
+ * @param string $key   Icon key.
+ * @param string $color Stroke colour.
+ * @param int    $size  Pixel size.
  * @return string
  */
-function nimbo_icon_url( $key ) {
-	$file = 'assets/images/icon-' . sanitize_key( $key ) . '.png';
-	return file_exists( get_theme_file_path( $file ) ) ? get_theme_file_uri( $file ) : '';
+function nimbo_svg_icon( $key, $color = '#00203f', $size = 24 ) {
+	$paths = array(
+		'globe'     => '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+		'ecommerce' => '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>',
+		'custom'    => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+		'security'  => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+		'growth'    => '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/>',
+		'chat'      => '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-4-1L3 20l1.2-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/>',
+		'phone'     => '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+		'mail'      => '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+	);
+	if ( ! isset( $paths[ $key ] ) ) {
+		$key = 'globe';
+	}
+	return sprintf(
+		'<svg width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="%2$s" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%3$s</svg>',
+		(int) $size,
+		esc_attr( $color ),
+		$paths[ $key ]
+	);
 }
 
 /**
@@ -92,45 +116,143 @@ function nimbo_get_services() {
 }
 
 /**
- * Services list (homepage and /services/).
+ * Service cards: price-list style row, one big highlighted card.
  *
  * @return string
  */
 function nimbo_render_services_list() {
-	$services = nimbo_get_services();
-	if ( ! $services ) {
+	$cards = array_values(
+		array_filter(
+			nimbo_get_services(),
+			function ( $s ) {
+				return 'extra' !== get_post_meta( $s->ID, '_nimbo_display', true );
+			}
+		)
+	);
+	if ( ! $cards ) {
 		return current_user_can( 'edit_posts' ) ? '<p>' . esc_html__( 'Add services under Services in the dashboard and they will appear here.', 'nimbo-core' ) . '</p>' : '';
 	}
-	$html = '<ul ' . nimbo_wrapper( 'nimbo-services-list' ) . '>';
-	foreach ( $services as $s ) {
-		$icon  = nimbo_icon_url( get_post_meta( $s->ID, '_nimbo_icon', true ) ?: 'globe' );
-		$price = nimbo_service_price_label( $s->ID );
-		$html .= '<li class="nimbo-service-row"><a class="nimbo-service-link" href="' . esc_url( get_permalink( $s ) ) . '">';
-		$html .= $icon ? '<img class="nimbo-service-icon" src="' . esc_url( $icon ) . '" alt="" width="30" height="30" loading="lazy">' : '<span class="nimbo-service-icon"></span>';
-		$html .= '<span class="nimbo-service-name">' . esc_html( get_the_title( $s ) ) . '</span>';
-		$html .= '<span class="nimbo-service-desc">' . esc_html( wp_strip_all_tags( get_the_excerpt( $s ) ) ) . '</span>';
-		$html .= '<span class="nimbo-service-price">' . esc_html( $price ) . '</span>';
-		$html .= '<span class="nimbo-service-go" aria-hidden="true"></span>';
-		$html .= '</a></li>';
+	$last = count( $cards ) - 1;
+	$html = '<div ' . nimbo_wrapper( 'n-cards n-cards-' . count( $cards ) ) . '>';
+	foreach ( $cards as $k => $s ) {
+		$hot    = 'featured' === get_post_meta( $s->ID, '_nimbo_display', true );
+		$size   = $hot ? ' hot' : ( ( 0 === $k || $last === $k ) ? ' sm' : '' );
+		$icon   = get_post_meta( $s->ID, '_nimbo_icon', true );
+		$for    = get_post_meta( $s->ID, '_nimbo_card_for', true );
+		$points = array_filter( array_map( 'trim', explode( "\n", (string) get_post_meta( $s->ID, '_nimbo_points', true ) ) ) );
+		$title  = get_the_title( $s );
+
+		$html .= '<article class="n-card n-rv' . $size . '" style="transition-delay:' . ( $k * 80 ) . 'ms">';
+		$html .= $hot ? '<span class="n-badge">' . esc_html__( 'Start here', 'nimbo-core' ) . '</span>' : '';
+		$html .= '<div class="n-ic">' . nimbo_svg_icon( $icon, $hot ? '#00e8e8' : '#00203f', $hot ? 30 : 26 ) . '</div>';
+		$html .= $for ? '<span class="n-for">' . esc_html( $for ) . '</span>' : '';
+		$html .= '<h3><a href="' . esc_url( get_permalink( $s ) ) . '">' . esc_html( $title ) . '</a></h3>';
+		$html .= '<p>' . esc_html( wp_strip_all_tags( get_the_excerpt( $s ) ) ) . '</p>';
+		if ( $points ) {
+			$html .= '<ul>';
+			foreach ( $points as $pt ) {
+				$html .= '<li>' . esc_html( $pt ) . '</li>';
+			}
+			$html .= '</ul>';
+		}
+		$html .= '<a class="n-btn2" href="' . esc_url( get_permalink( $s ) ) . '">';
+		/* translators: %s: service name */
+		$html .= $hot ? esc_html__( 'Get a website', 'nimbo-core' ) : esc_html__( 'Find out more', 'nimbo-core' );
+		$html .= '<span class="screen-reader-text"> ' . esc_html( sprintf( __( 'about %s', 'nimbo-core' ), $title ) ) . '</span></a>';
+		$html .= '</article>';
 	}
-	return $html . '</ul>';
+	return $html . '</div>';
 }
 
 /**
- * Price tag on a single service page.
+ * Old price block: prices are no longer shown anywhere.
  *
- * @param array    $attrs   Attributes.
- * @param string   $content Content.
- * @param WP_Block $block   Block.
  * @return string
  */
-function nimbo_render_service_price( $attrs, $content = '', $block = null ) {
-	$id = $block && isset( $block->context['postId'] ) ? (int) $block->context['postId'] : get_the_ID();
-	if ( ! $id ) {
+function nimbo_render_service_price() {
+	return '';
+}
+
+/**
+ * Project tiles: phone screenshot on a coloured tile, title and label.
+ *
+ * @return string
+ */
+function nimbo_render_projects_grid() {
+	$projects = get_posts(
+		array(
+			'post_type'      => 'nimbo_project',
+			'post_status'    => 'publish',
+			'posts_per_page' => 6,
+			'orderby'        => array( 'menu_order' => 'ASC', 'date' => 'DESC' ),
+		)
+	);
+	if ( ! $projects ) {
+		return current_user_can( 'edit_posts' ) ? '<p>' . esc_html__( 'Add projects under Projects in the dashboard and they will appear here.', 'nimbo-core' ) . '</p>' : '';
+	}
+	$html = '<div ' . nimbo_wrapper( 'n-projects' ) . '>';
+	foreach ( $projects as $k => $p ) {
+		$bg  = sanitize_hex_color( get_post_meta( $p->ID, '_nimbo_bg', true ) );
+		$tag = get_post_meta( $p->ID, '_nimbo_tag', true );
+		$img = get_the_post_thumbnail( $p, 'large', array( 'alt' => get_the_title( $p ), 'loading' => 'lazy' ) );
+
+		$html .= '<article class="n-proj n-rv" style="transition-delay:' . ( $k * 100 ) . 'ms">';
+		$html .= '<div class="n-box" style="background:' . esc_attr( $bg ? $bg : '#00203f' ) . '"><div class="n-phone">' . $img . '</div></div>';
+		$html .= '<div class="n-meta"><h3>' . esc_html( get_the_title( $p ) ) . '</h3>';
+		$html .= $tag ? '<span class="n-tag">' . esc_html( $tag ) . '</span>' : '';
+		$html .= '</div></article>';
+	}
+	return $html . '</div>';
+}
+
+/**
+ * WhatsApp / call / email rows for the contact panel.
+ *
+ * @return string
+ */
+function nimbo_render_contact_rows() {
+	$rows  = array();
+	$wa    = nimbo_setting( 'whatsapp' );
+	$phone = nimbo_setting( 'phone' );
+	$email = nimbo_setting( 'business_email' );
+	if ( $wa ) {
+		$rows[] = array( 'chat', __( 'WhatsApp', 'nimbo-core' ), $phone ? $phone : '+' . $wa, 'https://wa.me/' . $wa );
+	}
+	if ( $phone ) {
+		$rows[] = array( 'phone', __( 'Call us', 'nimbo-core' ), $phone, 'tel:' . preg_replace( '/[^\d+]/', '', $phone ) );
+	}
+	if ( $email ) {
+		$rows[] = array( 'mail', __( 'Email', 'nimbo-core' ), $email, 'mailto:' . $email );
+	}
+	if ( ! $rows ) {
 		return '';
 	}
-	$label = nimbo_service_price_label( $id );
-	return $label ? '<p ' . nimbo_wrapper( 'nimbo-price' ) . '><span class="nimbo-price-tag">' . esc_html( $label ) . '</span></p>' : '';
+	$html = '<div ' . nimbo_wrapper( 'n-rows' ) . '>';
+	foreach ( $rows as $r ) {
+		$ext   = str_starts_with( $r[3], 'https' ) ? ' target="_blank" rel="noopener"' : '';
+		$html .= '<a class="n-row" href="' . esc_url( $r[3], array( 'https', 'tel', 'mailto' ) ) . '"' . $ext . '>';
+		$html .= '<span class="n-ic">' . nimbo_svg_icon( $r[0], '#00203f', 20 ) . '</span>';
+		$html .= '<span><small>' . esc_html( $r[1] ) . '</small><strong>' . esc_html( $r[2] ) . '</strong></span>';
+		$html .= '<span class="n-go" aria-hidden="true">↗</span></a>';
+	}
+	return $html . '</div>';
+}
+
+/**
+ * Choices for "What can we help with?".
+ *
+ * @return string[]
+ */
+function nimbo_form_topics() {
+	return array(
+		__( 'Website', 'nimbo-core' ),
+		__( 'Online store', 'nimbo-core' ),
+		__( 'Business system', 'nimbo-core' ),
+		__( 'Cybersecurity', 'nimbo-core' ),
+		__( 'SEO', 'nimbo-core' ),
+		__( 'Domain & email', 'nimbo-core' ),
+		__( 'Not sure yet', 'nimbo-core' ),
+	);
 }
 
 /**
@@ -148,52 +270,51 @@ function nimbo_render_contact_form() {
 	);
 	$code     = isset( $_GET['nimbo_form'] ) ? sanitize_key( $_GET['nimbo_form'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-	$services = nimbo_get_services();
+	// Pre-tick the matching topic on a service page.
+	$preset = '';
+	if ( is_singular( 'nimbo_service' ) ) {
+		$map    = array( 'websites' => 0, 'e-commerce' => 1, 'custom-business-systems' => 2, 'cybersecurity' => 3, 'domains-email-hosting' => 5 );
+		$slug   = get_post_field( 'post_name', get_queried_object_id() );
+		$preset = isset( $map[ $slug ] ) ? nimbo_form_topics()[ $map[ $slug ] ] : '';
+	}
+
 	ob_start();
 	?>
-	<div <?php echo nimbo_wrapper( 'nimbo-form-wrap' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+	<div <?php echo nimbo_wrapper( 'n-form n-rv' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+		<div class="n-form-head">
+			<h2><?php esc_html_e( 'Start your project', 'nimbo-core' ); ?></h2>
+			<p><?php esc_html_e( 'Tell us a little about your business and we’ll get back to you within one working day.', 'nimbo-core' ); ?></p>
+		</div>
 		<?php if ( isset( $messages[ $code ] ) ) : ?>
-			<p class="nimbo-form-msg <?php echo esc_attr( $messages[ $code ][0] ); ?>" role="status"><?php echo esc_html( $messages[ $code ][1] ); ?></p>
+			<p class="n-form-msg <?php echo esc_attr( $messages[ $code ][0] ); ?>" role="status"><?php echo esc_html( $messages[ $code ][1] ); ?></p>
 		<?php endif; ?>
-		<form class="nimbo-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="nimbo_lead">
 			<input type="hidden" name="nimbo_t" value="<?php echo esc_attr( nimbo_form_token() ); ?>">
 			<?php wp_nonce_field( 'nimbo_lead', 'nimbo_nonce', false ); ?>
-			<p class="nimbo-field" style="position:absolute;left:-9999px" aria-hidden="true">
+			<p class="n-hp" aria-hidden="true">
 				<label for="nimbo-website">Leave this empty</label>
 				<input type="text" id="nimbo-website" name="nimbo_website" tabindex="-1" autocomplete="off">
 			</p>
-			<p class="nimbo-field">
-				<label class="screen-reader-text" for="nimbo-name"><?php esc_html_e( 'Name', 'nimbo-core' ); ?></label>
-				<input type="text" id="nimbo-name" name="nimbo_name" placeholder="<?php esc_attr_e( 'Name', 'nimbo-core' ); ?>" autocomplete="name" required maxlength="120">
-			</p>
-			<div class="nimbo-row">
-				<p class="nimbo-field">
-					<label class="screen-reader-text" for="nimbo-email"><?php esc_html_e( 'Email', 'nimbo-core' ); ?></label>
-					<input type="email" id="nimbo-email" name="nimbo_email" placeholder="<?php esc_attr_e( 'Email', 'nimbo-core' ); ?>" autocomplete="email" required>
-				</p>
-				<p class="nimbo-field">
-					<label class="screen-reader-text" for="nimbo-phone"><?php esc_html_e( 'Phone or WhatsApp (optional)', 'nimbo-core' ); ?></label>
-					<input type="tel" id="nimbo-phone" name="nimbo_phone" placeholder="<?php esc_attr_e( 'WhatsApp (optional)', 'nimbo-core' ); ?>" autocomplete="tel" maxlength="40">
-				</p>
+			<div class="n-two">
+				<label><?php esc_html_e( 'Full name', 'nimbo-core' ); ?><input type="text" name="nimbo_name" placeholder="Jane Mokoena" autocomplete="name" required maxlength="120"></label>
+				<label><?php esc_html_e( 'Business name', 'nimbo-core' ); ?><input type="text" name="nimbo_business" placeholder="<?php esc_attr_e( 'Your business', 'nimbo-core' ); ?>" autocomplete="organization" maxlength="120"></label>
 			</div>
-			<?php if ( $services ) : ?>
-				<p class="nimbo-field">
-					<label class="screen-reader-text" for="nimbo-service"><?php esc_html_e( 'What do you need?', 'nimbo-core' ); ?></label>
-					<select id="nimbo-service" name="nimbo_service">
-						<option value=""><?php esc_html_e( 'What do you need?', 'nimbo-core' ); ?></option>
-						<?php foreach ( $services as $s ) : ?>
-							<option <?php selected( is_singular( 'nimbo_service' ) && get_queried_object_id() === $s->ID ); ?>><?php echo esc_html( get_the_title( $s ) ); ?></option>
-						<?php endforeach; ?>
-						<option><?php esc_html_e( 'Not sure yet', 'nimbo-core' ); ?></option>
-					</select>
-				</p>
-			<?php endif; ?>
-			<p class="nimbo-field">
-				<label class="screen-reader-text" for="nimbo-message"><?php esc_html_e( 'Message', 'nimbo-core' ); ?></label>
-				<textarea id="nimbo-message" name="nimbo_message" placeholder="<?php esc_attr_e( 'Message', 'nimbo-core' ); ?>" rows="4" required maxlength="5000"></textarea>
-			</p>
-			<button type="submit" class="nimbo-submit"><?php esc_html_e( 'Send message', 'nimbo-core' ); ?></button>
+			<div class="n-two">
+				<label><?php esc_html_e( 'Email', 'nimbo-core' ); ?><input type="email" name="nimbo_email" placeholder="you@business.co.za" autocomplete="email" required></label>
+				<label><?php esc_html_e( 'WhatsApp number', 'nimbo-core' ); ?><input type="tel" name="nimbo_phone" placeholder="+27 …" autocomplete="tel" maxlength="40"></label>
+			</div>
+			<fieldset class="n-opts">
+				<legend><?php esc_html_e( 'What can we help with?', 'nimbo-core' ); ?></legend>
+				<?php foreach ( nimbo_form_topics() as $t ) : ?>
+					<label class="n-opt"><input type="checkbox" name="nimbo_topics[]" value="<?php echo esc_attr( $t ); ?>" <?php checked( $preset, $t ); ?>><span><?php echo esc_html( $t ); ?></span></label>
+				<?php endforeach; ?>
+			</fieldset>
+			<label><?php esc_html_e( 'Message', 'nimbo-core' ); ?><textarea name="nimbo_message" rows="4" required maxlength="5000" placeholder="<?php esc_attr_e( 'A few lines about your business and what you have in mind', 'nimbo-core' ); ?>"></textarea></label>
+			<div class="n-fend">
+				<span><?php esc_html_e( 'We only use your details to reply to you.', 'nimbo-core' ); ?></span>
+				<button type="submit" class="n-btn n-btn-navy"><?php esc_html_e( 'Send enquiry', 'nimbo-core' ); ?><span class="n-ar" aria-hidden="true">→</span></button>
+			</div>
 		</form>
 	</div>
 	<?php
@@ -201,38 +322,25 @@ function nimbo_render_contact_form() {
 }
 
 /**
- * Social icons from Settings → Nimbo.
+ * Social profile links from Settings → Nimbo (hidden until they exist).
  *
- * @param array $attrs Attributes.
  * @return string
  */
-function nimbo_render_social_links( $attrs = array() ) {
+function nimbo_render_social_links() {
 	$links = array();
-	$wa    = nimbo_setting( 'whatsapp' );
-	if ( $wa ) {
-		$links[] = array( 'https://wa.me/' . $wa, 'whatsapp', __( 'WhatsApp Nimbo', 'nimbo-core' ) );
-	}
-	if ( nimbo_setting( 'instagram' ) ) {
-		$links[] = array( nimbo_setting( 'instagram' ), 'instagram', __( 'Nimbo on Instagram', 'nimbo-core' ) );
-	}
-	if ( nimbo_setting( 'facebook' ) ) {
-		$links[] = array( nimbo_setting( 'facebook' ), 'facebook', __( 'Nimbo on Facebook', 'nimbo-core' ) );
+	foreach ( array( 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'google_profile' => __( 'Google reviews', 'nimbo-core' ) ) as $key => $label ) {
+		if ( nimbo_setting( $key ) ) {
+			$links[] = '<a href="' . esc_url( nimbo_setting( $key ) ) . '" target="_blank" rel="noopener">' . esc_html( $label ) . '</a>';
+		}
 	}
 	if ( ! $links ) {
 		return '';
 	}
-	$html = '<ul ' . nimbo_wrapper( 'nimbo-socials' ) . '>';
-	foreach ( $links as $l ) {
-		$icon  = nimbo_icon_url( $l[1] );
-		$html .= '<li><a href="' . esc_url( $l[0] ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $l[2] ) . '">';
-		$html .= $icon ? '<img src="' . esc_url( $icon ) . '" alt="" width="40" height="40" loading="lazy">' : esc_html( $l[2] );
-		$html .= '</a></li>';
-	}
-	return $html . '</ul>';
+	return '<div ' . nimbo_wrapper( 'n-fcol' ) . '><b>' . esc_html__( 'Follow', 'nimbo-core' ) . '</b>' . implode( '', $links ) . '</div>';
 }
 
 /**
- * Email, phone and Google profile link for the footer.
+ * Footer contact column: email, phone, WhatsApp.
  *
  * @return string
  */
@@ -240,16 +348,15 @@ function nimbo_render_contact_details() {
 	$items = array();
 	$email = nimbo_setting( 'business_email' );
 	$phone = nimbo_setting( 'phone' );
+	$wa    = nimbo_setting( 'whatsapp' );
 	if ( $email ) {
 		$items[] = '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
 	}
 	if ( $phone ) {
 		$items[] = '<a href="tel:' . esc_attr( preg_replace( '/[^\d+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a>';
 	}
-	foreach ( array( 'google_profile' => __( 'Google reviews', 'nimbo-core' ), 'linkedin' => __( 'LinkedIn', 'nimbo-core' ) ) as $key => $label ) {
-		if ( nimbo_setting( $key ) ) {
-			$items[] = '<a href="' . esc_url( nimbo_setting( $key ) ) . '" target="_blank" rel="noopener">' . esc_html( $label ) . '</a>';
-		}
+	if ( $wa ) {
+		$items[] = '<a href="https://wa.me/' . esc_attr( $wa ) . '" target="_blank" rel="noopener">' . esc_html__( 'WhatsApp us', 'nimbo-core' ) . '</a>';
 	}
-	return $items ? '<p ' . nimbo_wrapper( 'nimbo-contact-details' ) . '>' . implode( '', $items ) . '</p>' : '';
+	return $items ? '<div ' . nimbo_wrapper( 'n-fcol' ) . '><b>' . esc_html__( 'Contact', 'nimbo-core' ) . '</b>' . implode( '', $items ) . '</div>' : '';
 }

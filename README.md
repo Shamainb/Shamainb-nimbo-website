@@ -9,20 +9,20 @@ Only code lives here. Pages, services, leads and images live in the WordPress da
 | Folder | What it does |
 | --- | --- |
 | `wp-content/themes/nimbo` | The look. `theme.json` holds the Figma colours (navy `#00203f`, cyan `#00e8e8`, mist `#f1f1f1`), fonts (IBM Plex Sans JP, Comfortaa, Open Sans, self-hosted) and spacing. `patterns/` has one file per Figma section. |
-| `wp-content/plugins/nimbo-core` | The backend: Services (with "From" prices), Projects, the enquiry form, the Leads inbox, Settings → Nimbo, structured data for Google and AI, and robots.txt rules. |
+| `wp-content/plugins/nimbo-core` | The backend: Services (shown as cards, no prices), Projects, the enquiry form, the Leads inbox, Settings → Nimbo, structured data for Google and AI, and robots.txt rules. |
 | `wp-content/plugins/nimbo-core/cli/seed.php` | One-time setup for a fresh install: activates the theme and plugin, uploads the logo, creates the 6 services, Home, About and FAQ pages. Safe to re-run. |
 | `.github/workflows` | `ci.yml` checks the code on every push. `deploy.yml` sends the theme and plugin (via the cPanel API) to staging, then to live after approval. `create-staging.yml` installs WordPress on staging once. |
 
 ## How changes flow
 
-1. **Content** (text, prices, photos, new pages, projects): edit in the WordPress dashboard. No code, no deploy.
+1. **Content** (text, photos, new pages, projects): edit in the WordPress dashboard. No code, no deploy.
 2. **Design** (a new kind of section, colours, fonts): update Figma, then change the theme here, push to `main`.
 3. Checks run, the code goes to **staging**, and you click **Approve** in GitHub Actions to send it **live**.
 
 ## Editing the site
 
 - **Homepage:** Pages → Home. Each section (hero, project tiles, about, services, contact) is a block group you can edit or reorder.
-- **Services:** Services in the menu. The short line on the homepage is the *Excerpt*; the price and icon are in the *Price and icon* box. Order with *Page Attributes → Order*.
+- **Services:** Services in the menu. The sentence on the homepage card is the *Excerpt*; the big "Start here" card, small label, bullet points and icon are in the *Homepage card* box. Choose *Not a card* for extras like domains and care plans. Order with *Page Attributes → Order*.
 - **Projects:** Projects → Add project, with a featured image. The tile row on the homepage appears once there's at least one project.
 - **Leads:** every form enquiry lands in Leads (with a count of new ones) and is emailed to you. Set a status as you follow up.
 - **Settings → Nimbo:** business email, phone, WhatsApp, where leads are emailed, and social/Google profile links. Footer, form and structured data update automatically.

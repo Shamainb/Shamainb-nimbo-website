@@ -44,8 +44,7 @@ function nimbo_org_schema() {
 		'description' => get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : 'Nimbo Agency builds websites, online stores, custom business systems and cybersecurity for small and growing businesses in South Africa.',
 		'url'         => home_url( '/' ),
 		'areaServed'  => nimbo_setting( 'area_served' ),
-		'currenciesAccepted' => 'ZAR',
-	);
+			);
 	if ( $logo ) {
 		$org['logo']  = $logo;
 		$org['image'] = $logo;
@@ -80,20 +79,6 @@ function nimbo_service_schema( $s ) {
 		'provider'    => array( '@id' => home_url( '/#organization' ) ),
 		'areaServed'  => nimbo_setting( 'area_served' ),
 	);
-	$price = nimbo_service_price_number( $s->ID );
-	if ( null !== $price ) {
-		$node['offers'] = array(
-			'@type'              => 'Offer',
-			'url'                => get_permalink( $s ),
-			'priceCurrency'      => 'ZAR',
-			'price'              => $price,
-			'priceSpecification' => array(
-				'@type'         => 'PriceSpecification',
-				'minPrice'      => $price,
-				'priceCurrency' => 'ZAR',
-			),
-		);
-	}
 	return $node;
 }
 
@@ -197,7 +182,7 @@ add_action(
 		if ( is_singular() && has_excerpt() ) {
 			$desc = get_the_excerpt();
 		} elseif ( is_front_page() ) {
-			$desc = 'Nimbo Agency, your digital growth partner: websites, online stores, custom business systems, growth plans and cybersecurity for small and growing businesses in South Africa.';
+			$desc = 'Nimbo Agency, your digital growth partner: websites, online stores, business systems and cybersecurity for small and growing businesses in South Africa and internationally.';
 		}
 		if ( $desc ) {
 			printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_trim_words( wp_strip_all_tags( $desc ), 30, '…' ) ) );

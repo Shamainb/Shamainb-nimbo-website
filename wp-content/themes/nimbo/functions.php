@@ -29,6 +29,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'nimbo-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), NIMBO_THEME_VERSION );
+		wp_enqueue_script( 'nimbo-theme', get_theme_file_uri( 'assets/js/nimbo.js' ), array(), NIMBO_THEME_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 );
 
@@ -49,36 +50,16 @@ add_action(
 	function () {
 		register_block_pattern_category( 'nimbo', array( 'label' => __( 'Nimbo sections', 'nimbo' ) ) );
 
-		register_block_style(
-			'core/button',
-			array(
-				'name'  => 'nimbo-arrow',
-				'label' => __( 'Pill with arrow', 'nimbo' ),
-			)
-		);
-		register_block_style(
-			'core/group',
-			array(
-				'name'  => 'nimbo-cloud',
-				'label' => __( 'Navy with cloud edge', 'nimbo' ),
-			)
-		);
-		register_block_style(
-			'core/group',
-			array(
-				'name'  => 'nimbo-dome',
-				'label' => __( 'Navy dome', 'nimbo' ),
-			)
-		);
 	}
 );
 
 /**
- * Theme image URL helper for patterns.
+ * Theme image URL helper for patterns. Root-relative, so content saved on
+ * staging still works on the live domain.
  *
  * @param string $file File name inside assets/images.
  * @return string
  */
 function nimbo_img( $file ) {
-	return esc_url( get_theme_file_uri( 'assets/images/' . $file ) );
+	return wp_make_link_relative( get_theme_file_uri( 'assets/images/' . $file ) );
 }

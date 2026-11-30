@@ -131,7 +131,10 @@ function nimbo_handle_lead() {
 	$name    = sanitize_text_field( wp_unslash( $_POST['nimbo_name'] ?? '' ) );
 	$email   = sanitize_email( wp_unslash( $_POST['nimbo_email'] ?? '' ) );
 	$phone   = sanitize_text_field( wp_unslash( $_POST['nimbo_phone'] ?? '' ) );
-	$service = sanitize_text_field( wp_unslash( $_POST['nimbo_service'] ?? '' ) );
+	$business = sanitize_text_field( wp_unslash( $_POST['nimbo_business'] ?? '' ) );
+	$topics   = array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['nimbo_topics'] ?? array() ) );
+	$topics   = array_values( array_intersect( $topics, nimbo_form_topics() ) );
+	$service  = $topics ? implode( ', ', $topics ) : sanitize_text_field( wp_unslash( $_POST['nimbo_service'] ?? '' ) );
 	$message = sanitize_textarea_field( wp_unslash( $_POST['nimbo_message'] ?? '' ) );
 	$page    = esc_url_raw( wp_get_referer() ? wp_get_referer() : '' );
 	// phpcs:enable
@@ -141,6 +144,7 @@ function nimbo_handle_lead() {
 	}
 	$name    = mb_substr( $name, 0, 120 );
 	$phone   = mb_substr( $phone, 0, 40 );
+	$business = mb_substr( $business, 0, 120 );
 	$service = mb_substr( $service, 0, 120 );
 	$message = mb_substr( $message, 0, 5000 );
 
@@ -148,13 +152,13 @@ function nimbo_handle_lead() {
 		array(
 			'post_type'    => 'nimbo_lead',
 			'post_status'  => 'private',
-			/* translators: 1: name, 2: service */
-			'post_title'   => $service ? sprintf( __( '%1$s · %2$s', 'nimbo-core' ), $name, $service ) : $name,
+			'post_title'   => ( $business ? $name . ' (' . $business . ')' : $name ) . ( $service ? ' · ' . $service : '' ),
 			'post_content' => $message,
 			'meta_input'   => array(
 				'_nimbo_name'    => $name,
 				'_nimbo_email'   => $email,
 				'_nimbo_phone'   => $phone,
+				'_nimbo_business' => $business,
 				'_nimbo_service' => $service,
 				'_nimbo_page'    => $page,
 				'_nimbo_status'  => 'new',
@@ -178,6 +182,7 @@ function nimbo_handle_lead() {
 			__( 'New enquiry from the Nimbo website', 'nimbo-core' ),
 			'',
 			__( 'Name:', 'nimbo-core' ) . ' ' . $name,
+			__( 'Business:', 'nimbo-core' ) . ' ' . ( $business ? $business : '-' ),
 			__( 'Email:', 'nimbo-core' ) . ' ' . $email,
 			__( 'Phone/WhatsApp:', 'nimbo-core' ) . ' ' . ( $phone ? $phone : '-' ),
 			__( 'Interested in:', 'nimbo-core' ) . ' ' . ( $service ? $service : '-' ),
@@ -300,6 +305,7 @@ add_action(
 function nimbo_lead_box( $post ) {
 	$rows = array(
 		__( 'Name', 'nimbo-core' )           => get_post_meta( $post->ID, '_nimbo_name', true ),
+		__( 'Business', 'nimbo-core' )       => get_post_meta( $post->ID, '_nimbo_business', true ),
 		__( 'Email', 'nimbo-core' )          => get_post_meta( $post->ID, '_nimbo_email', true ),
 		__( 'Phone / WhatsApp', 'nimbo-core' ) => get_post_meta( $post->ID, '_nimbo_phone', true ),
 		__( 'Interested in', 'nimbo-core' )  => get_post_meta( $post->ID, '_nimbo_service', true ),
