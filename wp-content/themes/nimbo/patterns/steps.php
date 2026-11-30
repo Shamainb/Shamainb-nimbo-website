@@ -41,7 +41,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<div class="n-get"><span class="n-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-4-1L3 20l1.2-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></svg></span><span><small>You get</small><strong>A clear recommendation</strong></span></div>
+<div class="n-get"><span class="n-ic"><svg class="n-anim n-a-chat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="a-bub"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-4-1L3 20l1.2-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/><circle class="a-d1" cx="8" cy="11.5" r="1.1" fill="#00e8e8" stroke="none"/><circle class="a-d2" cx="12" cy="11.5" r="1.1" fill="#00e8e8" stroke="none"/><circle class="a-d3" cx="16" cy="11.5" r="1.1" fill="#00e8e8" stroke="none"/></g></svg></span><span><small>You get</small><strong>A clear recommendation</strong></span></div>
 <!-- /wp:html --></div>
 <!-- /wp:group -->
 
@@ -63,7 +63,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<div class="n-get"><span class="n-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><small>You get</small><strong>Written proposal</strong></span></div>
+<div class="n-get"><span class="n-ic"><svg class="n-anim n-a-pen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="a-ln" d="M3 21h18" pathLength="1"/><g class="a-pn"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></g></svg></span><span><small>You get</small><strong>Written proposal</strong></span></div>
 <!-- /wp:html --></div>
 <!-- /wp:group -->
 
@@ -85,7 +85,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<div class="n-get"><span class="n-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span><small>You get</small><strong>Preview link to review</strong></span></div>
+<div class="n-get"><span class="n-ic"><svg class="n-anim n-a-grid" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="a-s1" x="3" y="3" width="7" height="7" rx="1"/><rect class="a-s2" x="14" y="3" width="7" height="7" rx="1"/><rect class="a-s3" x="14" y="14" width="7" height="7" rx="1"/><rect class="a-s4" x="3" y="14" width="7" height="7" rx="1"/></svg></span><span><small>You get</small><strong>Preview link to review</strong></span></div>
 <!-- /wp:html --></div>
 <!-- /wp:group -->
 
@@ -107,7 +107,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<div class="n-get"><span class="n-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></span><span><small>You get</small><strong>Live site and support</strong></span></div>
+<div class="n-get"><span class="n-ic"><svg class="n-anim n-a-rocket" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="a-rk"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></g></svg></span><span><small>You get</small><strong>Live site and support</strong></span></div>
 <!-- /wp:html --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

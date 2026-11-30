@@ -25,7 +25,7 @@
 <!-- wp:group {"className":"n-reasons"} -->
 <div class="wp-block-group n-reasons"><!-- wp:group {"className":"n-reason n-rv"} -->
 <div class="wp-block-group n-reason n-rv"><!-- wp:html -->
-<div class="n-ic n-ic-round"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00203f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+<div class="n-ic n-ic-round"><svg class="n-anim n-a-pin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00203f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse class="a-sh" cx="12" cy="22.3" rx="3" ry=".8" fill="#00203f" stroke="none" opacity=".25"/><g class="a-pin"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></svg></div>
 <!-- /wp:html -->
 
 <!-- wp:group {"className":"n-reason-text"} -->
@@ -41,7 +41,7 @@
 
 <!-- wp:group {"className":"n-reason n-rv"} -->
 <div class="wp-block-group n-reason n-rv"><!-- wp:html -->
-<div class="n-ic n-ic-round"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00203f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+<div class="n-ic n-ic-round"><svg class="n-anim n-a-bolt" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00203f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="a-bolt" d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
 <!-- /wp:html -->
 
 <!-- wp:group {"className":"n-reason-text"} -->
@@ -57,7 +57,7 @@
 
 <!-- wp:group {"className":"n-reason n-rv"} -->
 <div class="wp-block-group n-reason n-rv"><!-- wp:html -->
-<div class="n-ic n-ic-round"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00203f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></div>
+<div class="n-ic n-ic-round"><svg class="n-anim n-a-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00203f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="a-heart" d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></div>
 <!-- /wp:html -->
 
 <!-- wp:group {"className":"n-reason-text"} -->

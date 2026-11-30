@@ -1,6 +1,9 @@
 /* Nimbo homepage effects. Everything still works and reads fine without this file. */
 ( function () {
 	var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	if ( 'IntersectionObserver' in window ) {
+		document.documentElement.classList.add( 'n-js' );
+	}
 
 	// Wordmark: letters rise in one by one; the second line is teal.
 	var wm = document.querySelector( '.n-wordmark' );
@@ -60,6 +63,26 @@
 		}, { threshold: 0.35 } );
 		tio.observe( tl );
 	}
+
+	// Living icons: play only while on screen; hover or tap replays from the start.
+	var holders = document.querySelectorAll( '.n-st, .n-reason' );
+	if ( 'IntersectionObserver' in window ) {
+		var lio = new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( e ) { e.target.classList.toggle( 'is-live', e.isIntersecting ); } );
+		}, { threshold: 0.3 } );
+		holders.forEach( function ( h ) { lio.observe( h ); } );
+	}
+	holders.forEach( function ( h ) {
+		var replay = function () {
+			var svg = h.querySelector( '.n-anim' );
+			if ( ! svg ) { return; }
+			svg.querySelectorAll( '*' ).forEach( function ( el ) { el.style.animation = 'none'; } );
+			void svg.getBoundingClientRect();
+			svg.querySelectorAll( '*' ).forEach( function ( el ) { el.style.animation = ''; } );
+		};
+		h.addEventListener( 'mouseenter', replay );
+		h.addEventListener( 'click', replay );
+	} );
 
 	// Hero: cyan light follows the pointer, phones tilt gently.
 	var hero = document.querySelector( '.n-hero' );
