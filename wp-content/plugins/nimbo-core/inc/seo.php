@@ -260,7 +260,7 @@ add_filter(
 add_filter(
 	'wp_sitemaps_post_types',
 	function ( $types ) {
-		unset( $types['nimbo_lead'] );
+		unset( $types['nimbo_lead'], $types['nimbo_project'] );
 		return $types;
 	}
 );

@@ -65,12 +65,16 @@ function nimbo_register_post_types() {
 				'add_new_item'  => __( 'Add project', 'nimbo-core' ),
 				'edit_item'     => __( 'Edit project', 'nimbo-core' ),
 			),
-			'public'        => true,
+			// Private for now: the sample projects are concepts, not client work,
+			// so they get no public pages, archive or sitemap entry.
+			'public'        => false,
+			'show_ui'       => true,
+			'show_in_menu'  => true,
 			'show_in_rest'  => true,
 			'menu_icon'     => 'dashicons-format-gallery',
 			'menu_position' => 21,
-			'has_archive'   => 'work',
-			'rewrite'       => array( 'slug' => 'work', 'with_front' => false ),
+			'has_archive'   => false,
+			'rewrite'       => false,
 			'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
 		)
 	);
