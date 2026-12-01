@@ -110,7 +110,7 @@ kses_remove_filters();
 
 // Content version 2 (2026-11-30): redesign, no prices anywhere on the site.
 // Older content is replaced once; after that edits made in the dashboard are kept.
-$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 11;
+$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 12;
 
 /**
  * Create a post, or overwrite it once when upgrading the content version.
@@ -135,7 +135,7 @@ $put = function ( $type, $slug, $args ) use ( $ensure, $nimbo_upgrade, $log ) {
 // ---------- Services (no prices) ----------
 $services = array(
 	array(
-		'slug' => 'e-commerce', 'title' => 'Online stores', 'icon' => 'ecommerce', 'display' => 'card',
+		'slug' => 'e-commerce', 'title' => 'Online stores', 'icon' => 'ecommerce', 'display' => 'extra', 'order' => 5,
 		'for' => 'For shops & brands', 'points' => "Product catalogue\nSecure payments\nStock you can manage",
 		'excerpt' => 'Sell online with local card payments, delivery options and stock you control.',
 		'body' => array(
@@ -161,7 +161,7 @@ $services = array(
 		),
 	),
 	array(
-		'slug' => 'custom-business-systems', 'title' => 'Business systems', 'icon' => 'custom', 'display' => 'card',
+		'slug' => 'custom-business-systems', 'title' => 'Business systems', 'icon' => 'custom', 'display' => 'card', 'order' => 0,
 		'for' => 'For growing teams', 'points' => "Bookings & scheduling\nCustomer records (CRM)\nEvent management",
 		'excerpt' => 'Swap spreadsheets and WhatsApp groups for one simple system for bookings, clients or events.',
 		'body' => array(
@@ -211,7 +211,7 @@ foreach ( $services as $order => $s ) {
 			'post_title'   => $s['title'],
 			'post_excerpt' => $s['excerpt'],
 			'post_content' => implode( "\n\n", $s['body'] ),
-			'menu_order'   => $order,
+			'menu_order'   => isset( $s['order'] ) ? $s['order'] : $order,
 			'meta'         => array(
 				'_nimbo_icon'     => $s['icon'],
 				'_nimbo_display'  => $s['display'],
@@ -312,6 +312,6 @@ $put(
 	)
 );
 
-update_option( 'nimbo_content_version', 11 );
+update_option( 'nimbo_content_version', 12 );
 flush_rewrite_rules();
 $log( 'Done. Next: Settings → Nimbo for your email and social links, and Settings → Reading to allow search engines once live.' );

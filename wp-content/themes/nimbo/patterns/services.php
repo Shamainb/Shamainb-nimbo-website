@@ -3,7 +3,7 @@
  * Title: What we do (service cards)
  * Slug: nimbo/services
  * Categories: nimbo, featured
- * Description: Navy section with the cloud edge, "Also available" extras and a card for each service. Edit the cards under Services in the dashboard.
+ * Description: Navy section with the cloud edge, a card for each service. Edit the cards under Services in the dashboard.
  */
 ?>
 <!-- wp:html -->
@@ -21,16 +21,6 @@
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Start with one. Add the rest when you’re ready.</h2>
 <!-- /wp:heading --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"n-also"} -->
-<div class="wp-block-group n-also"><!-- wp:paragraph {"className":"n-also-title"} -->
-<p class="n-also-title">Also available</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"n-chips"} -->
-<p class="n-chips"><a href="/services/domains-email-hosting/">Domains</a><a href="/services/domains-email-hosting/">Business email</a><a href="/services/domains-email-hosting/">Hosting</a><a href="/services/monthly-growth-plans/">Monthly care plans</a></p>
-<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
