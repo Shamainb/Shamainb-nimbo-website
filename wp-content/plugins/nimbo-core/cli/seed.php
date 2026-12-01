@@ -110,7 +110,7 @@ kses_remove_filters();
 
 // Content version 2 (2026-11-30): redesign, no prices anywhere on the site.
 // Older content is replaced once; after that edits made in the dashboard are kept.
-$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 12;
+$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 13;
 
 /**
  * Create a post, or overwrite it once when upgrading the content version.
@@ -147,17 +147,21 @@ $services = array(
 		),
 	),
 	array(
-		'slug' => 'websites', 'title' => 'Websites', 'icon' => 'globe', 'display' => 'featured',
-		'for' => 'For every business', 'points' => "Designed for your brand\nMobile-friendly and fast\nSet up for Google search\nContact and WhatsApp built in",
-		'excerpt' => 'A fast, mobile-friendly site that gets you found on Google and brings in enquiries.',
+		'slug' => 'websites', 'title' => 'Websites & online stores', 'icon' => 'globe', 'display' => 'featured',
+		'for' => 'For every business', 'points' => "Business websites that bring in enquiries\nOnline stores with card payments\nMobile-friendly and set up for Google\nContact and WhatsApp built in",
+		'excerpt' => 'A business website that brings in enquiries, or an online store that takes payments. Fast, mobile-friendly and set up for Google.',
 		'body' => array(
-			$p( 'A website is often the first thing a customer checks before they contact you. We design and build websites that look professional, load fast on any phone and make it easy for people to get in touch.' ),
-			$h2( 'What you get' ),
-			$list( array( 'A custom design that matches your brand', 'Mobile-friendly pages that load fast', 'Set up for Google: page titles, descriptions, sitemap and Search Console', 'Contact form, WhatsApp button and click-to-call', 'A website you can update yourself, or we do it for you', 'Help with wording, structure and photos' ) ),
-			$h2( 'Who it’s for' ),
-			$p( 'Sole traders, service businesses, professional practices, event organisers and growing companies that want a website that brings in enquiries.' ),
+			$p( 'A website is often the first thing a customer checks before they contact you or buy from you. We build two kinds: business websites that bring in enquiries, and online stores that take orders and payments.' ),
+			$h2( 'Business website' ),
+			$p( 'For service businesses, professional practices, event organisers and anyone who wants people to call, WhatsApp or book.' ),
+			$list( array( 'A custom design that matches your brand', 'Pages for your services, about, FAQ and contact', 'Contact form, WhatsApp button and click-to-call', 'A website you can update yourself, or we do it for you' ) ),
+			"<!-- wp:heading {\"anchor\":\"online-store\"} -->\n<h2 class=\"wp-block-heading\" id=\"online-store\">Online store (e-commerce)</h2>\n<!-- /wp:heading -->",
+			$p( 'For shops, makers and brands selling physical or digital products, from a first collection of 10 products to a catalogue of hundreds. Built on WooCommerce or Shopify.' ),
+			$list( array( 'Your product catalogue set up with photos, prices and options', 'Secure card payments through PayFast, Yoco, Paystack or Stripe', 'Shipping and collection options that match how you deliver', 'Stock you can manage yourself from a simple dashboard', 'Order emails for you and your customers' ) ),
+			$h2( 'Every site includes' ),
+			$list( array( 'Mobile-friendly pages that load fast', 'Set up for Google: page titles, descriptions, sitemap and Search Console', 'Help with wording, structure and photos', 'Support after launch' ) ),
 			$h2( 'How it works' ),
-			$p( 'We start with a short chat about your business, then design and build your site while you give feedback along the way. Most small business websites go live in two to four weeks.' ),
+			$p( 'We start with a short chat about your business, then design and build your site while you give feedback along the way. Most small business websites go live in two to four weeks; online stores depend on how many products you have.' ),
 		),
 	),
 	array(
@@ -222,6 +226,14 @@ foreach ( $services as $order => $s ) {
 	);
 	delete_post_meta( $id, '_nimbo_price_from' );
 	delete_post_meta( $id, '_nimbo_price_unit' );
+}
+
+// Online stores now live inside the Websites page; the old page is unpublished
+// and /services/e-commerce/ redirects there (see inc/post-types.php).
+$nimbo_ecom = get_page_by_path( 'e-commerce', OBJECT, 'nimbo_service' );
+if ( $nimbo_ecom && 'draft' !== $nimbo_ecom->post_status ) {
+	wp_update_post( array( 'ID' => $nimbo_ecom->ID, 'post_status' => 'draft' ) );
+	$log( 'Unpublished service: e-commerce (merged into websites)' );
 }
 
 // ---------- Projects ----------
@@ -312,6 +324,6 @@ $put(
 	)
 );
 
-update_option( 'nimbo_content_version', 12 );
+update_option( 'nimbo_content_version', 13 );
 flush_rewrite_rules();
 $log( 'Done. Next: Settings → Nimbo for your email and social links, and Settings → Reading to allow search engines once live.' );

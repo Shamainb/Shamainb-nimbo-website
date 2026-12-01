@@ -244,3 +244,17 @@ add_action(
 		}
 	}
 );
+
+/*
+ * Online stores were merged into the Websites page (Dec 2026). Send the old
+ * address there so links and Google results keep working.
+ */
+add_action(
+	'template_redirect',
+	function () {
+		if ( is_404() && preg_match( '#^/services/e-commerce/?$#', (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			wp_safe_redirect( home_url( '/services/websites/#online-store' ), 301 );
+			exit;
+		}
+	}
+);
