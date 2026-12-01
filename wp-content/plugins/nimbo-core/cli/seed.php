@@ -110,7 +110,7 @@ kses_remove_filters();
 
 // Content version 2 (2026-11-30): redesign, no prices anywhere on the site.
 // Older content is replaced once; after that edits made in the dashboard are kept.
-$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 13;
+$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 14;
 
 /**
  * Create a post, or overwrite it once when upgrading the content version.
@@ -264,7 +264,7 @@ if ( ! get_posts( array( 'post_type' => 'nimbo_project', 'post_status' => 'any',
 // The homepage is a normal page built from the theme's section patterns,
 // so every section can be edited (or reordered) in the page editor.
 $home_blocks = array();
-foreach ( array( 'nimbo/hero', 'nimbo/services', 'nimbo/marquee', 'nimbo/steps', 'nimbo/work', 'nimbo/why', 'nimbo/faq', 'nimbo/contact' ) as $slug ) {
+foreach ( array( 'nimbo/hero', 'nimbo/services', 'nimbo/marquee', 'nimbo/steps', 'nimbo/work', 'nimbo/why', 'nimbo/contact' ) as $slug ) {
 	// Read the files directly: right after switching theme the patterns
 	// aren't registered yet in this request.
 	$file = get_theme_root() . '/nimbo/patterns/' . substr( $slug, 6 ) . '.php';
@@ -320,10 +320,10 @@ $put(
 	array(
 		'post_title'   => 'FAQ',
 		'post_excerpt' => 'Answers to common questions about working with Nimbo Agency: timelines, content, updates, domains, email and support.',
-		'post_content' => implode( "\n\n", $faq_blocks ),
+		'post_content' => "<!-- wp:paragraph {\"className\":\"nimbo-service-lede\"} -->\n<p class=\"nimbo-service-lede\">Straight answers to what people ask us most. Something else on your mind? <a href=\"https://wa.me/27640461653\">Ask us on WhatsApp</a>.</p>\n<!-- /wp:paragraph -->\n\n" . implode( "\n\n", $faq_blocks ),
 	)
 );
 
-update_option( 'nimbo_content_version', 13 );
+update_option( 'nimbo_content_version', 14 );
 flush_rewrite_rules();
 $log( 'Done. Next: Settings → Nimbo for your email and social links, and Settings → Reading to allow search engines once live.' );

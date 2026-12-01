@@ -97,6 +97,34 @@
 		h.addEventListener( 'click', replay );
 	} );
 
+	// Hero: click a phone at the side and it swings round to the front.
+	Array.prototype.forEach.call( document.querySelectorAll( '.n-stage .n-phone' ), function ( ph ) {
+		ph.addEventListener( 'click', function () {
+			if ( ph.classList.contains( 'n-pos-c' ) ) {
+				return;
+			}
+			var front = document.querySelector( '.n-stage .n-pos-c' );
+			var side = ph.classList.contains( 'n-pos-l' ) ? 'n-pos-l' : 'n-pos-r';
+			[ ph, front ].forEach( function ( el ) {
+				el.classList.remove( 'is-spin' );
+				void el.offsetWidth;
+				if ( ! reduce ) {
+					el.classList.add( 'is-spin' );
+					el.addEventListener( 'animationend', function done( e ) {
+						if ( 'n-swap' === e.animationName ) {
+							el.classList.remove( 'is-spin' );
+							el.removeEventListener( 'animationend', done );
+						}
+					} );
+				}
+			} );
+			ph.classList.remove( side );
+			ph.classList.add( 'n-pos-c' );
+			front.classList.remove( 'n-pos-c' );
+			front.classList.add( side );
+		} );
+	} );
+
 	// Hero: the phones come alive. A finger taps each screen in turn and the
 	// notification bubble pops up with what that tap produced.
 	var chip = document.querySelector( '.n-chip' );

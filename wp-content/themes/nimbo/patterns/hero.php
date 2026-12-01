@@ -33,7 +33,7 @@
 <!-- /wp:group -->
 
 <!-- wp:html -->
-<div class="n-stage" aria-hidden="true"><div class="n-glow"></div><div class="n-ring"></div><div class="n-tilt"><div class="n-phone n-ph1"><img src="<?php echo esc_url( nimbo_img( 'cafe.webp' ) ); ?>" alt="" width="220" height="450"></div><div class="n-phone n-ph2"><img src="<?php echo esc_url( nimbo_img( 'learning.webp' ) ); ?>" alt="" width="220" height="450"></div><div class="n-phone n-ph3"><img src="<?php echo esc_url( nimbo_img( 'plumbing.webp' ) ); ?>" alt="" width="220" height="450"></div></div><div class="n-chip"><i></i>New enquiry · just now</div></div>
+<div class="n-stage" aria-hidden="true"><div class="n-glow"></div><div class="n-ring"></div><div class="n-tilt"><div class="n-phone n-ph1 n-pos-l"><img src="<?php echo esc_url( nimbo_img( 'cafe.webp' ) ); ?>" alt="" width="220" height="450"></div><div class="n-phone n-ph2 n-pos-r"><img src="<?php echo esc_url( nimbo_img( 'learning.webp' ) ); ?>" alt="" width="220" height="450"></div><div class="n-phone n-ph3 n-pos-c"><img src="<?php echo esc_url( nimbo_img( 'plumbing.webp' ) ); ?>" alt="" width="220" height="450"></div></div><div class="n-chip"><i></i>New enquiry · just now</div></div>
 <!-- /wp:html --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

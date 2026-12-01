@@ -15,7 +15,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Built to look good and work hard.</h2>
+<h2 class="wp-block-heading">Built to look good and work smart.</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
