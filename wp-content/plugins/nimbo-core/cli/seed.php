@@ -110,7 +110,7 @@ kses_remove_filters();
 
 // Content version 2 (2026-11-30): redesign, no prices anywhere on the site.
 // Older content is replaced once; after that edits made in the dashboard are kept.
-$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 14;
+$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 15;
 
 /**
  * Create a post, or overwrite it once when upgrading the content version.
@@ -139,7 +139,7 @@ $services = array(
 		'for' => 'For shops & brands', 'points' => "Product catalogue\nSecure payments\nStock you can manage",
 		'excerpt' => 'Sell online with local card payments, delivery options and stock you control.',
 		'body' => array(
-			$p( 'We build online stores on WooCommerce or Shopify for South African and international brands that want to sell online properly, not just post products on social media.' ),
+			$p( 'We build online stores on WooCommerce or Shopify for Cape Town, South African and international brands that want to sell online properly, not just post products on social media.' ),
 			$h2( 'What you get' ),
 			$list( array( 'A store designed around your brand, that works on every phone', 'Your product catalogue set up with photos, prices and options', 'Secure card payments through PayFast, Yoco, Paystack or Stripe', 'Shipping and collection options that match how you deliver', 'Stock you can manage yourself from a simple dashboard', 'Order emails for you and your customers' ) ),
 			$h2( 'Who it’s for' ),
@@ -151,7 +151,7 @@ $services = array(
 		'for' => 'For every business', 'points' => "Business websites that bring in enquiries\nOnline stores with card payments\nMobile-friendly and set up for Google\nContact and WhatsApp built in",
 		'excerpt' => 'A business website that brings in enquiries, or an online store that takes payments. Fast, mobile-friendly and set up for Google.',
 		'body' => array(
-			$p( 'A website is often the first thing a customer checks before they contact you or buy from you. We build two kinds: business websites that bring in enquiries, and online stores that take orders and payments.' ),
+			$p( 'A website is often the first thing a customer checks before they contact you or buy from you. We build two kinds: business websites that bring in enquiries, and online stores that take orders and payments, for businesses in Cape Town, across South Africa and internationally.' ),
 			$h2( 'Business website' ),
 			$p( 'For service businesses, professional practices, event organisers and anyone who wants people to call, WhatsApp or book.' ),
 			$list( array( 'A custom design that matches your brand', 'Pages for your services, about, FAQ and contact', 'Contact form, WhatsApp button and click-to-call', 'A website you can update yourself, or we do it for you' ) ),
@@ -287,14 +287,14 @@ $put(
 	'about',
 	array(
 		'post_title'   => 'About',
-		'post_excerpt' => 'Nimbo Agency is a founder-led digital agency that builds websites, online stores, business systems and cybersecurity for small and growing businesses in South Africa and internationally.',
+		'post_excerpt' => 'Nimbo Agency is a founder-led digital agency that builds websites, online stores, business systems and cybersecurity for small and growing businesses in Cape Town, South Africa and internationally.',
 		'post_content' => implode(
 			"\n\n",
 			array(
 				$p( '<strong>Hi, we’re Nimbo.</strong> We’re a new digital agency with one goal: help businesses look as good online as they do in real life.' ),
 				$p( 'We know starting and growing a business is hard. That is why we make the digital side easy. We design, build and look after it for you, so you can focus on your customers.' ),
 				$h2( 'Nimbo at a glance' ),
-				$list( array( 'Name: Nimbo Agency', 'Tagline: Your digital growth partner', 'Serves: small and growing businesses in South Africa and internationally', 'Services: websites, online stores, business systems (booking, CRM, events), cybersecurity, domains, business email, hosting and monthly care plans', 'Founded by Shamain (development) and Sarah Mwepu Mulangala (design)', 'Contact: hello@nimboagency.com, or WhatsApp and call +27 64 046 1653' ) ),
+				$list( array( 'Name: Nimbo Agency', 'Tagline: Your digital growth partner', 'Serves: small and growing businesses in Cape Town, South Africa and internationally', 'Services: websites, online stores, business systems (booking, CRM, events), cybersecurity, domains, business email, hosting and monthly care plans', 'Founded by Shamain (development) and Sarah Mwepu Mulangala (design)', 'Contact: hello@nimboagency.com, or WhatsApp and call +27 64 046 1653' ) ),
 			)
 		),
 	)
@@ -307,7 +307,7 @@ $faq = array(
 	'Can I update the website myself?'                   => 'Yes. We build on WordPress, so you can change text and images yourself. If you’d rather we did it, our monthly care plans include time for changes.',
 	'Can you look after my site after launch?'           => 'Yes. Our monthly care plans cover updates, backups, security checks and small changes.',
 	'Can you help with my domain and business email?'    => 'Yes. We register your domain, set up business email on it and host your site, all in your name.',
-	'Do you work with businesses outside South Africa?'  => 'Yes. We work with businesses in South Africa and internationally, all online.',
+	'Do you work with businesses outside South Africa?'  => 'Yes. We work with businesses in Cape Town, across South Africa and internationally. Most of the work happens online, so distance is never a problem.',
 	'Do you offer cybersecurity for small businesses?'   => 'Yes. We check your email, website and accounts, explain the risks in plain language and help you fix them.',
 );
 $faq_blocks = array();
@@ -324,6 +324,111 @@ $put(
 	)
 );
 
-update_option( 'nimbo_content_version', 14 );
+// ---------- Guides (blog posts) ----------
+$h3  = function ( $t ) {
+	return "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">{$t}</h3>\n<!-- /wp:heading -->";
+};
+$ol  = function ( $items ) {
+	$li = '';
+	foreach ( $items as $i ) {
+		$li .= "<!-- wp:list-item -->\n<li>{$i}</li>\n<!-- /wp:list-item -->\n";
+	}
+	return "<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\">{$li}</ol>\n<!-- /wp:list -->";
+};
+$guides_cat = term_exists( 'Guides', 'category' );
+if ( ! $guides_cat ) {
+	$guides_cat = wp_insert_term( 'Guides', 'category', array( 'slug' => 'guides' ) );
+}
+$guides_cat_id = is_array( $guides_cat ) ? (int) $guides_cat['term_id'] : (int) $guides_cat;
+$articles = array(
+	array(
+		'slug'    => 'business-website-or-online-store',
+		'title'   => 'Business website or online store: which one does your business need?',
+		'excerpt' => 'If people contact you before they buy, you need a business website. If they buy straight away, you need an online store. Here is how to tell.',
+		'body'    => array(
+			$p( 'If people contact you before they buy, you need a business website. If they buy straight away, you need an online store. That one question settles it for most small businesses in Cape Town and beyond.' ),
+			$h2( 'When a business website is the right fit' ),
+			$p( 'A business website is built to bring in enquiries. It suits service businesses such as plumbers, physios, accountants, estate agents and event organisers, where the sale happens after a conversation.' ),
+			$p( 'A good business website:' ),
+			$list( array( 'explains what you do and who you help, in plain words', 'makes it easy to call, WhatsApp or fill in a form from any phone', 'shows up on Google when people search for your service in your area', 'builds trust with photos, reviews and clear answers to common questions' ) ),
+			$h2( 'When an online store is the right fit' ),
+			$p( 'An online store is built to take orders and payments without you being there. It suits shops, makers and brands selling products, from a first collection of 10 items to hundreds.' ),
+			$p( 'A good online store:' ),
+			$list( array( 'lists your products with photos, options and stock levels', 'takes card payments through South African gateways such as PayFast, Yoco or Paystack', 'handles delivery and collection the way you already work', 'sends order emails to you and your customer automatically' ) ),
+			$h2( 'Can you have both?' ),
+			$p( 'Yes. Many businesses start with a business website and add a store later, or sell a few products alongside their services. Built properly, a website can grow into a store without starting again.' ),
+			$h2( 'Not sure which one you need?' ),
+			$p( 'Send Nimbo Agency a message on <a href="https://wa.me/27640461653">WhatsApp</a>. In a short chat we will ask how your customers buy from you today and recommend the simplest option that fits. See <a href="/services/websites/">websites and online stores</a>.' ),
+		),
+	),
+	array(
+		'slug'    => 'what-every-small-business-website-needs',
+		'title'   => '7 things every small business website in South Africa needs',
+		'excerpt' => 'Most customers check your website on their phone before they contact you. These seven things decide whether they get in touch or go back to Google.',
+		'body'    => array(
+			$p( 'Most customers check your website on their phone before they contact you. These seven things decide whether they stay and get in touch, or go back to Google.' ),
+			$ol( array(
+				'<strong>It works properly on a phone.</strong> Text you can read without zooming, buttons big enough to tap, and pages that load quickly on mobile data.',
+				'<strong>A clear first line.</strong> Within a few seconds, a visitor should know what you do, who you help and where you work.',
+				'<strong>WhatsApp and click-to-call.</strong> Many South African customers would rather send a WhatsApp than fill in a form. Give them both.',
+				'<strong>Your area, in words.</strong> Name the city or suburbs you serve on the page. Google uses this to show you in local searches like “plumber in Claremont”.',
+				'<strong>A Google Business Profile linked to the site.</strong> It puts you on Google Maps, collects reviews and sends people straight to your website.',
+				'<strong>Answers to common questions.</strong> A short FAQ saves you time and helps Google and AI assistants like ChatGPT understand your business.',
+				'<strong>Someone looking after it.</strong> Updates, backups and security checks keep the site fast and safe long after launch.',
+			) ),
+			$h2( 'Where to start' ),
+			$p( 'You do not need everything on day one. A fast, mobile-friendly site with a clear message, WhatsApp and a Google profile already puts you ahead of many competitors.' ),
+			$p( 'If you would like a second opinion on your current site, <a href="/#contact">send Nimbo Agency a message</a> and we will tell you honestly what to fix first.' ),
+		),
+	),
+	array(
+		'slug'    => 'keep-small-business-email-safe',
+		'title'   => 'Keeping your small business email safe: 6 simple steps',
+		'excerpt' => 'For most small businesses, email is the key to banking, suppliers, social media and the website. Six simple steps keep it in your hands.',
+		'body'    => array(
+			$p( 'For most small businesses, email is the key to everything else: banking, suppliers, social media and the website. These six steps keep it in your hands.' ),
+			$ol( array(
+				'<strong>Use email on your own domain.</strong> An address like hello@yourbusiness.co.za looks professional, and you control it, not a free provider.',
+				'<strong>Turn on two-step sign-in.</strong> Google Workspace and Microsoft 365 both offer it. Even if a password leaks, nobody gets in without your phone.',
+				'<strong>Give everyone their own login.</strong> Shared passwords make it impossible to tell who did what, or to remove someone who leaves.',
+				'<strong>Set up SPF, DKIM and DMARC.</strong> These settings on your domain prove your emails really come from you, so they land in inboxes and others cannot easily pretend to be you.',
+				'<strong>Check payment changes by phone.</strong> If a supplier emails new banking details, call them on a number you already have before paying.',
+				'<strong>Keep a short list of who has access.</strong> Know which staff, freelancers and apps can reach your email, and remove anyone who no longer needs it.',
+			) ),
+			$h2( 'Want someone to check for you?' ),
+			$p( 'Nimbo Agency can review your email, accounts and devices, explain what we find in plain language, and help you fix it. See <a href="/services/cybersecurity/">cybersecurity</a> or send us a message on <a href="https://wa.me/27640461653">WhatsApp</a>.' ),
+		),
+	),
+);
+foreach ( $articles as $i => $a ) {
+	$aid = $ensure(
+		'post',
+		$a['slug'],
+		array(
+			'post_title'    => $a['title'],
+			'post_excerpt'  => $a['excerpt'],
+			'post_content'  => implode( "\n\n", $a['body'] ),
+			'post_date'     => gmdate( 'Y-m-d H:i:s', time() - ( 3 - $i ) * 60 ),
+			'post_category' => array( $guides_cat_id ),
+		)
+	);
+}
+$guides = $ensure(
+	'page',
+	'guides',
+	array(
+		'post_title'   => 'Guides',
+		'post_excerpt' => 'Plain-language guides from Nimbo Agency on websites, online stores and keeping small businesses safe online.',
+		'post_content' => '',
+	)
+);
+update_option( 'page_for_posts', $guides );
+// Hide the default "Hello world!" post if it is still there.
+$hello = get_page_by_path( 'hello-world', OBJECT, 'post' );
+if ( $hello && 'publish' === $hello->post_status ) {
+	wp_update_post( array( 'ID' => $hello->ID, 'post_status' => 'draft' ) );
+}
+
+update_option( 'nimbo_content_version', 15 );
 flush_rewrite_rules();
 $log( 'Done. Next: Settings → Nimbo for your email and social links, and Settings → Reading to allow search engines once live.' );

@@ -43,7 +43,7 @@ function nimbo_org_schema() {
 		'slogan'      => 'Your Digital Growth Partner',
 		'description' => get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : 'Nimbo Agency builds websites, online stores, custom business systems and cybersecurity for small and growing businesses in South Africa.',
 		'url'         => home_url( '/' ),
-		'areaServed'  => nimbo_setting( 'area_served' ),
+		'areaServed'  => nimbo_area_served(),
 			);
 	if ( $logo ) {
 		$org['logo']  = $logo;
@@ -77,7 +77,7 @@ function nimbo_service_schema( $s ) {
 		'description' => wp_strip_all_tags( get_the_excerpt( $s ) ),
 		'url'         => get_permalink( $s ),
 		'provider'    => array( '@id' => home_url( '/#organization' ) ),
-		'areaServed'  => nimbo_setting( 'area_served' ),
+		'areaServed'  => nimbo_area_served(),
 	);
 	return $node;
 }
@@ -114,6 +114,31 @@ function nimbo_faq_entries( $content ) {
 	$walk( parse_blocks( $content ) );
 	return $out;
 }
+
+/**
+ * Areas served, for structured data: Cape Town first, then the wider market.
+ *
+ * @return array
+ */
+function nimbo_area_served() {
+	$areas = array(
+		array( '@type' => 'City', 'name' => 'Cape Town', 'containedInPlace' => array( '@type' => 'Country', 'name' => 'South Africa' ) ),
+		array( '@type' => 'Country', 'name' => 'South Africa' ),
+	);
+	$extra = nimbo_setting( 'area_served' );
+	if ( $extra && false === stripos( $extra, 'South Africa' ) ) {
+		$areas[] = $extra;
+	}
+	return $areas;
+}
+
+// Homepage title for Google: who we are and where.
+add_filter(
+	'pre_get_document_title',
+	function ( $title ) {
+		return is_front_page() ? 'Nimbo Agency | Web Design & Digital Agency in Cape Town' : $title;
+	}
+);
 
 add_action(
 	'wp_head',
@@ -182,14 +207,14 @@ add_action(
 		if ( is_singular() && has_excerpt() ) {
 			$desc = get_the_excerpt();
 		} elseif ( is_front_page() ) {
-			$desc = 'Nimbo Agency, your digital growth partner: websites, online stores, business systems and cybersecurity for small and growing businesses in South Africa and internationally.';
+			$desc = 'Nimbo Agency is a Cape Town web design and digital agency: websites, online stores, business systems and cybersecurity for small businesses in Cape Town, South Africa and beyond.';
 		}
 		if ( $desc ) {
 			printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_trim_words( wp_strip_all_tags( $desc ), 30, '…' ) ) );
 		}
 
 		// Link previews (WhatsApp, LinkedIn, Facebook, X).
-		$og_title = is_front_page() ? 'Nimbo Agency – Your digital growth partner' : wp_get_document_title();
+		$og_title = is_front_page() ? 'Nimbo Agency | Web Design & Digital Agency in Cape Town' : wp_get_document_title();
 		$og_desc  = $desc ? wp_trim_words( wp_strip_all_tags( $desc ), 30, '…' ) : 'Websites, online stores, business systems and cybersecurity for small and growing businesses.';
 		$og_url   = is_singular() ? get_permalink() : home_url( add_query_arg( array() ) );
 		$og_img   = get_theme_file_uri( 'assets/images/og-share.jpg' );

@@ -43,7 +43,7 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Do you work with businesses outside South Africa?</summary><!-- wp:paragraph -->
-<p>Yes. We work with businesses in South Africa and internationally, all online.</p>
+<p>Yes. We work with businesses in Cape Town, across South Africa and internationally. Most of the work happens online, so distance is never a problem.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 

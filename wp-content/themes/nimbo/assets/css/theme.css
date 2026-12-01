@@ -585,3 +585,11 @@ body .nimbo-page .nimbo-page-title { margin-top: .4rem; }
 .n-ph3 { --tx: 50%; --ty: 37%; }
 .n-chip.is-pop { animation: n-pop .5s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes n-pop { 0% { transform: translateY(8px) scale(.92); opacity: .4; } 100% { transform: none; opacity: 1; } }
+
+/* ---------- Guides list ---------- */
+.n-guides .wp-block-post-template { list-style: none; padding: 0; display: grid; gap: 14px; }
+.n-guides .wp-block-post { background: #fff; border-radius: 24px; padding: 26px 28px; }
+.n-guides .wp-block-post-title { font-size: clamp(21px, 2.2vw, 26px); margin: 0 0 8px; }
+.n-guides .wp-block-post-title a { color: var(--navy); text-decoration: none; }
+.n-guides .wp-block-post-title a:hover { color: var(--navy); text-decoration: underline; text-decoration-color: var(--cyan); text-underline-offset: 4px; }
+.n-guides .wp-block-post-excerpt__more-link { font-weight: 700; color: var(--navy); }

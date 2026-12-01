@@ -42,7 +42,7 @@ function nimbo_setting( $key ) {
 		'business_email' => 'hello@nimboagency.com',
 		'phone'       => '+27 64 046 1653',
 		'whatsapp'    => '27640461653',
-		'area_served' => 'South Africa and international',
+		'area_served' => 'Cape Town, South Africa and international',
 	);
 	$opts = get_option( 'nimbo_settings', array() );
 	$val  = isset( $opts[ $key ] ) && '' !== $opts[ $key ] ? $opts[ $key ] : ( $defaults[ $key ] ?? '' );
