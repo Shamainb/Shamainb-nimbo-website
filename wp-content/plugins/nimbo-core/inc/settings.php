@@ -43,6 +43,7 @@ function nimbo_setting( $key ) {
 		'phone'       => '+27 64 046 1653',
 		'whatsapp'    => '27640461653',
 		'area_served' => 'Cape Town, South Africa and international',
+		'google_profile' => 'https://share.google/epVtOxQNR2FFdLr92',
 	);
 	$opts = get_option( 'nimbo_settings', array() );
 	$val  = isset( $opts[ $key ] ) && '' !== $opts[ $key ] ? $opts[ $key ] : ( $defaults[ $key ] ?? '' );
