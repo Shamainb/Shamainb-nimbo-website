@@ -560,3 +560,21 @@ body .nimbo-page .nimbo-page-title { margin-top: .4rem; }
 .n-wa-float svg { width: 28px; height: 28px; }
 .n-wa-float.is-hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
 @media (max-width: 600px) { .n-wa-float { right: 14px; bottom: 14px; width: 54px; height: 54px; } }
+
+/* ---------- Hero phones come alive: tap + notification ---------- */
+.n-tap {
+	position: absolute; left: var(--tx, 50%); top: var(--ty, 50%); width: 34px; height: 34px; margin: -17px 0 0 -17px;
+	border-radius: 50%; background: rgba(0, 32, 63, .45); border: 2px solid #fff; opacity: 0; pointer-events: none; z-index: 2;
+}
+.n-tap.is-on { animation: n-tap .9s ease-out; }
+@keyframes n-tap {
+	0% { opacity: 0; transform: scale(1.6); }
+	25% { opacity: 1; transform: scale(.8); }
+	45% { opacity: 1; transform: scale(.9); box-shadow: 0 0 0 0 rgba(0, 232, 232, .7); }
+	100% { opacity: 0; transform: scale(1); box-shadow: 0 0 0 22px rgba(0, 232, 232, 0); }
+}
+.n-ph1 { --tx: 72%; --ty: 73%; }
+.n-ph2 { --tx: 50%; --ty: 71%; }
+.n-ph3 { --tx: 50%; --ty: 37%; }
+.n-chip.is-pop { animation: n-pop .5s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes n-pop { 0% { transform: translateY(8px) scale(.92); opacity: .4; } 100% { transform: none; opacity: 1; } }

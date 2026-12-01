@@ -97,6 +97,43 @@
 		h.addEventListener( 'click', replay );
 	} );
 
+	// Hero: the phones come alive. A finger taps each screen in turn and the
+	// notification bubble pops up with what that tap produced.
+	var chip = document.querySelector( '.n-chip' );
+	var phones = document.querySelectorAll( '.n-stage .n-phone' );
+	if ( chip && phones.length && ! reduce ) {
+		var msgs = [
+			[ 2, 'New enquiry · just now' ],
+			[ 0, 'New order · 1 min ago' ],
+			[ 1, 'New sign-up · 2 min ago' ],
+			[ 2, 'Quote requested · 4 min ago' ],
+			[ 0, 'Order paid · 6 min ago' ],
+			[ 1, 'Booking confirmed · 8 min ago' ]
+		];
+		var taps = Array.prototype.map.call( phones, function ( ph ) {
+			var t = document.createElement( 'span' );
+			t.className = 'n-tap';
+			ph.appendChild( t );
+			return t;
+		} );
+		var label = chip.lastChild;
+		var step = 0;
+		var cycle = function () {
+			var m = msgs[ step++ % msgs.length ];
+			var tap = taps[ m[0] ] || taps[0];
+			tap.classList.remove( 'is-on' );
+			void tap.offsetWidth;
+			tap.classList.add( 'is-on' );
+			setTimeout( function () {
+				chip.classList.remove( 'is-pop' );
+				void chip.offsetWidth;
+				label.textContent = m[1];
+				chip.classList.add( 'is-pop' );
+			}, 650 );
+		};
+		setTimeout( function () { cycle(); setInterval( cycle, 3600 ); }, 1800 );
+	}
+
 	// Hero: cyan light follows the pointer, phones tilt gently.
 	var hero = document.querySelector( '.n-hero' );
 	var tilt = document.querySelector( '.n-tilt' );
