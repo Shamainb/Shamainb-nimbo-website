@@ -593,3 +593,11 @@ body .nimbo-page .nimbo-page-title { margin-top: .4rem; }
 .n-guides .wp-block-post-title a { color: var(--navy); text-decoration: none; }
 .n-guides .wp-block-post-title a:hover { color: var(--navy); text-decoration: underline; text-decoration-color: var(--cyan); text-underline-offset: 4px; }
 .n-guides .wp-block-post-excerpt__more-link { font-weight: 700; color: var(--navy); }
+.n-guides .wp-block-post { overflow: hidden; }
+.n-guides .wp-block-post-featured-image { margin: -26px -28px 22px; }
+.n-guides .wp-block-post-featured-image img { display: block; width: 100%; height: auto; transition: transform .4s ease; }
+.n-guides .wp-block-post:hover .wp-block-post-featured-image img { transform: scale(1.03); }
+@media (min-width: 900px) { .n-guides .wp-block-post-template { grid-template-columns: repeat(3, 1fr); } .n-guides .wp-block-post { display: flex; flex-direction: column; } }
+.n-article-img { margin: 18px 0 30px; }
+.n-article-img img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.n-guides .wp-block-post-template > .wp-block-post { margin: 0; }

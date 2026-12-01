@@ -110,7 +110,7 @@ kses_remove_filters();
 
 // Content version 2 (2026-11-30): redesign, no prices anywhere on the site.
 // Older content is replaced once; after that edits made in the dashboard are kept.
-$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 15;
+$nimbo_upgrade = (int) get_option( 'nimbo_content_version', 0 ) < 16;
 
 /**
  * Create a post, or overwrite it once when upgrading the content version.
@@ -343,6 +343,7 @@ $guides_cat_id = is_array( $guides_cat ) ? (int) $guides_cat['term_id'] : (int) 
 $articles = array(
 	array(
 		'slug'    => 'business-website-or-online-store',
+		'alt'     => 'A business website on a laptop next to an online store on a phone',
 		'title'   => 'Business website or online store: which one does your business need?',
 		'excerpt' => 'If people contact you before they buy, you need a business website. If they buy straight away, you need an online store. Here is how to tell.',
 		'body'    => array(
@@ -363,6 +364,7 @@ $articles = array(
 	),
 	array(
 		'slug'    => 'what-every-small-business-website-needs',
+		'alt'     => 'A small business website checklist next to a phone showing a business website',
 		'title'   => '7 things every small business website in South Africa needs',
 		'excerpt' => 'Most customers check your website on their phone before they contact you. These seven things decide whether they get in touch or go back to Google.',
 		'body'    => array(
@@ -383,6 +385,7 @@ $articles = array(
 	),
 	array(
 		'slug'    => 'keep-small-business-email-safe',
+		'alt'     => 'An email envelope with a security shield, a login code and a strong password',
 		'title'   => 'Keeping your small business email safe: 6 simple steps',
 		'excerpt' => 'For most small businesses, email is the key to banking, suppliers, social media and the website. Six simple steps keep it in your hands.',
 		'body'    => array(
@@ -412,6 +415,20 @@ foreach ( $articles as $i => $a ) {
 			'post_category' => array( $guides_cat_id ),
 		)
 	);
+	// Picture at the top of the article and on its Guides card.
+	$img = get_theme_root() . '/nimbo/assets/images/guides/' . $a['slug'] . '.jpg';
+	if ( $aid && ! has_post_thumbnail( $aid ) && is_readable( $img ) ) {
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		$tmp = wp_tempnam( $a['slug'] . '.jpg' );
+		copy( $img, $tmp );
+		$att = media_handle_sideload( array( 'name' => $a['slug'] . '.jpg', 'tmp_name' => $tmp ), $aid, $a['title'] );
+		if ( ! is_wp_error( $att ) ) {
+			update_post_meta( $att, '_wp_attachment_image_alt', $a['alt'] );
+			set_post_thumbnail( $aid, $att );
+		}
+	}
 }
 $guides = $ensure(
 	'page',
@@ -429,6 +446,6 @@ if ( $hello && 'publish' === $hello->post_status ) {
 	wp_update_post( array( 'ID' => $hello->ID, 'post_status' => 'draft' ) );
 }
 
-update_option( 'nimbo_content_version', 15 );
+update_option( 'nimbo_content_version', 16 );
 flush_rewrite_rules();
 $log( 'Done. Next: Settings → Nimbo for your email and social links, and Settings → Reading to allow search engines once live.' );

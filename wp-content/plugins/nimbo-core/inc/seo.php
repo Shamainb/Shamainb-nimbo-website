@@ -218,6 +218,16 @@ add_action(
 		$og_desc  = $desc ? wp_trim_words( wp_strip_all_tags( $desc ), 30, '…' ) : 'Websites, online stores, business systems and cybersecurity for small and growing businesses.';
 		$og_url   = is_singular() ? get_permalink() : home_url( add_query_arg( array() ) );
 		$og_img   = get_theme_file_uri( 'assets/images/og-share.jpg' );
+		$og_w     = '1200';
+		$og_h     = '630';
+		$og_alt   = 'Nimbo Agency – Your digital growth partner';
+		if ( is_singular( 'post' ) && has_post_thumbnail() ) {
+			$thumb = wp_get_attachment_image_src( get_post_thumbnail_id(), 'full' );
+			if ( $thumb ) {
+				list( $og_img, $og_w, $og_h ) = $thumb;
+				$og_alt = (string) get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true );
+			}
+		}
 		$tags     = array(
 			'og:type'        => is_front_page() ? 'website' : 'article',
 			'og:site_name'   => 'Nimbo Agency',
@@ -226,9 +236,9 @@ add_action(
 			'og:description' => $og_desc,
 			'og:url'         => $og_url,
 			'og:image'       => $og_img,
-			'og:image:width' => '1200',
-			'og:image:height' => '630',
-			'og:image:alt'   => 'Nimbo Agency – Your digital growth partner',
+			'og:image:width' => (string) $og_w,
+			'og:image:height' => (string) $og_h,
+			'og:image:alt'   => $og_alt,
 		);
 		foreach ( $tags as $k => $v ) {
 			printf( '<meta property="%s" content="%s">' . "\n", esc_attr( $k ), esc_attr( $v ) );
