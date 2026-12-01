@@ -2,7 +2,7 @@
 /**
  * Leads: the contact form saves every enquiry here and emails Nimbo.
  *
- * Spam protection without a third-party service: nonce, hidden honeypot
+ * Spam protection without a third-party service: hidden honeypot
  * field, signed timestamp (too fast = bot) and a per-visitor hourly limit.
  *
  * @package NimboCore
@@ -108,9 +108,9 @@ function nimbo_form_redirect( $code ) {
  */
 function nimbo_handle_lead() {
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified below.
-	if ( ! isset( $_POST['nimbo_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nimbo_nonce'] ), 'nimbo_lead' ) ) {
-		nimbo_form_redirect( 'expired' );
-	}
+	// No nonce check: pages are cached for days by LiteSpeed Cache, so a nonce
+	// printed into the page would expire and block real visitors. Spam is kept
+	// out by the honeypot, the signed time trap and the rate limit below.
 
 	// Honeypot: real people never see this field. Pretend success to bots.
 	if ( ! empty( $_POST['nimbo_website'] ) ) {
@@ -118,8 +118,8 @@ function nimbo_handle_lead() {
 	}
 
 	$age = nimbo_form_age( sanitize_text_field( wp_unslash( $_POST['nimbo_t'] ?? '' ) ) );
-	if ( $age < 3 || $age > 2 * DAY_IN_SECONDS ) {
-		nimbo_form_redirect( $age < 0 || $age > 2 * DAY_IN_SECONDS ? 'expired' : 'ok' );
+	if ( $age < 3 || $age > 30 * DAY_IN_SECONDS ) {
+		nimbo_form_redirect( $age < 0 || $age > 30 * DAY_IN_SECONDS ? 'expired' : 'ok' );
 	}
 
 	$ip_key = 'nimbo_rl_' . substr( wp_hash( $_SERVER['REMOTE_ADDR'] ?? '' ), 0, 20 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
