@@ -211,6 +211,18 @@ add_action(
 		printf( '<meta name="twitter:card" content="summary_large_image">' . "\n" );
 		printf( '<meta name="twitter:image" content="%s">' . "\n", esc_url( $og_img ) );
 
+		// Search engine ownership checks (Search Console, Bing Webmaster Tools).
+		foreach ( array( 'google_verify' => 'google-site-verification', 'bing_verify' => 'msvalidate.01' ) as $key => $name ) {
+			$code = nimbo_setting( $key );
+			if ( preg_match( '/content=["\']([^"\']+)/', $code, $m ) ) {
+				$code = $m[1];
+			}
+			$code = preg_replace( '/[^A-Za-z0-9_\-]/', '', $code );
+			if ( $code ) {
+				printf( '<meta name="%s" content="%s">' . "\n", esc_attr( $name ), esc_attr( $code ) );
+			}
+		}
+
 		// Browser tab and home-screen icons, unless a Site Icon is set in the dashboard.
 		if ( ! has_site_icon() ) {
 			printf( '<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url( get_theme_file_uri( 'assets/images/icon-32.png' ) ) );

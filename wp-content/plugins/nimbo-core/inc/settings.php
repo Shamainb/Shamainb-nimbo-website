@@ -26,6 +26,8 @@ function nimbo_setting_fields() {
 		'instagram'       => array( __( 'Instagram profile URL', 'nimbo-core' ), 'url', '' ),
 		'linkedin'        => array( __( 'LinkedIn page URL', 'nimbo-core' ), 'url', '' ),
 		'google_profile'  => array( __( 'Google Business Profile URL', 'nimbo-core' ), 'url', __( 'The share link of your Google profile, once it exists.', 'nimbo-core' ) ),
+		'google_verify'   => array( __( 'Google Search Console code', 'nimbo-core' ), 'text', __( 'From Search Console → Add property → HTML tag. Paste the whole tag or just the code.', 'nimbo-core' ) ),
+		'bing_verify'     => array( __( 'Bing Webmaster code', 'nimbo-core' ), 'text', __( 'From Bing Webmaster Tools → HTML Meta Tag. Paste the whole tag or just the code.', 'nimbo-core' ) ),
 	);
 }
 
@@ -59,6 +61,10 @@ add_action(
 					$out = array();
 					foreach ( nimbo_setting_fields() as $key => $field ) {
 						$raw = isset( $input[ $key ] ) ? trim( (string) $input[ $key ] ) : '';
+						// A pasted verification <meta> tag: keep only its code.
+						if ( '_verify' === substr( $key, -7 ) && preg_match( '/content=["\']([^"\']+)/', $raw, $vm ) ) {
+							$raw = $vm[1];
+						}
 						switch ( $field[1] ) {
 							case 'email':
 								$out[ $key ] = sanitize_email( $raw );
